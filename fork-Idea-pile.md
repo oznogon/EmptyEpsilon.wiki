@@ -1,11 +1,11 @@
 ## Advanced sensors
 
-- Additional sensors as a powered ship system
-  - Does _not_ replace existing sensor functionality; most existing ships should _not_ have this
+- ~~Additional sensors as a powered ship system~~
+  - ~~Does _not_ replace existing sensor functionality; most existing ships should _not_ have this~~
 - High power draw forces Engineering decisions
-  - Extend long-range scan range with additional power; degrade on underpowered/damage state
-  - Reduce scan difficulty/autoscan speed with additional power; flicker objects on scanners on underpowered/damage state
-  - Draw additional power during active scan; encourage more efficient player input
+  - ~~Extend long-range scan range with additional power; degrade on underpowered/damage state~~
+  - ~~Reduce scan difficulty/autoscan speed with additional power;~~ flicker objects on scanners on underpowered/damage state
+  - ~~Draw additional power during active scan; encourage more efficient player input~~
 - Detailed signal sensors
   - Detect ships not only by visibility/reflectivity but also by emissions (heat, electrical, gravitational)
   - Reveal ship energy consumption and system activity
