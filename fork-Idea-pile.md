@@ -35,9 +35,9 @@ Enables:
   - Decoy probes (same radar trace and signal profile as the parent ship)
   - Detonator probes (modify mine behavior so that these are the only probe type that will set off mines)
   - Beacons (position appears on all same-faction Relay, like broadcasting a waypoint)
-  - Camera probe (linkable to main screen)
+  - ~~Camera probe (linkable to main screen)~~
 - More restrictive lifetime rules (noted in new probes tab of ship database)
-- Engineering? Relay? Science? reconfigures the next probe to be launched into a non-scan type
+- Engineering? Relay? Science? Docking Bay? reconfigures the next probe to be launched into a non-scan type
 - Try to avoid enabling imbalancing probe spamming
   - Heavy time cost, similar to recalibrating shields
   - Heavy energy cost
@@ -110,15 +110,15 @@ Enables:
 https://github.com/oznogon/EmptyEpsilon/tree/utility-beam
 
 - Non-damage beams
-  - Nanorepair beams (hull repair)
-  - Energy transfer/refueling or shield-boost beams
+  - ~~Nanorepair beams (hull repair)~~
+  - ~~Energy transfer/refueling or shield-boost beams~~
     - _Increased_ regenerative efficiency by synchronizing beam freq with the target's shields
     - Finally, a way ships can help stations after an attack
-  - Tractor/repulsor beams (pull/push ships and objects; networking difficulties, physics engine has little concept of relative mass)
-  - Scanning beams (alternative to Science for scanning on fighters/single-pilot craft)
-  - Mining beams (repair hull, generate cargo for docking bay, etc.)
+  - ~~Tractor/repulsor beams (pull/push ships and objects; networking difficulties, physics engine has little concept of relative mass)~~
+  - ~~Scanning beams (alternative to Science for scanning on fighters/single-pilot craft)~~
+  - ~~Mining beams (repair hull, generate cargo for docking bay, etc.)~~
   - Grav beams (black hole behaviors)
-  - EW beams (radar masking, warp/jump jamming)
+  - ~~EW beams (radar masking, warp/jump jamming)~~
 - Custom damage beams
   - Beams that damage only specific ships, entities, or systems
   - DoT beams; damage that persists after a hit
@@ -127,7 +127,7 @@ https://github.com/oznogon/EmptyEpsilon/tree/utility-beam
   - Facilitate faction capture
   - Establish secure comms
   - Auto-hack a target
-- Use Beam Weapons ship system or have own ship system?
+- ~~Use Beam Weapons ship system or have~~ own ship system
 
 Enables:
 
@@ -207,16 +207,16 @@ https://github.com/oznogon/EmptyEpsilon/tree/docking-bay
     - ~~If no free Hangars, no docking~~
     - ~~Scramble button to launch all Hangars~~
     - Relay accepting/denying docking requests
-    - Can compel nearby ships to initiate docking (or tractor/utility beam?)
+    - ~~Can compel nearby ships to initiate docking (or tractor/utility beam?)~~
   - ~~Repair ships in Repair berths (at high carrier energy cost)~~
   - ~~Transfer energy between carrier and berthed ship (limited rate,~~ with a significant waste cost) ~~in Energy berths~~
   - ~~Transfer weapons and probes between carrier and berthed ship in Supply berths~~ (at a time cost)
-    - Create supply drops in empty Supply berths
+    - ~~Create supply drops in empty Supply berths~~
   - ~~Store ships in Storage berths~~
-    - Store arbitrary scriptable cargo in Storage berths
+    - ~~Store arbitrary scriptable cargo in Storage berths~~
   - Situationally, whatever else a scenario author wants (scriptable berths/callbacks/custom functions)
 - ~~Transfer ships between berths~~ (at a time cost)
-- Add a cargo/docking bay ship system (power, coolant, damage)? Increase time delays, reduce rates if impaired; can't move or launch berths if unpowered/damaged
+- ~~Add a cargo/docking bay ship system (power, coolant, damage)? Increase time delays, reduce rates if impaired; can't move or launch berths if unpowered/damaged~~
 
 Enables:
 
@@ -227,17 +227,17 @@ Enables:
 
 ### AI drones
 
-- Launch and command AIController-by-default ships that can be overridden and manually controlled by another ship
-  - Associated with a specific ship
+- ~~Launch and command AIController-by-default ships that can be overridden and manually controlled by another ship~~
+  - ~~Associated with a specific ship~~
   - Relay of parent ship can open comms without delay
   - Relay of parent ship can control/direct them like AI ships on GM screen?
-- Weak reactor; own power supply, quickly drained
-- No coolant, no damcon; carrier ship must cool/fix them (auto or docking bay)
-- Attack (beam, small missiles/mines), support (can repair/resupply other ships by docking), recon (shares radar with parent ship like a probe)
-- Control range limited to LRR and radar visibility (except recon)
+- ~~Weak reactor; own power supply, quickly drained~~
+- ~~No coolant, no damcon; carrier ship must cool/fix them (auto or docking bay)~~
+- ~~Attack (beam, small missiles/mines), support (can repair/resupply other ships by docking), recon (shares radar with parent ship like a probe)~~
+- ~~Control range limited to LRR and radar visibility (except recon)~~
 - Can be taken over by other factions/captains if hacked?
 - Shuts down? Self-destructs? when parent ship is destroyed
-- Drone control has ship system (power, coolant, damage)? Range modified by capacity? Drones lose control if disabled?
+- ~~Drone control has ship system (power, coolant, damage)? Range modified by capacity? Drones lose control if disabled?~~
 
 Enables:
 
@@ -273,7 +273,7 @@ Enables:
 
 - Use existing FoV support to zoom main screen
   - Allow/auto-zoom on target lock view?
-- Reusable on cinematic camera
+- ~~Reusable on cinematic camera~~
 
 Enables:
 
@@ -283,16 +283,16 @@ Enables:
 
 ## Improved cinematic camera controller
 
-- FPS-style controls with faster movement speed and smoother camera movement
+- ~~FPS-style controls with faster movement speed and smoother camera movement~~
 - Touch controls
-- Camera is a selectable/movable entity on GM or Spectator views
-  - Only live-update camera position if Spectator view is on the server
-- Multiple, switchable cameras? Multicam view/multiple viewports?
-  - Combine Top Down with cinematic? Make Top Down a camera preset in cinematic?
+- ~~Camera is a selectable/movable entity on GM or Spectator views~~
+  - ~~Only live-update camera position if Spectator view is on the server~~
+- ~~Multiple, switchable cameras?~~ Multicam view/multiple viewports?
+  - ~~Combine Top Down with cinematic? Make Top Down a camera preset in cinematic?~~
 - Better/fixed target handling
   - ~~Multiple angles that keep both ships in view~~ Can reuse main screen target view
   - Auto-switching based on ship state
-  - Don't cut away when target explodes, that's the best part
+  - ~~Don't cut away when target explodes, that's the best part~~
 
 Enables:
 
@@ -300,7 +300,7 @@ Enables:
 
 ## Probe camera
 
-- Put camera in probe
+- ~~Put camera in probe~~
 
 Enables:
 
@@ -309,7 +309,6 @@ Enables:
 ## More main screens
 
 - Master Systems Display
-  - **Daid: The main screen extremely limited info is very much intentional**
   - DamCon (ship schematic, DamCon crews, hull/shield/power)
   - Current velocity and heading
   - System heat/power/damage status bars
