@@ -1,6 +1,4 @@
-## Table of Contents
-
-For user-focused setup and gameplay instructions, see the [project website](http://daid.github.io/EmptyEpsilon). Also check the [USN Discord](https://discord.gg/KHBQeEU) for questions and updates.
+## Table of contents
 
 ### Installing and configuring the game
 
