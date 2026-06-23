@@ -1,5 +1,7 @@
 The **Preferences file (`options.ini`)** contains settings to customize EmptyEpsilon. Many of these settings are set and saved within the game, while others are set only within the file. Many settings are written to the file after the first time EmptyEpsilon is launched and quit. These settings can also be defined as arguments when running EmptyEpsilon from the command line.
 
+Many preferences file options can also be set in-game by accessing the [[Options menu]].
+
 Unless otherwise noted, settings with on/off values use 1 to represent enabled and 0 to represent disabled.
 
 ## Location
