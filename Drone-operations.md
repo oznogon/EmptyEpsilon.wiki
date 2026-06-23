@@ -16,6 +16,8 @@ However, drone operators don't have access to the drone's [[Engineering]], [[Sci
 
 The drone operator has a limited range of control over drones linked to their ship, and that range can be influenced by the Sensors system's effectiveness if present. If a drone and the drone operator's ship are too far from each other, the drone operator loses control of the drone and can't reconnect until their ship moves back into range.
 
+## Drone orders
+
 Drone operators can issue very limited automated orders to drones within range, including:
 
 - **Idle:** Remain motionless and inactive at the current position, and don't defend yourself against hostiles.
@@ -23,9 +25,9 @@ Drone operators can issue very limited automated orders to drones within range, 
 - **Defend position:** Patrol close to the current position, and attack nearby hostiles without pursuing them.
 - **Return:** Return to the drone's linked ship and initiate docking once in range. Drones share the linked ship's radar and can always find their way back, but might run out of energy or become damaged during their return.
 
-A drone follows its orders even after moving out of connection range of the drone operator's ship.
+A drone follows its orders even after moving out of connection range of the drone operator's ship. If issued orders and then connected to by the operator, the drone remembers its orders and resumes them after its connection is terminated.
 
-### Docking bays and drones
+## Docking bays and drones
 
 If the player ship also has a [[Docking bay]], the docking bay officer can use the carrier ship's resources to resupply, repair, energize, and vent heat from docked drones.
 
