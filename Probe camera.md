@@ -1,0 +1,3 @@
+The **probe camera** screen displays a real-time 3D view of whichever probe is currently linked to the player ship's [[Science]] officer.
+
+To rotate the camera, click/tap on the left and right edges of the screen or use the default [[Hotkey configuration]] (left and right arrow keys). This also rotates the probe itself, and therefore can be done only when the probe is not in transit to its destination point.
