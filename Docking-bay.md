@@ -59,12 +59,12 @@ Berth movement rates are influenced by the Docking Bay ship system's effectivene
 ### Thermal
 
 - **Venting direction slider:** Choose whether heat is vented to or from the docked ship, or not at all.
-- **Per-system heat gauges:** Shows the current heat level of each system in the berthed ship, with arrows indicating the direction of change.
+- **Per-system heat gauges:** Displays the current heat level of each system in the berthed ship, with arrows indicating the direction of change.
 
 ### Repair
 
 - **Repair prioritization slider:** Choose whether to prioritize hull or system repairs when consuming resources to repair the berthed ship.
-- **Per-system health gauges:** Shows theh current damage state of each system in the berthed ship.
+- **Per-system health gauges:** Displays the current damage state of each system in the berthed ship.
 
 ### Storage
 
