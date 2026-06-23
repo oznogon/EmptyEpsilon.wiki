@@ -14,4 +14,8 @@ After that, here are some suggested steps to making scripts:
   - on Mac, assuming you're running under Wine, find `script_reference.html` after you view package contents and navigate to the folder with EmptyEpsilon.exe. This is typically under drive_c/Program Files/EmptyEpsilon.
   - On Linux, assuming you built from source following the instructions in this wiki, find `script_reference.html` in the _build directory along side the EmptyEpsilon executable file
   - The reference file lists almost all the scripting features available. Just reading through some of the things you can do can be inspirational.
+  - If you build from source, the reference can also be generated with the `script_docs/main.py` [Python 3 script](https://github.com/daid/EmptyEpsilon/blob/master/script_docs/), which scans the source code and produces the HTML reference. Run it from the repository root:
+    ```
+    python3 script_docs/main.py
+    ```
 4. Talk to your fellow gamers about what they'd like to see and then try to put it into a scenario.

@@ -42,9 +42,9 @@ However, a more convenient way to stay up-to-date with bleeding-edge code change
 
 Once you've installed Git, you can clone the repository to download the latest version:
 
-```shell
-git https://github.com/daid/EmptyEpsilon
-git https://github.com/daid/SeriousProton
+```sh
+git clone https://github.com/daid/EmptyEpsilon
+git clone https://github.com/daid/SeriousProton
 ```
 
 By default, this clones the entire repository and uses the `master` branch, which is the latest development code. To build a specific version of EmptyEpsilon for compatibility with official releases, see [Check out a specific version tag](#check-out-a-specific-version-tag).
@@ -56,11 +56,11 @@ The two repositories should ideally share the same parent directory.
 To build EmptyEpsilon from source in a manner compatible with official builds, ensure that you're on the official builds' codebase by checking out the corresponding release tag in both the EmptyEpsilon and SeriousProton repositories.
 
 - If you downloaded archives of EmptyEpsilon and SeriousProton source code from their GitHub releases pages, the archives contain only the downloaded version's codebase. You must download the same version of both EmptyEpsilon and SeriousProton.
-- If you used Git, you can view release tags [in the GitHub repository](https://github.com/daid/EmptyEpsilon/tags) or by running `git tag --sort -v:refname`. To check out the tag, use `git checkout` followed by the tag name, such as `git checkout EE-2024.12.08` to checkout that release's tag.
+- If you used Git, you can view release tags [in the GitHub repository](https://github.com/daid/EmptyEpsilon/tags) or by running `git tag --sort -v:refname`. To check out the tag, use `git checkout` followed by the tag name, such as `git checkout EE-2024.12.08` to checkout that release's tag. Alternatively, use `git clone --branch EE-2024.12.08` when cloning.
 
   For example, to create builds which share the same codebase with the 2024.12.08 official builds, check out the corresponding release tag in both the SeriousProton and EmptyEpsilon repositories:
 
-  ```shell
+  ```sh
   cd SeriousProton
   git checkout EE-2024.12.08
   cd ../EmptyEpsilon
@@ -75,32 +75,32 @@ To prepare to build the release, run `cmake` from the parent directory.
 
 If you installed Ninja as recommended, run:
 
-```shell
+```sh
 cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja
 ```
 
 If you're using Make instead, omit `-G Ninja`:
 
-```shell
+```sh
 cmake -S EmptyEpsilon -B EmptyEpsilon/_build
 ```
 
 If this step was successful, you can attempt to build EmptyEpsilon by running:
 
-```shell
+```sh
 cmake --build EmptyEpsilon/_build
 ```
 
 If successful, this builds an EmptyEpsilon binary in the `EmptyEpsilon/_build` directory. Depending on your operating system, you might also be able to build a distributable package by using the `package` target:
 
-```shell
+```sh
 cmake --build EmptyEpsilon/_build --target package
 ```
 
 The above steps as a single script:
 
-```shell
-git clone https://github.com/daid/EmptyEpsiloning
+```sh
+git clone https://github.com/daid/EmptyEpsilon
 git clone https://github.com/daid/SeriousProton
 cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja
 cmake --build EmptyEpsilon/_build --target package
@@ -120,7 +120,7 @@ To run your build, the `EmptyEpsilon` binary must be run from a directory that c
 
 Run `_build/EmptyEpsilon` while in the `EmptyEpsilon` repository root directory. If you're in `~/git/daid` from the build example, run:
 
-```shell
+```sh
 cd EmptyEpsilon
 _build/EmptyEpsilon
 ```
@@ -210,7 +210,7 @@ set(PROJECT_VERSION_PATCH 8)
 
 When running `cmake`, the path to the file is relative to the project (repository) root. Assuming you saved the file as `version.cmake` and it's located in `~/git/daid/EmptyEpsilon/`, and you're running CMake from `~/git/daid`, the `cmake` command you run from your build directory would include:
 
-```shell
+```sh
 -DCMAKE_PROJECT_EmptyEpsilon_INCLUDE=version.cmake
 ```
 
@@ -229,7 +229,7 @@ set(CPACK_RPM_PACKAGE_VERSION 2024.12.08)
 
 A deprecated, but still working, method of setting the EmptyEpsilon version number is to add the following defines to the end of the relevant CMake command, after a space. For the 2024.12.08 example, the `cmake` command would be:
 
-```shell
+```sh
 cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja -DCPACK_PACKAGE_VERSION_MAJOR=2024 -DCPACK_PACKAGE_VERSION_MINOR=12 -DCPACK_PACKAGE_VERSION_PATCH=08
 ```
 
@@ -249,19 +249,19 @@ A `Debug` build has additional visualizations and options for identifying issues
 
 To enable debug features in a build, define a `CMAKE_BUILD_TYPE`:
 
-```shell
+```sh
 -DCMAKE_BUILD_TYPE=Debug
 ```
 
 A `RelWithDebInfo` build behaves like a normal EmptyEpsilon release, but the resulting binary is larger because it contains debugging symbols useful to identifying issues with a debugger, such as GDB.
 
-```shell
+```sh
 -DCMAKE_BUILD_TYPE=RelWithDebInfo
 ```
 
 A `Release` build produces a smaller binary but is more difficult to debug.
 
-```shell
+```sh
 -DCMAKE_BUILD_TYPE=Release
 ```
 
@@ -275,7 +275,7 @@ CMake uses the [CPack packaging system](https://cmake.org/cmake/help/book/master
 
 For example, to build Red Hat/Fedora packages, use the `RPM` generator:
 
-```shell
+```sh
 -DCPACK_GENERATOR=RPM
 ```
 

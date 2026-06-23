@@ -2,24 +2,44 @@ Game clients can connect to a proxy EmptyEpsilon server as if it were the game s
 
 **Note:** The proxy server does not proxy `httpserver`/HTTP API requests.
 
-## Configuring a proxy
+## Full proxy preference format
 
-1.  Start an EmptyEpsilon game server (launch EE, then click "Start Server"). In this example, the game server's IP address is `192.168.0.10`.
-1.  To create the proxy server, start another EE instance with the `proxy` option set to the game server's IP address, either in the [[Preferences file]]:
+The `proxy` preference uses a colon-delimited format:
 
-    ```
-    proxy=192.168.0.10
-    ```
+```
+proxy=host:port:password:listenPort:proxyName
+```
 
-    or as a command-line parameter (ie. on Windows, from the directory where EE is installed):
+When the host is `listen`, the proxy starts in **reverse proxy** mode (see below). Otherwise, it operates in **forward proxy** mode.
 
-    ```
-    EmptyEpsilon.exe proxy=192.168.0.10
-    ```
+| Part | Default | Description |
+|------|---------|-------------|
+| `host` | (required) | Game server IP or hostname, or the word `listen` for reverse proxy |
+| `port` | `35666` | Game server port |
+| `password` | (empty) | Password the proxy authenticates clients against |
+| `listenPort` | `35666` | Port the proxy listens on for incoming connections |
+| `proxyName` | (empty) | If set, the proxy responds to LAN discovery queries, making it visible in the server browser |
 
-    **Note:** Similar to a [[Headless Dedicated Server]], a proxy server does not require and will not launch a graphical client window.
-1.  Start a player client (launch EE, then click "Start Client").
-1.  Manually enter the proxy server's IP address; it will not show up automatically in the LAN or Internet server lists.
+On the server side, `serverproxy=host:port` tells the game server to connect to a reverse proxy's address.
+
+## Configuring a forward proxy
+
+1. Start an EmptyEpsilon game server (launch EE, then click "Start Server"). In this example, the game server's IP address is `192.168.0.10`.
+1. To create the proxy server, start another EE instance with the `proxy` option set to the game server's IP address, either in the [[Preferences file]]:
+
+   ```ini
+   proxy=192.168.0.10
+   ```
+
+   or as a command-line parameter (ie. on Windows, from the directory where EE is installed):
+
+   ```sh
+   EmptyEpsilon.exe proxy=192.168.0.10
+   ```
+
+   > **Note:** Similar to a [[Headless server]], a proxy server does not require and will not launch a graphical client window.
+1. Start a player client (launch EE, then click "Start Client").
+1. Manually enter the proxy server's IP address; it will not show up automatically in the LAN or Internet server lists unless a `proxyName` is set.
 
 The player client should now be connected to the game server through the proxy server.
 
@@ -29,7 +49,7 @@ The proxy server can also listen for the game server, which can help with port f
 
 For instance, you can use this method to run the game server from your home network, while your players connect to the internet-hosted proxy server to receive updates. You don't need to open or forward ports within your home network, and you can use the GM screen and other server-only functions as if you were running a local network game.
 
-For a more detailed example of a proxy server setup, see [[Internet Play ‐ Setting up a VPS host#serve-as-a-reverse-proxy-to-a-local-server]].
+For a more detailed example of a proxy server setup, see [[Setting up a VPS host#serve-as-a-reverse-proxy-to-a-local-server]].
 
 1. Determine the publicly accessible IP address of a server exposed to the internet, such as a virtual private server (VPS). For this example, we'll use the address `203.0.113.0`.
 1. Access that server, whether through SSH or a remote desktop option.

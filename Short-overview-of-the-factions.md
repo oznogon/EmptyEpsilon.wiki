@@ -19,7 +19,7 @@ For unknown reasons, Arlenians started granting their anti-grav technology to ot
 
 Destroying an Arlenian ship does not kill its crew. They simply phase out of existence in that point of spacetime and reappear in another. Nonetheless, the Kraylor are devoted to destroying the Arlenians, as they see the energy-based beings as physically powerless.
 
--   _Enemies:_ Kraylor, Exuari, TSN
+-   _Enemies:_ Kraylor, Exuari
 
 # Celestial Unified Fleet (CUF)
 

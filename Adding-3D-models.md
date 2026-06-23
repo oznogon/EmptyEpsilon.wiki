@@ -32,12 +32,12 @@ To make new OBJ models available for use:
    model:setTexture("gentest.png")
    model:setSpecular("gentest_specular.png")
    model:setIllumination("gentest_illumination.png")
-   model:setNormalMap("gentest_normal.png") -- development builds only
+   model:setNormalMap("gentest_normal.png")
    model:setScale(24)
    model:setRadius(120)
 
-   model:addEngineEmitter(-13, -2.1500, 0.3,  0.2, 0.2, 1.0, 3.0)
-   model:addEngineEmitter(-13,  2.1500, 0.3,  0.2, 0.2, 1.0, 3.0)
+   model:addEngineEmitter(-13, -2.1500, 0.3, 0.2, 0.2, 1.0, 3.0)
+   model:addEngineEmitter(-13,  2.1500, 0.3, 0.2, 0.2, 1.0, 3.0)
    ```
 
    EmptyEpsilon:
@@ -46,10 +46,10 @@ To make new OBJ models available for use:
    - uses `resources/gentest.png` for its texture
    - uses `resources/gentest_specular.png` for its optional specular/reflective map
    - uses `resources/gentest_illumination.png` for its optional illumination map
-   - uses `resources/gentest_normal.png` for its optional normal map (development builds only as of Dec. 2025)
+   - uses `resources/gentest_normal.png` for its optional normal map
    - scales the model up 24x
    - sets its in-game collision radius to 120 meters, independently of the model's scale
-   - adds two engine effect emitters, located at Blender coordinates X -13 (13 units backward), Y -2.15 and 2.15 (left and right), and Z 0.3 (up), with percentile colors red 20% (0.2), green 20% (0.2), and blue 100% (1.0), and a radius of 3 units in Blender.
+   - adds two engine effect emitters, located at Blender coordinates X -13 (13 units backward), Y -2.15 and 2.15 (left and right), and Z 0.3 (up), with percentile colors red 20% (0.2), green 20% (0.2), and blue 100% (1.0), and a scale of 3 units in Blender.
 3. If you copied the above code, adjust your ModelData properties appropriately.
 
 ## Tips
@@ -103,14 +103,14 @@ For example, a point reported at X -24, Y 1, Z 20 in Blender is 24 meters forwar
 - `:setTexture(string texture_name)`: The relative path to a texture file...
 - `:setSpecular(string specular_texture_name)`: ... specular map ...
 - `:setIllumination(string illumination_texture_name)`: ... and illumination map.
-- `:setNormalMap(string normal_map_texture_name)`: ... and normal (simulated depth in detail) map, in development builds only.
+- `:setNormalMap(string normal_map_texture_name)`: ... and normal (simulated depth in detail) map.
 - `:setRenderOffset(vec3 mesh_offset)`: Offset the mesh's position by this amount on each axis. Useful to recenter the model if its center point in the mesh file is not at `0, 0, 0`.
 - `:setScale(float scale)`: Scale the mesh by this multiplier.
 - `:setRadius(float radius)`: Set the mesh's effective radius in in-game meters for collision purposes. Colliders are circular by default.
 - `:setCollisionBox(vec2 collision_box)`: Set the width and height, respectively, of a rectangular collider if preferable to a circular collider.
 - `:addBeamPosition(vec3 position)`: Add the origin point of a beam emitter at these coordinates on the unscaled model.
 - `:addTubePosition(vec3 position)`: Add the origin point of a weapons tube at these coordinates on the unscaled model.
-- `:addEngineEmitter(vec3 position, vec3 color, float radius)`: Add the origin point of an engine emitter at the `position` coordinates on the model, with a normalized RGB `color` (i.e. `1.0, 0.5, 0.1` representing 100% red, 50% green, 10% blue), and a `radius` for the particles created for the emitter's trail.
+- `:addEngineEmitter(vec3 position, vec3 color, float scale)`: Add the origin point of an engine emitter at the `position` coordinates on the model, with a normalized RGB `color` (i.e. `1.0, 0.5, 0.1` representing 100% red, 50% green, 10% blue), and a `scale` for the particles created for the emitter's trail.
 
 ## Creating a model for EmptyEpsilon in Blender
 
@@ -136,8 +136,8 @@ You can't use Blender's procedural materials natively in EmptyEpsilon, and you m
 
 ## Pack files
 
-Many of the models included with EmptyEpsilon are not licensed for open redistribution. These models are contained in encrypted packs, and their files can't be accessed directly.
+Many of the models included with EmptyEpsilon are not licensed for open redistribution. These models are contained in `.pack` files in a binary format.
 
-To reference these packed models and their textures in ship templates or other Lua scripts, you must use the file names and relative locations of them within their packs. However, you can't open the packs to view their structure or filenames.
+To reference these packed models and their textures in ship templates or other Lua scripts, you must use the file names and relative locations of them within their packs. You can extract filenames from pack files using the `pack_gen.py` utility or the `strings` command.
 
 See [[Model and texture paths in PACK files]] for a list of paths to reference from packs.

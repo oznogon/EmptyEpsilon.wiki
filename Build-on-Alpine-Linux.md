@@ -48,7 +48,7 @@ sudo cmake --build EmptyEpsilon/_build --target install
 <details>
 <summary>A script executing the steps to build EmptyEpsilon's master branch from scratch as root on a newly installed Alpine 3.23.2 system:</summary>
 
-```shell
+```sh
 sed -i 's_^#\(http://dl-cdn\.alpinelinux\.org/alpine/v3\.23/community\)_\1_' /etc/apk/repositories &&
 apk add git cmake ninja build-base sdl2-dev freetype-dev opus-dev &&
 mkdir -p emptyepsilon-compile &&
@@ -70,14 +70,14 @@ See [[Build]] for details on downloading a specific release's source or using a 
 
 Download or clone the repository for a specific version. Given the 2024.12.08 official release as an example:
 
-```shell
+```sh
 git clone -b EE-2024.12.08 https://github.com/daid/EmptyEpsilon.git &&
 git clone -b EE-2024.12.08 https://github.com/daid/SeriousProton.git
 ```
 
 Create a `version.cmake` file for that version in the EmptyEpsilon repository root directory.
 
-```shell
+```sh
 cat <<EOF > EmptyEpsilon/version.cmake
 set(PROJECT_VERSION 2024.12.08)
 set(PROJECT_VERSION_MAJOR 2024)
@@ -88,7 +88,7 @@ EOF
 
 Provide `version.cmake` as a project include file:
 
-```shell
+```sh
 cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja \
   -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
   -DCMAKE_PROJECT_EmptyEpsilon_INCLUDE=version.cmake &&
@@ -102,7 +102,7 @@ cmake --build EmptyEpsilon/_build
 
 For example, save this script as `build-alpine.sh` and run it as `build-alpine.sh 2024.12.08` to build the EE-2024.12.08 release.
 
-```shell
+```sh
 #!/bin/sh
 
 # Capture version from first command-line argument

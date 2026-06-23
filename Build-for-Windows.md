@@ -1,9 +1,9 @@
 There are several ways to build EmptyEpsilon for Windows:
 
-1. [[On a Linux machine, by cross-compiling to windows|Build-‐-Windows-on-Linux]] (Most reliable, how official releases are built)
-2. [[On Windows by using the "Windows Subsystem for Linux" (WSL)|Build-‐-Windows-on-WSL]] (Reliable easy builds on Windows)
-3. [[On Windows with Visual Studio|Build-‐-Windows-with-MSVC]]
-4. [[On Windows with Build Tools|Build-‐-Windows-with-Build-Tools]]
+1. [[On a Linux machine, by cross-compiling to windows|Build-for-Windows-on-Linux]] (Most reliable, how official releases are built)
+2. [[On Windows by using the "Windows Subsystem for Linux" (WSL)|Build-for-Windows-on-WSL]] (Reliable easy builds on Windows)
+3. [[On Windows with Visual Studio|Build-for-Windows-with-MSVC]]
+4. [[On Windows with MSVC Build Tools|Build-for-Windows-with-MSVC-Build-Tools]]
 
 # MSI installer
 

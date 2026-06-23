@@ -8,21 +8,19 @@ Unlike scenario scripts, ship template scripts are loaded when you launch EmptyE
 
 There are several ship template script files in EmptyEpsilon's scripts directory that define ships:
 
--   `shipTemplates_StarFighters.lua`: Light fighter-class ships, such as the [[MT52 Hornet]].
--   `shipTemplates_Frigates.lua`: Small capital ships, such as the [[Phobos T3]].
--   `shipTemplates_Corvette.lua`: Medium capital ships, such as the [[Atlantis X23]].
--   `shipTemplates_Dreadnaught.lua`: Heavy capital ships, such as the [[Odin]]. (And for now, _only_ the Odin.)
+-   `shiptemplates/starFighters.lua`: Light fighter-class ships, such as the [[MT52 Hornet]].
+-   `shiptemplates/frigates.lua`: Small capital ships, such as the [[Phobos T3]].
+-   `shiptemplates/corvette.lua`: Medium capital ships, such as the [[Atlantis X23]].
+-   `shiptemplates/dreadnaught.lua`: Heavy capital ships, such as the [[Odin]]. (And for now, _only_ the Odin.)
 
 Each of these files are loaded by the base `shipTemplates.lua` file. Any modifications you make to ships in these files are loaded when you launch EmptyEpsilon.
 
 > **Note:** There are two more ship template script files that we won't get into here:
 >
-> -   `shipTemplates_Stations.lua`: Defines space stations.
-> -   `shipTemplates_OLD.lua`: Defines legacy ships.
+> -   `shiptemplates/stations.lua`: Defines space stations.
+> -   `shiptemplates/OLD.lua`: Defines legacy ships.
 >
 > Ships in the OLD file are deprecated and might be moved or removed in a future version. When making scenarios, avoid using ships in this file as they might not be available in future versions of EmptyEpsilon.
-
-> _Another Note:_ the described location and name of the ship template files is accurate for release 2021.06.23 and before. The subsequent releases reorganize and rename the ship template files into the shiptemplates folder under the scripts folder. The names have been shortened to remove the "shipTemplates_" part.
 
 ## Adding a ship template script file
 
@@ -80,7 +78,7 @@ Let's break this line down piece by piece.
 While this line of code creates a new ship template, this ship is incomplete. Let's use the `template` variable to complete this template:
 
 ```lua
-template:setRadarTrace("radar_dread.png")
+template:setRadarTrace("dread.png")
 template:setHull(100)
 template:setShields(200, 200, 200, 200)
 template:setSpeed(30, 3.5, 5)
@@ -88,11 +86,10 @@ template:setSpeed(30, 3.5, 5)
 
 Each of these lines extends the template with a new feature.
 
--   `template:setRadarTrace("radar_dread.png")` sets the image that represents this ship on radar screens. This file should be in EmptyEpsilon's `resources` folder.  
-> _Note:_ This is true for release 2021.06.23 and before. The subsequent releases reorganize and rename the radar trace files to be in a sub-folder of resources. So, in this example, `template:setRadarTrace("radar/dread.png")` would be more accurate.
+-   `template:setRadarTrace("radar/dread.png")` sets the image that represents this ship on radar screens. The path is within the `resources/radar/` directory.
 -   `template:setHull(100)` sets the ship's hull value.
 -   `template:setShields(200, 100, 200, 100)` sets the ship's shields. A ship's shields are arranged like equal-sized slices of a pie chart, with the first value representing the front shields and proceeding in clockwise order. For instance, in this example the ship has front, right, rear, and left shields, with stronger front and rear shields (200) than left and right shields (100). If a ship template has a single shield value, shields of ships with that template are reduced equally when attacked from any angle.
--   `template:setSpeed(30, 3.5, 5)` sets the ship's impulse speed and maneuverability.
+-   `template:setSpeed(30, 3.5, 5)` sets the ship's impulse speed and maneuverability. The `setSpeed` function also accepts optional reverse speed and acceleration parameters.
     -   The first value (30) is the ship's maximum impulse speed. 30 * 60 / 1000 = 1.8 units per minute as shown on Helm and in the Science database
     -   The second value (3.5) is the ship's rotation rate in degrees per second.
     -   The third value (5) is the ship's acceleration rate - how rapidly the ship changes between speeds.
@@ -102,10 +99,10 @@ This gives us a minimally functional ship. If you'd like, you can save this ship
 However, this ship is unarmed. Let's give it some firepower:
 
 ```lua
---                  Arc, Dir, Range, CycleTime, Dmg
-template:setBeam(0,100, -20, 1500.0, 6.0, 8)
-template:setBeam(1,100,  20, 1500.0, 6.0, 8)
-template:setBeam(2,100, 180, 1500.0, 6.0, 8)
+--                  Arc, Dir,  Range, CycleTime, Dmg
+template:setBeam(0, 100, -20, 1500.0,       6.0,   8)
+template:setBeam(1, 100,  20, 1500.0,       6.0,   8)
+template:setBeam(2, 100, 180, 1500.0,       6.0,   8)
 ```
 
 `template:setBeam(0, 100, -20, 1500.0, 6.0, 8)` adds a beam weapon. Each value defines a trait of the weapon. In order, these traits are:

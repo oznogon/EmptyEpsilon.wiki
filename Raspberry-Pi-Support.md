@@ -48,11 +48,10 @@ Working:
 
 Not Working:
 + Anything that renders 3D<sup>EN</sup>
-    * Main Screen.
-    * Single Pilot.
-    * Ship Window.
-    * Top Down 3D View.
-    * Cinematic. (Works for a N'th of a second. (One frame?))
+    * [[Main screen]]
+    * [[Single pilot]]
+    * [[Ship Window]]
+    * [[Cinematic view]]
 + Switching Stations?<sup>EN</sup>
     * Only tested going between Science and Relay
         -  May be due to lack of VRam.
