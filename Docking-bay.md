@@ -54,6 +54,8 @@ Berth movement rates are influenced by the Docking Bay ship system's effectivene
 - **Weapon and probe transfer:** `‹` and `›` buttons to move missiles, mines, and probes to or from the berthed ship.
 - **Generate supply drop:** Creates a supply drop in an empty supply berth. The carrier ship must also allow the Cargo class to dock internally with the ship.
 
+  A supply drop functions like a ship within the docking bay. To fill it with supplies, move it to a Supply (missiles, mines, probes) or Energy (power) berth. To drop it, move it to a Hangar bay and launch it. The supply drop is deposited behind the ship without any propulsion, and the docking bay officer must coordinate with [[Helms]] to ensure that they're moving forward to avoid immediately picking up their own supply drop.
+
 ### Thermal
 
 - **Venting direction slider:** Choose whether heat is vented to or from the docked ship, or not at all.
