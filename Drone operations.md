@@ -25,7 +25,11 @@ Drone operators can issue very limited automated orders to drones within range, 
 
 A drone follows its orders even after moving out of connection range of the drone operator's ship.
 
+### Docking bays and drones
+
 If the player ship also has a [[Docking bay]], the docking bay officer can use the carrier ship's resources to resupply, repair, energize, and vent heat from docked drones.
+
+An internally docked drone can't be launched by the drone operator, and doesn't appear in the list of controllable drones. The docking bay officer must launch the drone before the drone operator can control it.
 
 ## Scripting configuration
 
