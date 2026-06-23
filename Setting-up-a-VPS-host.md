@@ -1,4 +1,4 @@
-For general internet play information, see [[Internet Play]].
+For general internet play information, see [[Internet play]].
 
 If port forwarding doesn't work for you, you can create an inexpensive virtual private server (VPS) and run your EmptyEpsilon host on it. The game's low system requirements mean you can run games for less than US$0.01/hour.
 
@@ -100,7 +100,7 @@ The EmptyEpsilon interface should appear. You can start a server, select a scena
 
 ### Install and run EmptyEpsilon without a desktop
 
-If you selected "Ubuntu" under "Server Image" while creating the server, Vultr installs Ubuntu without a desktop environment and provides only secure shell (SSH) command-line access to the server. You can use this to run EmptyEpsilon in [[Headless Dedicated Server]] mode.
+If you selected "Ubuntu" under "Server Image" while creating the server, Vultr installs Ubuntu without a desktop environment and provides only secure shell (SSH) command-line access to the server. You can use this to run EmptyEpsilon in [[Headless server]] mode.
 
 If you provided an SSH public key during server creation, you can login from any system with the corresponding private key without needing the root password.
 
@@ -135,14 +135,14 @@ If you provided an SSH public key during server creation, you can login from any
    replacing `EmptyEpsilon` with whatever name you gave the server during creation, or a random hostname.
 1. Download the EmptyEpsilon installation package. Run:
 
-   ```
+   ```sh
    wget https://github.com/daid/EmptyEpsilon/releases/download/EE-2022.10.28/Linux_EmptyEpsilon_EE-2022.10.28.deb
    ```
 
    replacing `2022.10.28` in both places with the EmptyEpsilon version number you want to download.
 1. Install EmptyEpsilon and its dependencies. Run:
 
-   ```
+   ```sh
    dpkg -i Linux_EmptyEpsilon_EE-2022.10.28.deb
    apt -f install
    ```
@@ -150,20 +150,20 @@ If you provided an SSH public key during server creation, you can login from any
    replacing the `.deb` file above with the EE version you downloaded. If prompted, enter the Desktop password from the server's "App Instructions".
 1. Open EmptyEpsilon's port 35666 in the server's firewall. Run:
 
-   ```
+   ```sh
    ufw allow 35666
    ```
 1. Run EmptyEpsilon:
 
-   ```
+   ```sh
    EmptyEpsilon headless=scenario_10_empty.lua
    ```
 
-   replacing `scenario_10_empty.lua` with the name of the scenario script you want to run. The command is case-sensitive. For more headless options, see [[Headless Dedicated Server]].
+   replacing `scenario_10_empty.lua` with the name of the scenario script you want to run. The command is case-sensitive. For more headless options, see [[Headless server]].
 
    For a list of all available scenario scripts, run:
 
-   ```
+   ```sh
    ls /usr/local/share/emptyepsilon/scripts/scenario_*
    ```
 
@@ -269,7 +269,7 @@ _This section last updated 13 Feburary 2026._
 
    For example, from macOS or Linux, run:
 
-   ```shell
+   ```sh
    ssh -p 2222 my_username@40.50.60.70
    ```
 
@@ -283,7 +283,7 @@ You should be connected to the server via the command line.
 1. Change the cloud-init configuration in the previous section to use your `name`, `ssh_authorized_keys`, and `AllowUsers` values, then save it to a file. For this example, the file is `~/ee-cloud-init.yaml`.
 1. Run:
 
-   ```shell
+   ```sh
    hcloud server create \
        --image debian-13 \
        --name <YOUR SERVER NAME> \
@@ -302,7 +302,7 @@ You should be connected to the server via the command line.
 
    For example, from macOS or Linux, run:
 
-   ```shell
+   ```sh
    ssh -p 2222 my_username@40.50.60.70
    ```
 
@@ -314,11 +314,11 @@ You should be connected to the server via the command line.
 
 After connecting to the Hetzner server with your SSH client, run:
 
-```shell
+```sh
 EmptyEpsilon headless=scenario_00_basic.lua
 ```
 
-where `scenario_00_basic.lua` is one of the scenario scripts in EmptyEpsilon's `scripts` directory.
+where `scenario_00_basic.lua` is one of the scenario scripts in EmptyEpsilon's `scripts` directory. This launches EmptyEpsilon directly into the scenario as a [[Headless server]].
 
 Players can connect to the Hetzner server's IP address to play, and you don't need to forward ports on your network.
 
@@ -328,21 +328,21 @@ When using a reverse proxy, players can connect to the Hetzner server's IP addre
 
 1. On the Hetzner server, launch EmptyEpsilon as a reverse proxy server:
 
-   ```shell
+   ```sh
    EmptyEpsilon proxy=listen
    ```
 
-1. On your local computer, run the same version of EmptyEpsilon that you installed on the server with the `serverproxy` Preferences File setting set to the server's IP address.
+1. On your local computer, run the same version of EmptyEpsilon that you installed on the server with the `serverproxy` Preferences file setting set to the server's IP address.
 
    For example, using our example server IP from before, either add or set `serverproxy=40.50.60.70` in your EmptyEpsilon `options.ini` file or run:
 
-   ```shell
+   ```sh
    EmptyEpsilon serverproxy=40.50.60.70
    ```
 
    If your local EmptyEpsilon is installed on Linux via flatpak, launch it with that option from the command line:
 
-   ```shell
+   ```sh
    flatpak run --branch=stable --arch=x86_64 --command=EmptyEpsilon-wrapper io.github.daid.EmptyEpsilon serverproxy=40.50.60.70
    ```
 1. Click **Start server**.

@@ -1,20 +1,3 @@
-## Voice chat
-
-### "Failed to initialize audio client" on Windows 10
-
-If you see an error like this when running on Windows 10:
-
-```
-AL lib: (EE) ALCwasapiCapture_resetProxy: Failed to initialize audio client: 0x80070005
-Failed to open the audio capture device with the name: OpenAL Soft on Microphone Array (Realtek High Definition Audio(SST))
-```
-
-`0x80070005` means "Permission denied".
-
-Enable microphone access for desktop applications in Windows's Microphone settings:
-
-![A radio-button toggle for Windows's Microphone settings under "Allow desktop apps to access your microphone"](https://i.imgur.com/iNxSJY0m.png)
-
 ## Graphics 
 
 ### "Created OpenGL context does not fully meet the settings that were requested"
@@ -33,7 +16,6 @@ This is just a warning; however, if there are issues with graphics quality, stab
 
 ## OS compatibility
 
-
 ### Problems with multi-monitor setups when first starting the game on Linux
 
 If you try to start the game on Linux (confirmed on Ubuntu, but might be the same for other Linux distros), you might get an error message like this:
@@ -48,7 +30,6 @@ AL lib: (EE) alc_cleanup: 1 device not closed
 ```
 
 If you are using more than one display, it helps to disable all of them except one (probably the internal display if you're on a laptop) and start the game once. After the first start, the game remembers whatever it needed to learn from your one monitor, and you can enable the other monitors again, the game just needs to be started one time with only one display. Setting the game to windowed mode is recommended so you can easily move it to your other monitor(s).
-
 
 ### "Symbol not found: chkstk_darwin" on macOS
 

@@ -62,7 +62,7 @@ cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja -DCPACK_GENERATOR=DEB
 <details>
 <summary>A script executing the steps to build a Debian package of EmptyEpsilon's master branch from scratch on a newly installed Debian 13 system:</summary>
 
-```shell
+```sh
 sudo apt install git build-essential cmake ninja-build zip unzip libsdl2-dev libfreetype-dev &&
 mkdir -p emptyepsilon-compile &&
 cd emptyepsilon-compile &&
@@ -82,7 +82,7 @@ See [[Build]] for details on downloading a specific release's source or using a 
 
 Download or clone the repository for a specific version. Given the 2024.12.08 official release as an example:
 
-```shell
+```sh
 sudo apt install git build-essential cmake ninja-build zip unzip libsdl2-dev libfreetype6-dev &&
 mkdir -p emptyepsilon-compile &&
 cd emptyepsilon-compile &&
@@ -94,7 +94,7 @@ Create a `version.cmake` file for that version in the EmptyEpsilon repository ro
 
 <!-- Remove the CPACK_DEBIAN_PACKAGE_VERSION line from version.cmake if https://github.com/daid/EmptyEpsilon/issues/2689 is resolved -->
 
-```shell
+```sh
 cat <<EOF > EmptyEpsilon/version.cmake
 set(PROJECT_VERSION 2024.12.08)
 set(PROJECT_VERSION_MAJOR 2024)
@@ -106,7 +106,7 @@ EOF
 
 Provide `version.cmake` as a project include file:
 
-```shell
+```sh
 cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja \
   -DCMAKE_PROJECT_EmptyEpsilon_INCLUDE=version.cmake &&
 cmake --build EmptyEpsilon/_build --target package
@@ -143,7 +143,7 @@ dpkg --info EmptyEpsilon/_build/EmptyEpsilon.deb
 
 For example, save this script as `build-debian.sh` and run it as `build-debian.sh 2024.12.08` to build the EE-2024.12.08 release.
 
-```shell
+```sh
 #!/bin/bash
 
 # Capture version from first command-line argument

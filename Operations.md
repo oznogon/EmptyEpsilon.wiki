@@ -9,4 +9,4 @@ Capabilities lost:
 
 ## Controls
 
-See [[Science]] and [[Relay]].
+See [[Science]] and [[Relay]]. The Operations screen also has its own interface elements and keybindings for its station-specific functions.

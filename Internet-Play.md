@@ -13,7 +13,7 @@ For remote players to be able to connect to your EmptyEpsilon server over the in
   - [Proxy servers](#proxy-servers)
 - [Start the server](#start-the-server)
   - [Server quickstart using options](#server-quickstart-using-options)
-  - [Headless dedicated servers](#headless-dedicated-servers)
+  - [Headless servers](#headless-servers)
 - [Connect players (clients)](#connect-players-clients)
 - [Troubleshooting](#troubleshooting)
 - [Hosting your own master server (advanced)](#hosting-your-own-master-server-advanced)
@@ -30,7 +30,7 @@ There are several ways to configure and host EmptyEpsilon to allow players to co
   - **Advantages**: No additional hardware required, many VPN services are free for small groups, and port forwarding might not be required
   - **Disadvantages**: Requires additional services, and both you and your players must install software and/or configure systems to connect to your VPN; geographically distant players suffer additional lag
 
-- on another internet-connected server, such as a [[virtual private server (VPS)|Internet Play ‐ Setting up a VPS host]] or a cloud computing provider like Amazon Web Services (AWS)
+- on another internet-connected server, such as a [[virtual private server (VPS)|Setting up a VPS host]] or a cloud computing provider like Amazon Web Services (AWS)
   - **Advantages**: No changes required on your network, players can easily connect, and you can select a more centrally located server to balance lag
   - **Disadvantages**: Requires a remote server that can run EmptyEpsilon, which can cost money and might need additional configuration; no GM screen access unless the server supports a remote desktop
 
@@ -49,7 +49,7 @@ How to configure this varies among firewall software and router hardware, and is
 From your router, forward these ports to the IP address or computer running the EmptyEpsilon server:
 
 - TCP port number: 35666 (for LAN and Internet play)
-- UDP port number: 35666 (used only for LAN discovery)
+- UDP port number: 35666 (server query receive) and 35667 (server response broadcast; client scanner bind), both used for LAN discovery
 
 The server's firewall must also be configured to accept connections on those ports. The details of this process also depend on your operating system and version. Some common guides include:
 
@@ -61,25 +61,25 @@ The server's firewall must also be configured to accept connections on those por
 
 A virtual private server (VPS) is a server made available on the internet by a service provider. Common VPS providers include [Hetzner](https://www.hetzner.com/), [DigitalOcean](https://www.digitalocean.com/), and [Vultr](https://www.vultr.com/), but many more exist. Most charge you money to run a server, typically in increments of 1 hour to 1 month, and the price for a server capable of running EmptyEpsilon for most groups is typically as little as 2-5 USD or Euros per month. Since a VPS uses a full operating system, it can be time consuming to create, configure, install, and run EmptyEpsilon on them each time you want to play unless you automate the process or leave the server on at a cost while you aren't playing.
 
-Virtual private servers most often run a Linux-based operating system. Some provide a remote desktop that allows you to host an EmptyEpsilon server with a graphical user interface, for example to host a game that uses the Game Master screen available only on the server. Others don't offer remote desktops, limiting them to use as [headless dedicated servers](#headless-dedicated-servers) or [proxy servers](#proxy-servers).
+Virtual private servers most often run a Linux-based operating system. Some provide a remote desktop that allows you to host an EmptyEpsilon server with a graphical user interface, for example to host a game that uses the Game Master screen available only on the server. Others don't offer remote desktops, limiting them to use as [headless servers](#headless-servers) or [proxy servers](#proxy-servers).
 
 Because these servers are hosted on the internet, they aren't subject to your local system's firewall or your network's port forwarding restrictions. This makes them easier for players to connect to. If your players are geographically dispersed, you can also choose a VPS provider with servers available in a central location to balance latency across all players, instead of players farther from you experiencing more lag than others.
 
-For detailed instructions, see [[Internet Play ‐ Setting up a VPS host]].
+For detailed instructions, see [[Setting up a VPS host]].
 
 ### Cloud compute services
 
 Cloud compute services allow you to run applications on their hardware and make them accessible over the internet. Common cloud compute providers include [Amazon Web Services (AWS)](https://aws.amazon.com/ec2/), [Google Cloud Services (GCS)](https://cloud.google.com/products/compute), and [Microsoft Azure](https://azure.microsoft.com/en-us/products/category/compute/). As opposed to a [virtual private server](#virtual-private-server), cloud compute services run only the application you specify instead of a full operating system, and they typically run only while that application is active. As such, these services can be more complex to configure than a VPS but can cost even less (or in some cases, nothing) to run.
 
-For detailed instructions, see [[Internet Play ‐ Setting up cloud compute]]. (TODO)
+For detailed instructions, see [[Setting up cloud compute]]. (TODO)
 
 ### Proxy servers
 
-[Proxy servers](Proxy-Server) are servers that simply pass game data back and forth between clients and an EmptyEpsilon server. A proxy server requires few server resources, can make connecting without port forwarding and across firewalls easier, and can help scale EmptyEpsilon games up for a larger number of players by distributing server load.
+[[Proxy server]]s are servers that simply pass game data back and forth between clients and an EmptyEpsilon server. A proxy server requires few server resources, can make connecting without port forwarding and across firewalls easier, and can help scale EmptyEpsilon games up for a larger number of players by distributing server load.
 
 You can run a proxy server locally, on a VPS, or on a cloud compute service. Using a VPS or cloud compute to run a reverse proxy server, which only forwards data between your local server and internet-connected players, can give you the benefits of running a local server without needing to configure firewalls and port forwarding.
 
-For detailed instructions, see the [[Proxy Server]] documentation.
+For detailed instructions, see the [[Proxy server]] documentation.
 
 ## Start the server
 
@@ -91,7 +91,7 @@ After you've [configured your server host](#server-configuration-methods), you c
 1. To prevent uninvited players from joining your game, enter an optional server password.
 1. Enter an optional GM code, which is requried when opening the GM screen on the server. Use this if you plan on players also using the server itself to join a ship, since the GM screen allows for total control over the game.
 
-   _Development builds only:_ The GM code also locks privileged views, such as the Spectator, Top-Down, and Cinematic views, that can give players a tactical advantage and show things that aren't visible on player views.
+   The GM code also locks privileged views, such as the Spectator and Cinematic views, that can give players a tactical advantage and show things that aren't visible on player views.
 1. Leave the default port set to 35666 if possible. If you change this port, you must also forward the new port on your router and open it on your firewall, and players must include the port number when connecting.
 1. To announce and list your server publicly, set "List on master server" to "Yes".
 
@@ -117,21 +117,21 @@ server_scenario=scenario_00_basic.lua
 
 Alternatively, to launch the server from the command line directly into the Basic scenario with default server and scenario options, run:
 
-```shell
+```sh
 EmptyEpsilon server_scenario=scenario_00_basic.lua
 ```
 
 In either case, EmptyEpsilon skips most of the server configuration steps, starts, and launches directly into the ship selection screen.
 
-For details, see [[Preferences File#Networking options]].
+For details, see [[Preferences file#Networking options]].
 
-### Headless dedicated servers
+### Headless servers
 
-To run a dedicated server that doesn't require a graphical user interface, see [[Headless Dedicated Server]]. A headless server runs and connects players without using the EmptyEpsilon user interface, and launches directly into a running scenario to minimize GM intervention.
+To run a headless server that doesn't require a graphical user interface, see [[Headless server]]. A headless server runs and connects players without using the EmptyEpsilon user interface, and launches directly into a running scenario to minimize GM intervention.
 
 You can run headless servers on cloud-based virtual machines (AWS, Google Compute, VPS providers like DigitalOcean, etc.) that lack remote desktop displays, which can make hosting games easier since cloud-based servers don't require port forwarding.
 
-_Development builds only:_ Headless servers can accept Lua script instructions over standard input, which allows you to access and manipulate game state without access to a GM screen or opening the HTTP API. For details, see [[Lua console]].
+Headless servers can accept Lua script instructions over standard input, which allows you to access and manipulate game state without access to a GM screen or opening the HTTP API. For details, see [[Lua console]].
 
 ## Connect players (clients)
 
@@ -175,4 +175,4 @@ If the server has a domain name associated with its IP address, players can opti
 
 In addition to the official master server, you can run your own. This is an advanced task that requires you to set up and run a web server and database.
 
-See the [SeriousProton documentation](https://github.com/daid/SeriousProton/tree/master/masterserver) for detailed instructions on setting up the server, and the [[Preferences File]] document for the required `registry_list_url` and `registry_registration_url` settings that players must set to use that master server.
+See the [SeriousProton documentation](https://github.com/daid/SeriousProton/tree/master/masterserver) for detailed instructions on setting up the server, and the [[Preferences file]] document for the required `registry_list_url` and `registry_registration_url` settings that players must set to use that master server.
