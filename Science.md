@@ -18,7 +18,7 @@ To make the radar rotate instead of the player ship, toggle the radar rotation s
 
 ## Scanning
 
-You can scan ships to get more information about them. The Science officer must align the ship's scanning frequencies with a target to complete the scan (the number of frequencies depends on the server's scanning complexity setting). Most ships are unknown (white) to your crew at the start of a scenario and must be scanned before they can be identified as friendly (green), hostile (red), or neutral (blue).
+You can scan targets to get more information about them. The Science officer must [[align the ship's scanning frequencies|Scanning minigame]] with a target to complete the scan. (The number of frequencies depends on the server's or target's [[Server settings|scanning complexity setting]].) Most non-friendly ships are unknown (white) to your crew at the start of a scenario and must be scanned before they can be identified as friendly (green), hostile (red), or neutral (blue).
 
 A scan also identifies the ship's type and faction, which the Science officer can use to identify its capabilities and relationships in the Science screen's **[[Database]]** view. Click the **DB** button in the target info's Type and Faction rows to navigate directly to the relevant database entries.
 
