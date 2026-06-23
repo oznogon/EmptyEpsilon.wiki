@@ -1,6 +1,4 @@
-The **Weapons** crew screen targets, arms, and fires the ship's weapons and manages its shields.
-
-<!-- updated 22 June 2026 -->
+The **weapons** crew screen targets, arms, and fires the ship's weapons and manages its shields.
 
 ![Weapons screen screenshot](https://i.imgur.com/o7MGN8q.png)
 
@@ -16,6 +14,8 @@ For more details on specific types of weapons, see [[Weapon types]].
 
 ## Targeting
 
+The Weapons screen provides a short-range radar that displays nearby targets. Friendly targets are colored green by default, hostiles are red, neutrals are blue, and unknown contacts are white.
+
 To fire beam weapons or guide missile weapons, the Weapons officer should typically lock onto a target. This is done by tapping/clicking the desired target.
 
 You can optionally fire missile weapons without a lock, either by not selecting a ship (to fire them in a straight line out of their tubes' orientation) or by tapping/clicking the [[Lock missiles|#Lock button]] to select a heading using a targeting ring around the outside of the radar.
@@ -23,6 +23,12 @@ You can optionally fire missile weapons without a lock, either by not selecting 
 > **Note:** A ship can target beams and missile weapons separately. See [[Beam weapons (crew screen)]] and [[Missile weapons (crew screen)]] for details.
 >
 > When you lock onto a target using the Weapons crew screen, you automatically set both target types simultaneously. If your ship has both a Weapons crew screen and the split Beam and Missile weapons' crew screens, your targeting selections might come into conflict.
+
+# ### Radar rotation
+
+By default, the top of the radar always points to 0 degrees, and the player ship's icon at the center rotates to indicate its current heading.
+
+To make the radar rotate instead of the player ship, toggle the radar rotation setting for Weapons in the [[Preferences file]], or in the Interface options in the [[Options menu]].
 
 ## Shields
 
