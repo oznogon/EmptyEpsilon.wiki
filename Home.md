@@ -75,6 +75,9 @@
   - [[Target analysis]]
   - [[Briefing]]
   - [[Drone operations]]
+- Minigames
+  - [[Hacking minigame]]
+  - [[Scanning minigame]]
 - [[Weapon types]]
 
 ### Extending the game
