@@ -1,4 +1,4 @@
-> **Note:** Translation and localization efforts are not prioritized on this fork while it implements interface changes.**
+> **Note:** Translation and localization efforts are not prioritized on this fork while it implements interface changes.
 
 This page documents the ongoing effort of facilitating the translation of EmptyEpsilon for different languages.
 
