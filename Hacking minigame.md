@@ -15,6 +15,12 @@ Individual targets might deviate from the baseline difficulty and present a diff
 
 There are two hacking minigame types: a **Lights** toggling game and a **Mine** sweeping game. A successful hacking attempt temporarily reduces the target system's effectiveness, which can give you and your allies a tactical benefit in combat.
 
+The hacking minigame selection can be configured in the [[Server settings]]:
+
+- **All (default):** All minigames are available, and one is selected at random whenever hacking is initiated or reset.
+- **Mine:** Only the [[Mine|#mine]] minigame is available.
+- **Lights:** Only the [[Lights|#lights]] minigame is available.
+
 ### Lights
 
 ![Lights hacking minigame screenshot](https://i.imgur.com/9dU2wKa.png)
