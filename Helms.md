@@ -1,4 +1,4 @@
-The **Helms** crew screen controls the ship's orientation and propulsion.
+The **helms** crew screen controls the ship's orientation and propulsion.
 
 ![Helms screenshot](https://i.imgur.com/v5hCNIj.png)
 
