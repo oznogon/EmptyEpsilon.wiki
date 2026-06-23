@@ -42,6 +42,8 @@ Berth movement rates are influenced by the Docking Bay ship system's effectivene
 - **Launch:** Deploy the docked ship from the selected berth.
 - **Scramble hangars:** Emergency launch ships from all hangar berths. Must be clicked twice to confirm.
 
+> **Note:** If a ship has a [[Drone operator]], their drones can dock with the player ship. If a drone internally docks with a player ship, the drone operator can't launch their drones; the docking bay officer must launch the drone for them.
+
 ### Energy
 
 - Displays carrier and docked ship energy levels.
