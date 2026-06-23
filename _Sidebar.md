@@ -21,25 +21,29 @@
   - [[Developer tools]]
   - [[ECS]]
 - Configuring the game
-  - [[Preferences file]]
-  - [[Automatic connection of crew screens]]
-  - [[Touchscreens]]
-  - Multiplayer configuration
+  - Game settings
+    - [[Preferences file]]
+    - [[Options menu]]
+    - [[Server settings]]
+  - Multiplayer settings
     - [[Internet play]]
       - [[Setting up a VPS host]]
     - [[LAN (local network) play]]
+    - [[Automatic connection of crew screens]]
     - [[Headless server]]
     - [[Proxy server]]
     - [[PXE netboot]]
+  - [[Touchscreens]]
 - Playing the game
   - Officer roles and screens
     - [[Captain]]
     - [[Main screen]]
+    - [[Ship window]]
     - Crews of 5-6 players
       - [[Helms]]
       - [[Weapons]]
-      - [[Science]]
       - [[Engineering]]
+      - [[Science]]
       - [[Relay]]
     - Crews of 3-4 players
       - [[Tactical]]
@@ -52,15 +56,19 @@
     - [[Cinematic view]]
     - [[Spectator view]]
   - Extra screens
-    - [[Comms]]
     - Separate [[beam|Beam weapons (crew screen)]] and [[missile weapons|Missile weapons (crew screen)]]
     - [[Damage control]]
+    - [[Power management]]
     - [[Database view|Database]]
     - [[Docking bay]]
-    - [[Power management]]
-    - [[Ship's log]]
-    - [[Ship window]]
     - [[Strategic map]]
+    - [[Comms]]
+    - [[Ship's log]]
+    - [[Radar|Radar (crew screen)]]
+    - [[Probe camera]]
+    - [[Target analysis]]
+    - [[Briefing]]
+    - [[Drone operations]]
   - [[Weapon types]]
 - Extending the game
   - [[Audio]]
