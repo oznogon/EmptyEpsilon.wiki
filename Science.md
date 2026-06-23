@@ -1,6 +1,6 @@
-The **Science** crew screen provides data about the ship's surroundings, and an interface to its scanners for deeper inspection of ships and other objects.
+The **science** crew screen provides data about the ship's surroundings, and an interface to its scanners for deeper inspection of ships and other objects.
 
-![](https://i.imgur.com/qM7XDwl.png)
+![Science screen screenshot](https://i.imgur.com/qM7XDwl.png)
 
 **This screen is designed for crews of 5-6 officers per bridge.**
 
@@ -9,6 +9,12 @@ The **Science** crew screen provides data about the ship's surroundings, and an 
 ## Long-range radar
 
 The Science crew screen has a long-range radar that can locate ships and objects at a distance of up to 30U by default. The Science officer's most important task is to report the sector's status and any changes within it. On the edge of the radar are colored bands of signal interference that can vaguely suggest the presence of objects or space hazards even further from the ship, but it's up to the Science officer to interpret them.
+
+### Radar rotation
+
+By default, the top of the radar always points to 0 degrees, and the player ship's icon at the center rotates to indicate its current heading.
+
+To make the radar rotate instead of the player ship, toggle the radar rotation setting for Science in the [[Preferences file]], or in the Interface options in the [[Options menu]].
 
 ## Scanning
 
