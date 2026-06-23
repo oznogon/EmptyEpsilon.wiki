@@ -1,11 +1,11 @@
-Operations merges parts of [[Science]] and [[Relay]] into a single console.
+The **operations** crew screen merges parts of [[Science]] and [[Relay]] into a single screen.
 
-![The Operations station, with scanning, waypoint, communications, and database functions](https://i.imgur.com/3eGM1Kd.png)
+![The Operations screen, with scanning, waypoint, communications, and database functions](https://i.imgur.com/3eGM1Kd.png)
 
 Capabilities lost:
 
-- launching probes (and linking them)
-- hacking enemy systems
+- Launching probes and linking them to Science
+- Hacking systems
 
 ## Controls
 
