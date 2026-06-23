@@ -1,6 +1,6 @@
 The **Helms** crew screen controls the ship's orientation and propulsion.
 
-![Helms station screenshot](https://i.imgur.com/v5hCNIj.png)
+![Helms screenshot](https://i.imgur.com/v5hCNIj.png)
 
 **This screen is designed for crews of 5-6 officers per bridge.**
 
@@ -45,6 +45,12 @@ The Helms officer can set the ship's heading from 0 to 359.9 degrees, with 0 poi
 
 A ship can change heading only while its maneuvering system is functional and powered, and cannot change its heading while docked with a station or other ship.
 
+### Radar rotation
+
+By default, the top of the Helms radar always points to 0 degrees, and the player ship's icon at the center rotates to indicate its current heading.
+
+To make the radar itself rotate instead of the player ship, toggle the radar rotation setting for Helms in the [[Preferences file]], or in the Interface options in the [[Options menu]].
+
 ## System controls
 
 All ships have at least some of the following systems. If a system is unpowered, disabled, or overheating, its slider changes color and overlays text that identifies the issue, and the Helms officer should communicate such issues to the Engineering officer.
@@ -83,7 +89,7 @@ While docking, the ship automatically controls its speed and maneuvers; the Helm
 
 To cancel a docking request, press the Cancel Docking button. To undock from an object, press the Undock button.
 
-While docked, the ship's weapons, impulse, and warp are disabled and its position is locked to the carrier's. The player can issue rotation commands, but they have no visible effect because the ship is in the carrier's reference frame. Note that docking with a station doesn't automatically replenish the ship's supplies; the [[Relay]] officer must open communications with the station and negotiate the ship's provisions.
+While docked, the ship's weapons, impulse, and warp are disabled and its position is locked to the carrier's. The player can issue rotation commands, but they have no visible effect because the ship is in the carrier's reference frame. Note that docking with a station doesn't automatically replenish the ship's weapons stocks; the [[Relay]] officer must open communications with the station and negotiate the ship's provisions.
 
 ### Combat maneuvers
 
