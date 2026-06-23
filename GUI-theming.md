@@ -65,7 +65,7 @@ Each element might describe the following properties, the nature of which can de
 
 - `image`: An image used by the element, such as an icon or background, that's defined as the path to the image. This is typically relative to the `resources/` or `resources/gui` directories.
 - `color`: The element's color, defined as a 3- or 4-byte [color hex code](https://www.color-hex.com/). For example, `#FF0000` is a fully opaque red defined as a 3-byte hex code (maximum red, zero green or blue), and is equivalent to the 4-byte hex code `#FF0000FF`. The 4-byte hex code `#FF000080` represents the same red at 50% opacity.
-- `font`: The font used for text in the element, defined as the path to the font. This is typically relative to the `resources/` or `resources/gui` directories. <!-- https://github.com/daid/EmptyEpsilon/pull/2666 to implement font_offset -->
+- `font`: The font used for text in the element, defined as the path to the font. This is typically relative to the `resources/` or `resources/gui` directories.
 - `size`: A size for some aspect of the element, defined as a number. This can depend on the element and might refer to element size, text size, or something else.
 - `sound`: An audio effect associated with the element, defined as the path to the audio file. This is typically relative to the `resources/` or `resources/gui` directories.
 
@@ -144,7 +144,7 @@ You can add comments to your theme by starting a line with a pound/hash sign (`#
   - Missing element themes are logged in `EmptyEpsilon.log` as warnings. For example, a missing `panel` element style is logged as:
 
     ```
-    [WARNING ]: Cannot find panel in theme default
+    [WARNING ]: Can't find panel in theme default. Falling back to 'fallback' style.
     ```
 
     where `panel` is the element
@@ -152,7 +152,7 @@ You can add comments to your theme by starting a line with a pound/hash sign (`#
   - The default color for most themeable elements is fully opaque white (`#FFFFFFFF`), which is used if no color is defined in the theme or hardcoded into the game for the element.
   - Entities that use the `size` property might fallback to a value of `12` if not defined.
 - Child elements don't automatically inherit properties defined in their parent, although some might be hardcoded to do so. For example, the `button` element has a `size` parameter that applies to all `button. ...` child elements. However, if you want to ensure that the background color of all `button` types and states to the same value, you can't define the color in only the `button` element; you must define that color for each `button. ... .back` child element.
-- Fonts with particularly tall or short descenders might be rendered with a baseline that is higher or lower than expected. <!-- https://github.com/daid/EmptyEpsilon/pull/2666 to implement theme-configurable vertical offsets -->
+- Fonts with particularly tall or short descenders might be rendered with a baseline that is higher or lower than expected. Use the `font_offset` property in the theme to adjust vertical offset.
 
 ## Set a GUI theme
 

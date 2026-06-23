@@ -1,45 +1,45 @@
-A headless server doesn't display a screen and launches directly into a scenario. This lets you run the server component of EmptyEpsilon on a dedicated piece of hardware without a display, whether for better server performance or to offload server tasks onto lower-spec hardware.
+A **headless server** launches directly into a scenario from the commandline without displaying a graphic user interface. This lets you run the server component of EmptyEpsilon on a dedicated piece of hardware without a display, whether for better server performance or to offload server tasks onto lower-spec hardware.
 
 As with any EmptyEpsilon server, you must open port **35666** (TCP) on your firewall to allow people to connect to your server.
 
-**NOTE:** The GM screen is inaccessible on a headless server.
+> **NOTE:** The GM screen is inaccessible on a headless server.
 
 ## Quickstart guide
 
-1.  [[Build]], or [download](https://daid.github.io/EmptyEpsilon/#tabs=5,running-tabs=0) and install, EmptyEpsilon for your operating system.
-2.  Generate a default preferences file by launching EmptyEpsilon, then quitting.
-3.  Open the preferences file in a text editor. See [[Preferences file]] for the location on your operating system.
-4.  Add `headless=scenario_01_waves.lua` to configure EmptyEpsilon to run the Basic scenario, or replace `scenario_01_waves.lua` with the filename of any scenario in [EmptyEpsilon's `scripts` directory](https://github.com/daid/EmptyEpsilon/tree/master/scripts).
-5.  Launch EmptyEpsilon.
+1. [[Build]] EmptyEpsilon for your operating system.
+1. Generate a default preferences file by launching EmptyEpsilon, then quitting.
+1. Open the preferences file in a text editor. See [[Preferences file]] for the location on your operating system.
+1. Add `headless=scenario_01_basic.lua` to configure EmptyEpsilon to run the Basic scenario, or replace `scenario_01_basic.lua` with the filename of any scenario in [EmptyEpsilon's `scripts` directory](https://github.com/daid/EmptyEpsilon/tree/master/scripts).
+1. Launch EmptyEpsilon.
 
 EmptyEpsilon clients who can reach your system over the network should now be able to connect to your server.
 
-For a more detailed guide on setting up a headless host on a virtual private server, see [Internet Play\Setting up a VPS host](https://github.com/daid/EmptyEpsilon/wiki/Internet-Play-%E2%80%90-Setting-up-a-VPS-host).
+For a more detailed guide on setting up a headless host on a virtual private server, see [[Setting up a VPS host]].
 
 ## _headless_ option
 
 To run a scenario as a headless server, use the _headless_ option and set its value to one of the Lua scenario scripts in EmptyEpsilon's `scripts` directory.
 
-For example, to launch a headless server with the Waves scenario, add this to the [[Preferences file]] (`options.ini`) before launching EmptyEpsilon:
+For example, to launch a headless server with the Basic scenario, add this to the [[Preferences file]] (`options.ini`) before launching EmptyEpsilon:
 
+```ini
+headless=scenario_01_basic.lua
 ```
-headless=scenario_01_waves.lua
-```
 
-### _variation_ option
+### _scenario_settings_ option
 
-To run a specific variation of the scenario, also add the _variation_ option:
+To run a specific variation of the scenario, use the _scenario_settings_ option:
 
-```
-headless=scenario_01_waves.lua
-variation=Hard
+```ini
+headless=scenario_01_basic.lua
+scenario_settings=variation=Hard
 ```
 
 ### _startpaused_ option
 
 Optionally start the scenario in a paused state by adding the _startpaused_ option and setting it to `1`:
 
-```
+```ini
 startpaused=1
 ```
 
@@ -49,7 +49,7 @@ If you do so, you'll need to use the `unpauseGame()` [[scripting function|HTTP S
 
 Set an optional server name by adding the _headless_name_ option:
 
-```
+```ini
 headless_name=Federation
 ```
 
@@ -63,7 +63,7 @@ headless_name="My Server"
 
 Set an optional password for the server by using the _headless_password_ option:
 
-```
+```ini
 headless_password=supersecretpassword
 ```
 
@@ -73,7 +73,7 @@ You might have to escape certain symbols, such as `$` or `%`, depending on your 
 
 To optionally register your headless server with the internet master server for online play, add the _headless_internet_ option. This is the equivalent of starting an "Internet" server in the GUI (as opposed to a "LAN" server).
 
-```
+```ini
 headless_internet=1
 ```
 
@@ -81,8 +81,8 @@ headless_internet=1
 
 You can configure the headless server's name, password, and internet availability by setting the above options in the [[Preferences file]] (`options.ini`). As with other such settings, you can also launch EmptyEpsilon from the command line with these settings by adding them to the launch command:
 
-```
-EmptyEpsilon headless=scenario_01_waves.lua headless_name=Federation headless_password=supersecretpassword headless_internet=1
+```sh
+EmptyEpsilon headless=scenario_01_basic.lua headless_name=Federation headless_password=supersecretpassword headless_internet=1
 ```
 
 ## Adding player ships
@@ -95,13 +95,13 @@ If you enable the [[httpserver option|HTTP-Server]] (using `httpserver=8080` in 
 
 For example, if you have `curl` installed and _httpserver_ enabled on port 8080, you can spawn an Atlantis into the active scenario by running from the server:
 
-```
+```sh
 curl --data "PlayerSpaceship():setFaction('Human Navy'):setTemplate('Atlantis')" http://localhost:8080/exec.lua
 ```
 
 If you set the _startpaused_ option to `1` (the equivalent of true), run this to unpause the game:
 
-```
+```sh
 curl --data "unpauseGame()" http://localhost:8080/exec.lua
 ```
 

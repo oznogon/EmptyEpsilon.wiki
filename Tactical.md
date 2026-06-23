@@ -3,5 +3,5 @@ Tactical merges functions of the [[Helms]] and [[Weapons]] screens into a single
 ![Tactical screen, with weapons and piloting controls](https://i.imgur.com/XRI0UiR.png)
 
 Capabilities lost:
--   Shield activation or frequency controls. See [[Engineering+|Engineering (plus)]].
+-   Shield activation or frequency controls. See [[Engineering+|Engineering plus]].
 

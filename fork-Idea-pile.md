@@ -198,52 +198,6 @@ Enables:
 - Alternative to single-pilot station for single-player/loose-wheel gameplay [1]
   - Easier/less overwhelming onboarding role to help orient new players (depending on the scenario) [1]
 
-## Internal docking bay controls
-
-https://github.com/oznogon/EmptyEpsilon/tree/docking-bay
-
-- ~~Add role-defined berths that limit and control internal docking~~
-  - ~~Launch/dock ships in Hangar berths~~
-    - ~~If no free Hangars, no docking~~
-    - ~~Scramble button to launch all Hangars~~
-    - Relay accepting/denying docking requests
-    - Can compel nearby ships to initiate docking (or tractor/utility beam?)
-  - ~~Repair ships in Repair berths (at high carrier energy cost)~~
-  - ~~Transfer energy between carrier and berthed ship (limited rate,~~ with a significant waste cost) ~~in Energy berths~~
-  - ~~Transfer weapons and probes between carrier and berthed ship in Supply berths~~ (at a time cost)
-    - Create supply drops in empty Supply berths
-  - ~~Store ships in Storage berths~~
-    - Store arbitrary scriptable cargo in Storage berths
-  - Situationally, whatever else a scenario author wants (scriptable berths/callbacks/custom functions)
-- ~~Transfer ships between berths~~ (at a time cost)
-- Add a cargo/docking bay ship system (power, coolant, damage)? Increase time delays, reduce rates if impaired; can't move or launch berths if unpowered/damaged
-
-Enables:
-
-- Resource management
-- Fewer scripting-side cargo UI hacks
-- Further carrier specialization than jump/warp or armaments (capacity, many support options vs. fast scramble, tunable repair/resupply rates)
-- Fewer "Relay is boring" complaints
-
-### AI drones
-
-- Launch and command AIController-by-default ships that can be overridden and manually controlled by another ship
-  - Associated with a specific ship
-  - Relay of parent ship can open comms without delay
-  - Relay of parent ship can control/direct them like AI ships on GM screen?
-- Weak reactor; own power supply, quickly drained
-- No coolant, no damcon; carrier ship must cool/fix them (auto or docking bay)
-- Attack (beam, small missiles/mines), support (can repair/resupply other ships by docking), recon (shares radar with parent ship like a probe)
-- Control range limited to LRR and radar visibility (except recon)
-- Can be taken over by other factions/captains if hacked?
-- Shuts down? Self-destructs? when parent ship is destroyed
-- Drone control has ship system (power, coolant, damage)? Range modified by capacity? Drones lose control if disabled?
-
-Enables:
-
-- Fewer "Relay is boring" complaints
-- More functionality for player carriers/space stations
-
 ## Rethink hacking mini-games and/or network operations console
 
 - If keyboard present/with OSK and localization support, add typing, word-guess games
@@ -272,39 +226,14 @@ Enables:
 ### Zoomable camera
 
 - Use existing FoV support to zoom main screen
-  - Allow/auto-zoom on target lock view?
-- Reusable on cinematic camera
+  - ~~Allow/auto-zoom on target lock view?~~
+- ~~Reusable on cinematic camera~~
 
 Enables:
 
 - "Magnify!"
 - Better view of distant ships
   - Disable callsigns if radar-obscured
-
-## Improved cinematic camera controller
-
-- FPS-style controls with faster movement speed and smoother camera movement
-- Touch controls
-- Camera is a selectable/movable entity on GM or Spectator views
-  - Only live-update camera position if Spectator view is on the server
-- Multiple, switchable cameras? Multicam view/multiple viewports?
-  - Combine Top Down with cinematic? Make Top Down a camera preset in cinematic?
-- Better/fixed target handling
-  - ~~Multiple angles that keep both ships in view~~ Can reuse main screen target view
-  - Auto-switching based on ship state
-  - Don't cut away when target explodes, that's the best part
-
-Enables:
-
-- Better spectator experience
-
-## Probe camera
-
-- Put camera in probe
-
-Enables:
-
-- Get visual from probe view
 
 ## More main screens
 
@@ -431,3 +360,75 @@ Enables:
 
 - Font- or color-only themes
 - Style property nesting and addressing; no more loading nested style sections (i.e. `button.front`) separately from the parent section (i.e. `button`)
+
+## Improved cinematic camera controller
+
+- ~~FPS-style controls with faster movement speed and smoother camera movement~~
+- ~~Touch controls~~
+- ~~Camera is a selectable/movable entity on GM or Spectator views~~
+  - ~~Only live-update camera position if Spectator view is on the server~~
+- ~~Multiple, switchable cameras? Multicam view/multiple viewports?~~
+  - ~~Combine Top Down with cinematic? Make Top Down a camera preset in cinematic?~~
+- ~~Better/fixed target handling~~
+  - ~~Multiple angles that keep both ships in view~~
+  - ~~Auto-switching based on ship state~~
+  - ~~Don't cut away when target explodes, that's the best part~~
+
+Enables:
+
+- Better spectator experience
+
+## Probe camera
+
+- ~~Put camera in probe~~
+
+Enables:
+
+- Get visual from probe view
+
+## Internal docking bay controls
+
+https://github.com/oznogon/EmptyEpsilon/tree/docking-bay
+
+- ~~Add role-defined berths that limit and control internal docking~~
+  - ~~Launch/dock ships in Hangar berths~~
+    - ~~If no free Hangars, no docking~~
+    - ~~Scramble button to launch all Hangars~~
+    - Relay accepting/denying docking requests
+    - ~~Can compel nearby ships to initiate docking (or tractor/utility beam?)~~
+  - ~~Repair ships in Repair berths (at high carrier energy cost)~~
+  - ~~Transfer energy between carrier and berthed ship (limited rate,~~ with a significant waste cost) ~~in Energy berths~~
+  - ~~Transfer weapons and probes between carrier and berthed ship in Supply berths~~ (at a time cost)
+    - ~~Create supply drops in empty Supply berths~~
+  - ~~Store ships in Storage berths~~
+    - Store arbitrary scriptable cargo in Storage berths
+  - Situationally, whatever else a scenario author wants (scriptable berths/callbacks/custom functions)
+- ~~Transfer ships between berths~~ (at a time cost)
+- ~~Add a cargo/docking bay ship system (power, coolant, damage)? Increase time delays, reduce rates if impaired; can't move or launch berths if unpowered/damaged~~
+
+Enables:
+
+- Resource management
+- Fewer scripting-side cargo UI hacks
+- Further carrier specialization than jump/warp or armaments (capacity, many support options vs. fast scramble, tunable repair/resupply rates)
+- Fewer "Relay is boring" complaints
+
+### AI drones
+
+- ~~Launch and command AIController-by-default ships that can be overridden and manually controlled by another ship~~
+  - ~~Associated with a specific ship~~
+  - ~~Relay of parent ship can open comms without delay~~ Drone controller screen
+  - ~~Relay of parent ship can control/direct them like AI ships on GM screen?~~ Drone controller screen
+- ~~Weak reactor; own power supply, quickly drained~~
+- ~~No coolant, no damcon; carrier ship must cool/fix them (auto or docking bay)~~
+- ~~Attack (beam, small missiles/mines), support (can repair/resupply other ships by docking), recon (shares radar with parent ship like a probe)~~
+- ~~Control range limited to LRR and radar visibility (except recon)~~
+- ~~Can be taken over by other factions/captains if hacked?~~
+- ~~Shuts down? Self-destructs? when parent ship is destroyed~~
+- ~~Drone control has ship system (power, coolant, damage)? Range modified by capacity? Drones lose control if disabled?~~
+
+Enables:
+
+- ~~Fewer "Relay is boring" complaints~~
+- More functionality for player carriers/space stations
+

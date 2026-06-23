@@ -1,14 +1,21 @@
 > To configure EmptyEpsilon for online play over the internet, see [[Internet play]]. Many of these steps might also work for clients connecting to a server that's on the same virtual private network (VPN).
 
-> To automatically connect and reconnect clients to a server, see [[Automatic (re) connection of stations]].
+> To automatically connect and reconnect clients to a server, see [[Automatic connection of stations]].
 
-> To run the server without the UI, for instance on a remote shell, see [[Headless Dedicated Server]].
+> To run the server without the UI, for instance on a remote shell, see [[Headless server]].
 
 ## Network ports
 
 By default, clients communicate with servers over port **35666**. Ensure that this port is open on both the server and any clients. If necessary, set a different port during the server setup.
 
-LAN clients can also autodiscover running EmptyEpsilon servers if UDP port **35666** is open for both systems.
+### How server discovery works
+
+When a client opens the server browser (Start Client), it automatically scans for servers using two methods:
+
+1. **LAN discovery**: The client sends a UDP multicast query to group address `666` on port 35666 every 2 seconds. Servers on the same local network respond, and the client lists them. Servers that stop responding are removed after 30 seconds.
+2. **Master server query**: The client periodically queries the master server URL (configured by the `registry_list_url` preference, default: `http://daid.eu/ee/list.php`) for a list of internet-visible servers.
+
+For LAN discovery to work, both the client and server must have UDP ports **35666** (server query receive) and **35667** (client scanner bind) open.
 
 ## Start the server
 

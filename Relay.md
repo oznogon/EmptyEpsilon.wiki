@@ -22,6 +22,8 @@ Probes cannot be retrieved and can be destroyed by enemies. Your ship's stock of
 
 The Relay officer can set waypoints around the sector. These waypoints appear on the Helms officer's short-range scanner and can guide the ship toward a destination or on a specific route through space. Waypoints are also required when requesting aid, such as reinforcements or supply drops, from friendly stations.
 
+Waypoints support up to 4 independent sets, each of which can be a route (an ordered path) or individual markers. Each set can hold multiple waypoints.
+
 ## Communications
 
 The Relay officer can open communications with stations and other ships. Friendly ships hailed by the Relay officer can take orders, and friendly stations can dispatch backup and supply ships. While your ship is docked at a station, the Relay officer can request rearmament of the ship's missiles and mines; in certain scenarios, you can also speak to people on a station or buy and sell cargo. Some of these requests can cost some of your crew's reputation, which is also tracked by the Relay station.

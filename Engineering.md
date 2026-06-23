@@ -4,7 +4,7 @@ The **Engineering** station manages the ship's repair crews, its power and coola
 
 **This screen is designed for crews of 5-6 officers per bridge.**
 
--   **For crews of 1-4 officers, see the [[Engineering+|Engineering-(plus)]] screen, which adds a shield toggle to Engineering.**
+-   **For crews of 1-4 officers, see the [[Engineering+|Engineering plus]] screen, which adds a shield toggle to Engineering.**
 
 ## Power Management
 
@@ -12,7 +12,7 @@ The Engineering officer can route power to systems by selecting a system and mov
 
 ## Coolant Management
 
-By adding coolant to a system, the Engineering officer can reduce its temperature and prevent the system from damaging the ship. The ship has an unlimited reserve of coolant, but a finite percentage of coolant can be applied at any given time, so the Engineering officer must budget how much coolant each system can receive. A system's change in temperature is indicated by white arrows in the temperature column. The brighter an arrow is, the larger the trend.
+By adding coolant to a system, the Engineering officer can reduce its temperature and prevent the system from damaging the ship. The ship has a limited reserve of coolant (10 units by default), and a finite percentage can be applied at any given time, so the Engineering officer must budget how much coolant each system can receive. A system's change in temperature is indicated by white arrows in the temperature column. The brighter an arrow is, the larger the trend.
 
 ## Repairs
 

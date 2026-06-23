@@ -12,14 +12,15 @@ Official releases are built on Debian Stretch, and this has been tested on Debia
 
 Execute the following command in a terminal window to install the required tools to build:
 
-```
+```sh
 sudo apt-get update
-sudo apt-get install git build-essential cmake python3-minimal mingw-w64 ninja-build p7zip-full zip unzip
+sudo apt-get install git build-essential cmake python3-minimal mingw-w64 \
+  ninja-build p7zip-full zip unzip
 ```
 
 Next, execute the following to get the required source code from GitHub:
 
-```
+```sh
 git clone https://github.com/daid/EmptyEpsilon.git
 git clone https://github.com/daid/SeriousProton.git
 ```
@@ -28,7 +29,7 @@ git clone https://github.com/daid/SeriousProton.git
 
 Run the following commands to build the latest source code:
 
-```
+```sh
 cd SeriousProton
 git checkout master
 git pull
@@ -37,7 +38,11 @@ git checkout master
 git pull
 mkdir -p _build_win32
 cd _build_win32
-cmake .. -G Ninja -DCMAKE_MAKE_PROGRAM=ninja -DCMAKE_TOOLCHAIN_FILE=../cmake/mingw.toolchain -DSERIOUS_PROTON_DIR=../../SeriousProton
+cmake .. \
+  -G Ninja \
+  -DCMAKE_MAKE_PROGRAM=ninja \
+  -DCMAKE_TOOLCHAIN_FILE=../cmake/mingw.toolchain \
+  -DSERIOUS_PROTON_DIR=../../SeriousProton
 ninja package
 ```
 

@@ -1,0 +1,1 @@
+The **Power Management** crew screen is a focused [[Engineering]] screen with power and coolant controls. To route power to systems, move a system's power slider. Overpowering a system above 100% also increases its heat generation and energy draw. Underpowering a system below 100% likewise removes heat from the system and reduces passive energy draw.

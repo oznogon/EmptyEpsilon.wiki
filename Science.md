@@ -12,7 +12,7 @@ The Science station has a long-range radar that can locate ships and objects at 
 
 ## Scanning
 
-You can scan ships to get more information about them. The Science officer must align two of the ship's scanning frequencies with a target to complete the scan. Most ships are unknown (gray) to your crew at the start of a scenario and must be scanned before they can be identified as a friend (green), foe (red), or neutral (blue). A scan also identifies the ship's type, which the Science officer can use to identify its capabilities in the station's database.
+You can scan ships to get more information about them. The Science officer must align the ship's scanning frequencies with a target to complete the scan (the number of frequencies depends on the server's scanning complexity setting). Most ships are unknown (gray) to your crew at the start of a scenario and must be scanned before they can be identified as a friend (green), foe (red), or neutral (blue). A scan also identifies the ship's type, which the Science officer can use to identify its capabilities in the station's database.
 
 ### Deep Scans
 
