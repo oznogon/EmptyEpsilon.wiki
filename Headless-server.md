@@ -43,7 +43,7 @@ Optionally start the scenario in a paused state by adding the _startpaused_ opti
 startpaused=1
 ```
 
-If you do so, you'll need to use the `unpauseGame()` [[scripting function|HTTP Server]] to start the scenario because only the server can pause or unpause a running game.
+If you do so, you'll need to use the `unpauseGame()` scripting function using the [[HTTP server]] or [[Lua console]] to start the scenario because only the server can pause or unpause a running game.
 
 ### _headless_name_ option
 
@@ -91,7 +91,7 @@ There isn't a way to access the GM screen or server creation interface to spawn 
 
 The easiest solution is to include at least one player ship in the scenario before launching the headless server. However, if all player ships in the scenario are destroyed, players won't be able to spawn another ship to continue.
 
-If you enable the [[httpserver option|HTTP-Server]] (using `httpserver=8080` in `options.ini` or on the command line), you can use an [[exec.lua API command|HTTP-Server#execlua]] to spawn a player ship.
+If you enable the [[`httpserver` option|HTTP-server]] (using `httpserver=8080` in `options.ini` or on the command line), you can use an [[exec.lua API command|HTTP-server#execlua]] to spawn a player ship.
 
 For example, if you have `curl` installed and _httpserver_ enabled on port 8080, you can spawn an Atlantis into the active scenario by running from the server:
 

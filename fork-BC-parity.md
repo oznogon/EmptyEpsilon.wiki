@@ -55,7 +55,7 @@
 
 - Autoconnect cancel
 - Collision damage
-- Server name as Preferences File option
+- Server name as Preferences file option
 - Zone points defined in any order
 - OSC support
 

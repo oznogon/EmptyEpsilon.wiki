@@ -7,12 +7,12 @@ During the scenario:
 - Pause button: Pauses the global game state.
 - Intercept All Comms button: Allows the game master to interact with any text message the players initiate such as ship to ship communication or ship to station communication.
 - Faction selector: Select a faction to filter selections within the map.
-- Custom GM functions, which appear as buttons along the left side. See [[Scenario Scripting]] for details.
+- Custom GM functions, which appear as buttons along the left side. See [[Scenario scripting]] for details.
 - Create button: Create a new space object, including ships, stations, and hazards.
 - Global Message button: Allows the game master to send a message to the main screen of every player ship.
 - Player ship selector: Directly select one of the player ships.
-- Copy Selected button: Copy the selected objects' Lua code to paste into a scenario. See [[Scenario Scripting]] for details.
-- opy Scenario button: As Copy Selected, but copies Lua code for everything.
+- Copy Selected button: Copy the selected objects' Lua code to paste into a scenario. See [[Scenario scripting]] for details.
+- Copy Scenario button: As Copy Selected, but copies Lua code for everything.
 
 During the scenario when a player ship is selected:
 

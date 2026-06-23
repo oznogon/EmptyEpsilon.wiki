@@ -8,17 +8,17 @@ Unlike scenario scripts, ship template scripts are loaded when you launch EmptyE
 
 There are several ship template script files in EmptyEpsilon's scripts directory that define ships:
 
--   `shiptemplates/starFighters.lua`: Light fighter-class ships, such as the [[MT52 Hornet]].
--   `shiptemplates/frigates.lua`: Small capital ships, such as the [[Phobos T3]].
--   `shiptemplates/corvette.lua`: Medium capital ships, such as the [[Atlantis X23]].
--   `shiptemplates/dreadnaught.lua`: Heavy capital ships, such as the [[Odin]]. (And for now, _only_ the Odin.)
+- `shiptemplates/starFighters.lua`: Light fighter-class ships, such as the MT52 Hornet.
+- `shiptemplates/frigates.lua`: Small capital ships, such as the Phobos T3.
+- `shiptemplates/corvette.lua`: Medium capital ships, such as the Atlantis X23.
+- `shiptemplates/dreadnaught.lua`: Heavy capital ships, such as the Odin.
 
 Each of these files are loaded by the base `shipTemplates.lua` file. Any modifications you make to ships in these files are loaded when you launch EmptyEpsilon.
 
 > **Note:** There are two more ship template script files that we won't get into here:
 >
-> -   `shiptemplates/stations.lua`: Defines space stations.
-> -   `shiptemplates/OLD.lua`: Defines legacy ships.
+> - `shiptemplates/stations.lua`: Defines space stations.
+> - `shiptemplates/OLD.lua`: Defines legacy ships.
 >
 > Ships in the OLD file are deprecated and might be moved or removed in a future version. When making scenarios, avoid using ships in this file as they might not be available in future versions of EmptyEpsilon.
 
@@ -134,8 +134,8 @@ template:setTubeDirection(3,  90)
 
 The next lines define those tubes, as well as the ship's weapon storage capacity:
 
--   `template:setWeaponStorage("HVLI", 20)` and `template:setWeaponStorage("Homing", 4)` set the ship's [[HVLI]] and [[homing missile]] capacity, respectively, to 20 HVLI and 4 homing missiles.
--   `template:setTubeDirection(0, -90)` sets the first weapon tube's direction in degrees relative to the front of the ship. In this instance, the first and second weapon tubes are aimed off the left side of the ship (-90), and the third and fourth tubes are aimed off the right side (90).
+- `template:setWeaponStorage("HVLI", 20)` and `template:setWeaponStorage("Homing", 4)` set the ship's HVLI and homing missile capacity, respectively, to 20 HVLI and 4 homing missiles.
+- `template:setTubeDirection(0, -90)` sets the first weapon tube's direction in degrees relative to the front of the ship. In this instance, the first and second weapon tubes are aimed off the left side of the ship (-90), and the third and fourth tubes are aimed off the right side (90).
 
 Finally, let's accessorize and describe our ship:
 
@@ -152,7 +152,7 @@ Only its designers know what it's truly capable of achieving.]])
 template:setJumpDriveRange(5000, 100000)
 ```
 
-`template:setDescription(...)` sets the text that appears in the [[Database]] View for this ship model. Note that it uses two square brackets (`[[`), which allows the text to contain line breaks.
+`template:setDescription(...)` sets the text that appears in the [[Database]] view for this ship model. Note that it uses two square brackets (`[[`), which allows the text to contain line breaks.
 
 ### Creating Player Ships
 

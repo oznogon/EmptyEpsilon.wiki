@@ -11,8 +11,8 @@ An MSI installer can be generated, using the [WIX Toolset](https://wixtoolset.or
 
 > ⚠️ NOTE:
 >
-> As of may 2021, the installer is still in early stages and should be considered experimental.
+> As of May 2021, the installer was still in early stages and should be considered experimental.
 
 > ⚠️ MSI and cross-compiling from Linux
 >
-> If you are cross compiling from linux, you will not be able to generate the MSI package through CMake - WIX support is [compiled out of CMake on non-win32 platforms](https://gitlab.kitware.com/cmake/cmake/-/blob/master/Source/CPack/cmCPackGeneratorFactory.cxx#L39)
+> If you are cross compiling from Linux, you can't generate the MSI package through CMake. WIX support is [compiled out of CMake on non-win32 platforms](https://gitlab.kitware.com/cmake/cmake/-/blob/master/Source/CPack/cmCPackGeneratorFactory.cxx#L39).

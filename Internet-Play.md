@@ -71,15 +71,15 @@ For detailed instructions, see [[Setting up a VPS host]].
 
 Cloud compute services allow you to run applications on their hardware and make them accessible over the internet. Common cloud compute providers include [Amazon Web Services (AWS)](https://aws.amazon.com/ec2/), [Google Cloud Services (GCS)](https://cloud.google.com/products/compute), and [Microsoft Azure](https://azure.microsoft.com/en-us/products/category/compute/). As opposed to a [virtual private server](#virtual-private-server), cloud compute services run only the application you specify instead of a full operating system, and they typically run only while that application is active. As such, these services can be more complex to configure than a VPS but can cost even less (or in some cases, nothing) to run.
 
-For detailed instructions, see [[Internet Play ‐ Setting up cloud compute]]. (TODO)
+For detailed instructions, see [[Setting up cloud compute]]. (TODO)
 
 ### Proxy servers
 
-[Proxy servers](Proxy-Server) are servers that simply pass game data back and forth between clients and an EmptyEpsilon server. A proxy server requires few server resources, can make connecting without port forwarding and across firewalls easier, and can help scale EmptyEpsilon games up for a larger number of players by distributing server load.
+[[Proxy server]]s are servers that simply pass game data back and forth between clients and an EmptyEpsilon server. A proxy server requires few server resources, can make connecting without port forwarding and across firewalls easier, and can help scale EmptyEpsilon games up for a larger number of players by distributing server load.
 
 You can run a proxy server locally, on a VPS, or on a cloud compute service. Using a VPS or cloud compute to run a reverse proxy server, which only forwards data between your local server and internet-connected players, can give you the benefits of running a local server without needing to configure firewalls and port forwarding.
 
-For detailed instructions, see the [[Proxy Server]] documentation.
+For detailed instructions, see the [[Proxy server]] documentation.
 
 ## Start the server
 
@@ -123,7 +123,7 @@ EmptyEpsilon server_scenario=scenario_00_basic.lua
 
 In either case, EmptyEpsilon skips most of the server configuration steps, starts, and launches directly into the ship selection screen.
 
-For details, see [[Preferences File#Networking options]].
+For details, see [[Preferences file#Networking options]].
 
 ### Headless servers
 
@@ -175,4 +175,4 @@ If the server has a domain name associated with its IP address, players can opti
 
 In addition to the official master server, you can run your own. This is an advanced task that requires you to set up and run a web server and database.
 
-See the [SeriousProton documentation](https://github.com/daid/SeriousProton/tree/master/masterserver) for detailed instructions on setting up the server, and the [[Preferences File]] document for the required `registry_list_url` and `registry_registration_url` settings that players must set to use that master server.
+See the [SeriousProton documentation](https://github.com/daid/SeriousProton/tree/master/masterserver) for detailed instructions on setting up the server, and the [[Preferences file]] document for the required `registry_list_url` and `registry_registration_url` settings that players must set to use that master server.

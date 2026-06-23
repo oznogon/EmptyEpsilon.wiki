@@ -1,4 +1,4 @@
-The **Single pilot** crew screen merges parts of the [[Helms]], [[Weapons]] and [[Relay]] crew screens into one screen.
+The **single pilot** crew screen merges parts of the [[Helms]], [[Weapons]] and [[Relay]] crew screens into one screen.
 
 ![The single pilot view with main screen on the right, radar on the left, and weapons, piloting, communications, and defensive controls](https://i.imgur.com/xTz19DD.png)
 

@@ -1,15 +1,17 @@
-⚠️ This guide assumes some knowledge of Visual Studio and Git under windows.
+> This guide assumes some knowledge of Visual Studio and Git under Windows.
+> 
+> MSVC is not an offically supported build method, and these instructions were community driven. See [[Build for Windows with MSVC Build Tools]] for a command-line build option.
+> 
+> To build EmptyEpsilon for Windows, the supported methods are cross-compilation in [[Build for Windows on Linux]] or [[Build for Windows on WSL]].
 
-⚠️ MSVC is not an build method "officially" supported by the project, these instructions are community driven. Patches that improve MSVC support are welcome, but MSVC builds are not guaranteed to work.
-
-_Some [additional notes are available in subpage](https://github.com/daid/EmptyEpsilon/wiki/Build-%E2%80%90-Windows-with-MSVS-%E2%80%90-Additional-Notes), however, they have not been fully tested. A build method using the command line-only MSVC Build Tools is documented at [[Build ‐ Windows with Build Tools]]._
+You can build EmptyEpsilon using Microsoft's [Visual Studio](https://visualstudio.microsoft.com/) C++ support.
 
 ## Prerequisites
 
-* [Microsoft Visual Studio](https://visualstudio.microsoft.com/). The Community Edition is free.
-* [CMake](https://cmake.org/download/) (`winget install Kitware.CMake`), at least 3.10.
-* [SDL2 VC development libraries](https://libsdl.org/release/SDL2-devel-2.32.10-VC.zip).
-* A flavor of git tool.
+- [Microsoft Visual Studio](https://visualstudio.microsoft.com/). The Community Edition is free.
+- [CMake](https://cmake.org/download/) (`winget install Kitware.CMake`), at least 3.10.
+- [SDL2 VC development libraries](https://libsdl.org/release/SDL2-devel-2.32.10-VC.zip).
+- A flavor of git tool.
 
 Clone both [`daid/EmptyEpsilon`](https://github.com/daid/EmptyEpsilon) and [`daid/SeriousProton`](https://github.com/daid/SeriousProton).
 
@@ -50,21 +52,21 @@ target_link_libraries(SDL2::SDL2 INTERFACE SDL2::SDL2main)
 ```
 
 1. Run the CMake GUI (`cmake-gui`)
-2. Click `Browse source...` and browse to your cloned `daid/EmptyEpsilon`
-3. click `Browse build...` and select an appropriate location.
-4. Click `Add Entry...`:
-    * Name: `SERIOUS_PROTON_DIR`
-    * Type: `PATH`
-    * Value: Browse to your cloned `daid/SeriousProton`
-5. Click `Add Entry...` (again):
-    * Name: `SDL2_DIR`
-    * Type: `PATH`
-    * Value: Browse to where you created the `sdl2-config.cmake`file.
-6. Click `Configure`
-    * Select your appropriate project versions and compiler arch. The defaults are a good choice.
-    * You may get "Permission Denied" errors. If this happens, try running CMake as administrator.
-7. Click `Generate`
-8. Click `Open Project` or browse to the build directory you chose and open the sln from there.
+1. Click `Browse source...` and browse to your cloned `daid/EmptyEpsilon`
+1. click `Browse build...` and select an appropriate location.
+1. Click `Add Entry...`:
+   - Name: `SERIOUS_PROTON_DIR`
+   - Type: `PATH`
+   - Value: Browse to your cloned `daid/SeriousProton`
+1. Click `Add Entry...` (again):
+   - Name: `SDL2_DIR`
+   - Type: `PATH`
+   - Value: Browse to where you created the `sdl2-config.cmake`file.
+1. Click `Configure`
+   - Select your appropriate project versions and compiler arch. The defaults are a good choice.
+   - You may get "Permission Denied" errors. If this happens, try running CMake as administrator.
+1. Click `Generate`
+1. Click `Open Project` or browse to the build directory you chose and open the sln from there.
 
 ## Building
 

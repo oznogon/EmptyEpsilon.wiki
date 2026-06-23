@@ -6,9 +6,9 @@ The **Weapons** crew screen targets, arms, and fires the ship's weapons and mana
 
 **This screen is designed for crews of 5-6 officers per bridge.**
 
-- **For very crews of more than 6 officers, or for officers using more than one screen at a time, see:
-  - [[Beam weapons (crew screen)]] and [[Missile weapons (crew screen)]], which allow these weapons to each be targeted independently of one another
-  - The [[Target analysis]] crew screen, which allows the [[Science]] officer to quickly and visually report a target's tactical information to the Weapons officer.
+- **For crews of more than 6 officers, or for officers using more than one screen at a time, see:**
+  - **[[Beam weapons (crew screen)]] and [[Missile weapons (crew screen)]]**, which allow these weapons to each be targeted independently of one another
+  - **The [[Target analysis]] crew screen**, which allows the [[Science]] officer to quickly and visually report a target's tactical information to the Weapons officer.
 - **For crews of 3-4 officers, see the [[Tactical]] crew screen, which combines functions of [[Helms]] and Weapons into a single crew screen.**
 - **For single-person crews, see the [[Single pilot]] crew screen, which combines some functions of Helms, Weapons, and [[Relay]].**
 

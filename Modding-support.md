@@ -7,7 +7,7 @@ This means when the game looks for a file, it first looks in the `mod` directory
 
 This allows mods to replace scripts, images, sounds, music, 3D models and textures, and GUI images that are used by the game, without needing to modify the game's default contents. Anything not defined by the mod uses EmptyEpsilon's default assets. This makes it easier to create, distribute, and switch between different sets of content while still able to rely on default assets.
 
-For GUI themes, which can be selected in-game, see [[GUI themeing]]. See also [[Adding 3D models]], [[Creating ship templates]], and [[Audio]].
+For GUI themes, which can be selected in-game, see [[GUI theming]]. See also [[Adding 3D models]], [[Creating ship templates]], and [[Audio]].
 
 ## Enabling a downloaded mod
 
@@ -21,7 +21,7 @@ For GUI themes, which can be selected in-game, see [[GUI themeing]]. See also [[
    mod=folder_name
    ```
 
-Your `mods` folder can contain multiple mods, and the `mod` [[preference|Preferences File]] determines which mod is applied.
+Your `mods` folder can contain multiple mods, and the `mod` [[preference|Preferences file]] determines which mod is applied.
 
 ### How mods work
 

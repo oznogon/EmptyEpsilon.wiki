@@ -1,4 +1,4 @@
-For general internet play information, see [[Internet Play]].
+For general internet play information, see [[Internet play]].
 
 If port forwarding doesn't work for you, you can create an inexpensive virtual private server (VPS) and run your EmptyEpsilon host on it. The game's low system requirements mean you can run games for less than US$0.01/hour.
 
@@ -332,7 +332,7 @@ When using a reverse proxy, players can connect to the Hetzner server's IP addre
    EmptyEpsilon proxy=listen
    ```
 
-1. On your local computer, run the same version of EmptyEpsilon that you installed on the server with the `serverproxy` Preferences File setting set to the server's IP address.
+1. On your local computer, run the same version of EmptyEpsilon that you installed on the server with the `serverproxy` Preferences file setting set to the server's IP address.
 
    For example, using our example server IP from before, either add or set `serverproxy=40.50.60.70` in your EmptyEpsilon `options.ini` file or run:
 

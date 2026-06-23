@@ -2,7 +2,7 @@ You can configure each crew screen to connect to EmptyEpsilon automatically upon
 
 ## Example
 
-Adding the following lines to the [[Preferences File]] (`options.ini`) on a device will make it automatically connect to [[Single pilot]] crew position, with control over main screen, of any un-crewed bomber-type ship upon launch:
+Adding the following lines to the [[Preferences file]] (`options.ini`) on a device will make it automatically connect to [[Single pilot]] crew position, with control over main screen, of any un-crewed bomber-type ship upon launch:
 
 ```ini
 autoconnect=9
@@ -14,7 +14,7 @@ The client attempts to automatically discover the server, assuming that the serv
 
 ## Autoconnection parameters
 
-You can configure autoconnection settings in the Preferences File (or, like all preferences, as command-line flags) using these parameters:
+You can configure autoconnection settings in the Preferences file (or, like all preferences, as command-line flags) using these parameters:
 
 ### autoconnect
 
@@ -142,4 +142,4 @@ INFO: Auto connect filter: type = Atlantis
 
 If the server is running a scenario that has a player ship matching the parameters, but autoconnect still isn't connecting, make sure the server is on the same Wi-Fi or wired LAN network, and that its firewall allows connections over TCP on the server's configured port (default 35666).
 
-To change a ship to match the parameters, e.g. to change a ship's callsign, you can use the GM screen's Tweak menu on the server or use Lua scripting with the [[HTTP Server]] or [[Lua console]] . The autoconnect client frequently retries connections and should connect to a modified ship quickly after changing its properties.
+To change a ship to match the parameters, e.g. to change a ship's callsign, you can use the GM screen's Tweak menu on the server or use Lua scripting with the [[HTTP server]] or [[Lua console]] . The autoconnect client frequently retries connections and should connect to a modified ship quickly after changing its properties.

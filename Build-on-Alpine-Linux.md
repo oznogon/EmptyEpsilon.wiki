@@ -1,6 +1,6 @@
 **Current as of 2026-01-08 on Alpine latest (3.23.2).**
 
-Tested on an x64 device. For detailed instructions for building with Alpine on a Raspberry Pi, see [[Build ‐ RPi ‐ Alpine]].
+Tested on an x64 device. For detailed instructions for building with Alpine on a Raspberry Pi, see [[Build on Alpine Linux for Raspberry Pi]].
 
 For generic build instructions and additional options, see [[Build]].
 
@@ -24,7 +24,7 @@ apk add git cmake ninja build-base sdl2-dev freetype-dev opus-dev
 
 Create a working directory, then from within it run:
 
-```
+```sh
 git clone https://github.com/daid/SeriousProton.git
 git clone https://github.com/daid/EmptyEpsilon.git
 cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja
@@ -33,13 +33,13 @@ cmake --build EmptyEpsilon/_build
 
 To launch the build without installing, run:
 
-```
+```sh
 (cd EmptyEpsilon && _build/EmptyEpsilon)
 ```
 
 To install this build globally on your local system, run:
 
-```
+```sh
 sudo cmake --build EmptyEpsilon/_build --target install
 ```
 

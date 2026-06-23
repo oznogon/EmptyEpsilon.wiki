@@ -2,7 +2,7 @@ EmptyEpsilon supports background music playback and multi-channel positional aud
 
 Music must be **Ogg Vorbis** (`.ogg`). Sound effects support both Ogg Vorbis and **16-bit uncompressed PCM WAV** (`.wav`, mono or stereo).
 
-All audio preferences are configured in the [[Preferences file]] (`options.ini`), and some sound effects can be themed using the [[GUI themeing]] system.
+All audio preferences are configured in the [[Preferences file]] (`options.ini`), and some sound effects can be themed using the [[GUI theming]] system.
 
 ## Sound types
 
@@ -22,7 +22,7 @@ The impulse sound:
 
 ### Utility beam sound
 
-A looping sound that plays while firing the utility beam. The sound file is defined by the [[GUI themeing|GUI theme's]] `utility_beam.active` style. It fades in when the beam starts firing and fades out when it stops, with pitch and volume scaling based on the beam system's effectiveness.
+A looping sound that plays while firing the utility beam. The sound file is defined by the [[GUI theming|GUI theme's]] `utility_beam.active` style. It fades in when the beam starts firing and fades out when it stops, with pitch and volume scaling based on the beam system's effectiveness.
 
 ### Music
 

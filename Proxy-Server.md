@@ -1,24 +1,26 @@
-Game clients can connect to a proxy EmptyEpsilon server as if it were the game server. This can help distribute client connections across multiple servers, and can allow for easier network traversal for clients that can connect to the proxy but not directly to the game server.
+EmptyEpsilon can be run as a **proxy server** that only relays traffic from clients to a game server.
 
-**Note:** The proxy server does not proxy `httpserver`/HTTP API requests.
+Game clients can connect to a proxy server as if it were the game server. This can help distribute client connections across multiple servers, and can allow for easier network traversal for clients that can connect to the proxy but not directly to the game server.
+
+> **Note:** The proxy server does not proxy `httpserver`/HTTP API requests.
 
 ## Full proxy preference format
 
 The `proxy` preference uses a colon-delimited format:
 
-```
+```ini
 proxy=host:port:password:listenPort:proxyName
 ```
 
-When the host is `listen`, the proxy starts in **reverse proxy** mode (see below). Otherwise, it operates in **forward proxy** mode.
+When the host is set to `listen`, the proxy starts in [**reverse proxy** mode](#configuring-a-reverse-proxy). Otherwise, it operates in [**forward proxy** mode](#configuring-a-forward-proxy).
 
-| Part | Default | Description |
-|------|---------|-------------|
-| `host` | (required) | Game server IP or hostname, or the word `listen` for reverse proxy |
-| `port` | `35666` | Game server port |
-| `password` | (empty) | Password the proxy authenticates clients against |
-| `listenPort` | `35666` | Port the proxy listens on for incoming connections |
-| `proxyName` | (empty) | If set, the proxy responds to LAN discovery queries, making it visible in the server browser |
+| Part         | Default    | Description |
+| ------------ | ---------- | ----------- |
+| `host`       | (required) | Game server IP or hostname, or the word `listen` for reverse proxy |
+| `port`       | `35666`    | Game server port |
+| `password`   | (empty)    | Password the proxy authenticates clients against |
+| `listenPort` | `35666`    | Port the proxy listens on for incoming connections |
+| `proxyName`  | (empty)    | If set, the proxy responds to LAN discovery queries, making it visible in the server browser |
 
 On the server side, `serverproxy=host:port` tells the game server to connect to a reverse proxy's address.
 
