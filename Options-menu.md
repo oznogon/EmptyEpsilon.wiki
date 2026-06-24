@@ -20,6 +20,9 @@ To save the options without leaving the screen, click **Save** at the bottom-lef
 - **Field of View (FoV):** Sets the default field of view, in degrees. Defaults to 60, and can range from 30 to 140.
 
   Some camera functions zoom onto a subject by temporarily changing the field of view. Changing the default FoV sets the base FoV used at normal (1x) zoom.
+- **Dynamic nebula lighting:** If enabled, weapons, explosions, engine exhaust, and shield hits cast colored dynamic lights onto nebula clouds, illuminating them from within. Disabling this can improve performance on systems with many active effects inside a nebula. Defaults to enabled.
+- **Nebula fog:** If enabled, the camera's view distance is reduced and fog is applied while the camera is inside a nebula cloud, obscuring distant objects. Disabling this removes the fog effect, revealing distant objects even while inside a nebula. Defaults to enabled.
+- **Draw distance:** Sets the maximum view distance (in world units) at which objects are rendered, from 1,000 to 100,000. Defaults to 25,000. Lower values reduce distant object rendering, which can improve performance. Higher values render objects at greater distances.
 
 ## Audio options
 

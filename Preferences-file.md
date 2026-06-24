@@ -21,7 +21,10 @@ You can change this by setting the `$EE_CONF_DIR` environment variable.
 - `fullscreen`: Enable fullscreen mode. If disabled, run in windowed mode.
 - `gl_debug`: Enables [OpenGL debug output](https://www.khronos.org/opengl/wiki/Debug_Output). Defaults to disabled except in debug builds (see [[Build with debugging]]).
   - `gl_debug_synchronous`: If enabled, OpenGL debug messages are produced synchronously if possible. Defaults to disabled except in debug builds, and has no effect if gl_debug is not enabled.
+- `default_draw_distance`: Sets the maximum view distance, in world units, at which objects are rendered. Values range from 1000 to 100000. Defaults to `25000`.
+- `dynamic_nebula_lighting`: Toggles dynamic lighting on nebula clouds from weapons, explosions, engine exhaust, and shield hits. Defaults to `1` (enabled).
 - `main_screen_camera_fov`: Sets the field of view, in degrees, for the main screen view. Defaults to `60`.
+- `nebula_fog`: Toggles the fog effect applied while the camera is inside a nebula cloud. When enabled, distant objects are obscured and the view distance is reduced inside the nebula. Defaults to `1` (enabled).
 - `main_screen_flags`, `ship_window_flags`: Sets the visibility of spacedust, headings, and callsigns on the main screen and ship window views, respectively. These are additive flags, and the sum of the values determines which features are enabled. `main_screen_flags` defaults to `7`; `ship_window_flags` defaults to `1`.
 
   For example, to enable only spacedust and disable the rest, use the value `1`. To enable only headings, use `2`. To enable only callsigns, use `4`.
