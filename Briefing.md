@@ -1,0 +1,3 @@
+The **briefing** screen displays a presentation-style briefing defined by the current [[scenario script|Scenario scripting]] or by other Lua scripting interactions. The presentation can include audio files, images, and text captions. Navigation controls at the bottom of the screen allow the presenter to navigate forward and backward, or to autoplay the presentation through its script-defined audio file lengths or timers.
+
+[[Game Master]]s can use the briefing screen to present mission details to [[Captain]]s and their crews, and Captains can use the briefing screen to refer back to mission details while deployed.

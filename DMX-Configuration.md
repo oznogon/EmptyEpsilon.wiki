@@ -47,11 +47,28 @@ The `port` parameter defines the serial port where your DMX device is connected.
 The serial port might be defined with a "pseudo" name. For example, in Windows you can use `port = \Device\USBSER@@@` to connect to any Arduino connected to the system, no matter the port number.
 You can also have multiple hardware definitions.
 
-You can also define how many channels are available for the device via the `channel` parameter. This defaults to `512` if not defined.
+You can also define how many channels are available for the device via the `channels` parameter. This defaults to `512` if not defined.
 
-For Hue devices, you can define the Hue bridge's IP address with the `ip` parameter. **As of October 2025, Hue v2 API devices might not be tested or supported by EmptyEpsilon.** By default, EmptyEpsilon automatically requests a username from the bridge (which requires the Link button to be pressed on the bridge) and saves it to a `philips_hue.name` file.
+For Hue devices, you can define the Hue bridge's IP address with the `ip` parameter. **As of October 2025, Hue v2 API devices might not be tested or supported by EmptyEpsilon.** By default, EmptyEpsilon automatically requests a username from the bridge (which requires the Link button to be pressed on the bridge) and saves it to a `philips_hue.name` user file. You can override the username with the `username` setting, or change the file path with the `userfile` setting (e.g., `userfile = my_hue_user.txt`). The port can be configured with the `port` parameter (defaults to the Hue bridge standard port).
 
-Examples:
+`uDMXDevice` is a Windows-only device that uses `uDMX.dll`. It requires no additional configuration beyond the device name; the DLL handles device discovery.
+
+`sACNDevice` (Streaming ACN, E1.31) sends DMX over the network. Additional configuration parameters:
+
+- `universe`: The sACN universe number (1–63999). Defaults to `1`.
+- `resend_delay`: Milliseconds between packet resends. Defaults to `50`.
+- `multicast`: Set to `1` to use multicast instead of broadcast. Defaults to `0` (broadcast).
+
+Example:
+
+```
+[hardware]
+device = sACNDevice
+universe = 1
+resend_delay = 50
+multicast = 0
+channels = 512
+```
 
 ```
 [hardware]
@@ -107,6 +124,8 @@ We can configure this value in three ways.
 - Values between 0 and 255 are accepted. 
 - Decimal numbers needs to be wrapped in square brakets `[100]`.
 - Nice and clean way to trigger that specific channel on your DMX devices. 
+
+For multi-channel targets, values and parameters can be specified as comma-separated lists to assign different settings per channel.
  
 #### `[state]`
 
@@ -146,10 +165,10 @@ target = WarningLight
 value = 0.5
 ```
 
-State can also have effects. three different effects are supported, `Glow`, `Blink`, and `Variable`.
+State can also have effects. Five effects are supported: `static`, `Glow`, `Blink`, `Variable`, and `noise`.
 
 `Glow`
-value goes from `min_value` to `max_value` in `time`, then back down.
+value goes from `min_value` to `max_value` in `time`, then back down. Supports per-channel `min_value` and `max_value` when targeting a multi-channel device (provide comma-separated values).
 ```
 [state]
 condition = ShieldsUp
@@ -172,7 +191,7 @@ off_time = 0.1          # Seconds
 ```
 
 `Variable`
-value follows a condition value, mapping values between `min_input` and `max_input` to `min_output` and `max_output`
+value follows a condition value, mapping values between `min_input` and `max_input` to `min_output` and `max_output`. Supports per-channel `min_input`, `max_input`, `min_output`, and `max_output` when targeting a multi-channel device (provide comma-separated values). The `input` field specifies which game variable(s) to read.
 ```
 [state]
 condition = HasShip
@@ -184,6 +203,30 @@ max_input = 100
 min_output = 0.0
 max_output = 1.0
 ```
+
+`noise`
+value generates random values between `min_value` and `max_value`. Optionally smooths transitions between random values using the `smoothness` parameter (in seconds). Without `smoothness`, each update generates an immediate new random value.
+```
+[state]
+condition = HasShip
+target = WarningLights
+effect = noise             # Effect name
+min_value = 0.0
+max_value = 1.0
+smoothness = 0.5           # Optional: seconds between smooth transitions
+```
+
+When using effects on multi-channel targets, effect parameters like `min_value`, `max_value`, `min_input`, `max_input`, `min_output`, `max_output`, `on_value`, `off_value` can be specified as comma-separated lists to assign different values per channel. For example, a 3-channel `Glow` effect:
+```
+[state]
+condition = HasShip
+target = 4channelSpot
+effect = Glow
+min_value = 0.0, 0.3, 0.5
+max_value = 1.0, 0.7, 0.9
+time = 1.0
+```
+The number of values in the comma-separated list is cycled: if you provide fewer values than channels, the list wraps around.
 
 #### `[event]`
 
@@ -221,81 +264,81 @@ value = 1.0
 
 Conditions for states, or triggers for events can be based of the following properties. All these properties are based on the current ship that you are flying.
 
-| Property                     | Description                                                              | Value     |
-|-------------------------------|--------------------------------------------------------------------------|-----------|
-| `Always`                      | Always active                                                            | `1.0`     |
-| `HasShip`                     | 1 when you have a ship or it's selected. Otherwise 0.                    | `0` / `1` |
-| `Hull`                        | 0 to 100 hull percentage.                                                | `0..100`  |
-| `FrontShield`                 | 0 to 100 shield percentage.                                              | `0..100`  |
-| `RearShield`                  | 0 to 100 shield percentage.                                              | `0..100`  |
-| `Shield0`                     | 0 to 100 shield percentage. Same as Front shield.                        | `0..100`  |
-| `Shield1`                     | 0 to 100 shield percentage. Same as Rear shield.                         | `0..100`  |
-| `Shield[2-7]`                 | 0 to 100 shield percentage. Additional shields, not yet supported.       | `0..100`  |
-| `Energy`                      | 0 to 100 energy percentage your ship has.                                | `0..100`  |
-| `ShieldsUp`                   | 1 when your shields are up, 0 when they are down.                        | `0` / `1` |
-| `Impulse`                     | Amount of impulse output in -1 (full reverse) to 1 (full forward)        | `-1..1`   |
-| `Warp`                        | Amount of warp, from 0 to 4                                              | `0..4`    |
-| `Docking`                     | While docking, or docked, this is 1. Else it is 0.                       | `0` / `1` |
-| `Docked`                      | If we are actually docked, this is 1. Else it is 0.                      | `0` / `1` |
-| `InNebula`                    | If we are in a nebula, this is 1, else it is 0.                          | `0` / `1` |
-| `IsJammed`                    | If we are being jammed, this is 1. Else it is 0.                         | `0` / `1` |
-| `Jumping`                     | If we are counting down to jump, this is 1. Else it is 0.                | `0` / `1` |
-| `Jumped`                      | After jump this is 1 for 1 second.                                       | `0` / `1` |
-| `Alert`                       | True if alert is yellow or red, 0 if no alert.                           | `0` / `1` |
-| `YellowAlert`                 | True if alert level is yellow.                                           | `0` / `1` |
-| `RedAlert`                    | True if alert level is red.                                              | `0` / `1` |
-| `TubeLoaded[0-16]`            | If we have a weapon loaded in this tube it is 1. Else it is 0.           | `0` / `1` |
-| `TubeLoading[0-16]`           | When loading this tube, this property is 1. Else it is 0.                | `0` / `1` |
-| `TubeUnloading[0-16]`         | When unloading this tube, this property is 1. Else it is 0.              | `0` / `1` |
-| `TubeUnloading[0-16]`         | When unloading this tube, this property is 1. Else it is 0.              | `0` / `1` |
-| `TubeFiring[0-16]`            | When firing a tube, this property is 1. Else it is 0.                    | `0` / `1` |
-| `SelfDestruct`                | When Self Destruct is activated, this property is 1. Else it is 0.       | `0` / `1` |
-| `SelfDestructCountdown`       | Self destruct countdown is happening, this property is 1. Else it is 0.  | `0` / `1` |
-| `reactorHealth`               | 0 to 100 Reactor health level                                            | `0..100`  |
-| `reactorPower`                | 0 to 100 Reactor Power Level                                             | `0..100`  |
-| `reactorHeat`                 | 0 to 100 Reactor heat level                                              | `0..100`  |
-| `reactorCoolant`              | 0 to 100 Reactor coolant level                                           | `0..100`  |
-| `reactorHacked`               | 0 to 100 Reactor hacked level                                            | `0..100`  |
-| `beamweaponsHealth`           | 0 to 100 Beam Weapons health level                                       | `0..100`  |
-| `beamweaponsPower`            | 0 to 100 Beam Weapons power level                                        | `0..100`  |
-| `beamweaponsHeat`             | 0 to 100 Beam Weapons heat level                                         | `0..100`  |
-| `beamweaponsCoolant`          | 0 to 100 Beam Weapons coolant level                                      | `0..100`  |
-| `beamweaponsHacked`           | 0 to 100 Beam Weapons hacked level                                       | `0..100`  |
-| `missilesystemHealth`         | 0 to 100 Missile System health level                                     | `0..100`  |
-| `missilesystemPower`          | 0 to 100 Missile System power level                                      | `0..100`  |
-| `missilesystemHeat`           | 0 to 100 Missile System heat level                                       | `0..100`  |
-| `missilesystemCoolant`        | 0 to 100 Missile System coolant level                                    | `0..100`  |
-| `missilesystemHacked`         | 0 to 100 Missile System hacked level                                     | `0..100`  |
-| `maneuveringHealth`           | 0 to 100 Maneuvering health level                                        | `0..100`  |
-| `maneuveringPower`            | 0 to 100 Maneuvering power level                                         | `0..100`  |
-| `maneuveringHeat`             | 0 to 100 Maneuvering heat level                                          | `0..100`  |
-| `maneuveringCoolant`          | 0 to 100 Maneuvering coolant level                                       | `0..100`  |
-| `maneuveringHacked`           | 0 to 100 Maneuvering hacked level                                        | `0..100`  |
-| `impulseHealth`               | 0 to 100 Impulse Engines health level                                    | `0..100`  |
-| `impulsePower`                | 0 to 100 Impulse Engines power level                                     | `0..100`  |
-| `impulseHeat`                 | 0 to 100 Impulse Engines heat level                                      | `0..100`  |
-| `impulseCoolant`              | 0 to 100 Impulse Engines coolant level                                   | `0..100`  |
-| `impulseHacked`               | 0 to 100 Impulse Engines hacked level                                    | `0..100`  |
-| `warpHealth`                  | 0 to 100 Warp Drive health level                                         | `0..100`  |
-| `warpPower`                   | 0 to 100 Warp Drive power level                                          | `0..100`  |
-| `warpHeat`                    | 0 to 100 Warp Drive heat level                                           | `0..100`  |
-| `warpCoolant`                 | 0 to 100 Warp Drive coolant level                                        | `0..100`  |
-| `warpHacked`                  | 0 to 100 Warp Drive hacked level                                         | `0..100`  |
-| `jumpdriveHealth`             | 0 to 100 Jump Drive health level                                         | `0..100`  |
-| `jumpdrivePower`              | 0 to 100 Jump Drive power level                                          | `0..100`  |
-| `jumpdriveHeat`               | 0 to 100 Jump Drive heat level                                           | `0..100`  |
-| `jumpdriveCoolant`            | 0 to 100 Jump Drive coolant level                                        | `0..100`  |
-| `jumpdriveHacked`             | 0 to 100 Jump Drive hacked level                                         | `0..100`  |
-| `frontshieldHealth`           | 0 to 100 Front Shield health level                                       | `0..100`  |
-| `frontshieldPower`            | 0 to 100 Front Shield power level                                        | `0..100`  |
-| `frontshieldHeat`             | 0 to 100 Front Shield heat level                                         | `0..100`  |
-| `frontshieldCoolant`          | 0 to 100 Front Shield coolant level                                      | `0..100`  |
-| `frontshieldHacked`           | 0 to 100 Front Shield hacked level                                       | `0..100`  |
-| `rearshieldHealth`            | 0 to 100 Rear Shield health level                                        | `0..100`  |
-| `rearshieldPower`             | 0 to 100 Rear Shield power level                                         | `0..100`  |
-| `rearshieldHeat`              | 0 to 100 Rear Shield heat level                                          | `0..100`  |
-| `rearshieldCoolant`           | 0 to 100 Rear Shield coolant level                                       | `0..100`  |
-| `rearshieldHacked`            | 0 to 100 Rear Shield hacked level                                        | `0..100`  |
- 
-
-(If you need more options. Feel free to file an issue)
+| Property                | Description                                                        | Value      |
+| ----------------------- | ------------------------------------------------------------------ | ---------- |
+| `Always`                | Always active                                                      | `1.0`      |
+| `HasShip`               | 1 when you have a ship or it's selected. Otherwise 0.              | `0` / `1`  |
+| `Hull`                  | 0 to 100 hull percentage.                                          | `0..100`   |
+| `FrontShield`           | 0 to 100 shield percentage.                                        | `0..100`   |
+| `RearShield`            | 0 to 100 shield percentage.                                        | `0..100`   |
+| `Shield0`               | 0 to 100 shield percentage. Same as Front shield.                  | `0..100`   |
+| `Shield1`               | 0 to 100 shield percentage. Same as Rear shield.                   | `0..100`   |
+| `Shield[2-7]`           | 0 to 100 shield percentage.                                        | `0..100`   |
+| `Energy`                | 0 to 100 energy percentage your ship has.                          | `0..100`   |
+| `ShieldsUp`             | 1 when your shields are up, 0 when they are down.                  | `0` / `1`  |
+| `ShieldsCalibrating`    | 0 to 1, shield calibration progress (delay/calibration_time).      | `0.0..1.0` |
+| `Impulse`               | Amount of impulse output in -1 (full reverse) to 1 (full forward)  | `-1..1`    |
+| `Warp`                  | Amount of warp, from 0 to 4                                        | `0..4`     |
+| `Docking`               | While docking, this is 1. Else it is 0. (See also `Docked`.)       | `0` / `1`  |
+| `Docked`                | If we are actually docked, this is 1. Else it is 0.                | `0` / `1`  |
+| `InNebula`              | If we are in a nebula, this is 1, else it is 0.                    | `0` / `1`  |
+| `IsJammed`              | If we are being jammed, this is 1. Else it is 0.                   | `0` / `1`  |
+| `Jumping`               | If we are counting down to jump, this is 1. Else it is 0.          | `0` / `1`  |
+| `Jumped`                | After jump this is 1 for approximately 2 seconds.                  | `0` / `1`  |
+| `Alert`                 | True if alert is yellow or red, 0 if no alert.                     | `0` / `1`  |
+| `YellowAlert`           | True if alert level is yellow.                                     | `0` / `1`  |
+| `RedAlert`              | True if alert level is red.                                        | `0` / `1`  |
+| `TubeLoaded[0-15]`      | If we have a weapon loaded in this tube it is 1. Else it is 0.     | `0` / `1`  |
+| `TubeLoading[0-15]`     | When loading this tube, this property is 1. Else it is 0.          | `0` / `1`  |
+| `TubeUnloading[0-15]`   | When unloading this tube, this property is 1. Else it is 0.        | `0` / `1`  |
+| `TubeFiring[0-15]`      | When firing a tube, this property is 1. Else it is 0.              | `0` / `1`  |
+| `SelfDestruct`          | When Self Destruct is activated, this property is 1. Else it is 0. | `0` / `1`  |
+| `SelfDestructCountdown` | Self destruct countdown in progress, value is countdown/10.0.      | `0.0..1.0` |
+| `UtilityBeamActive`     | 1 when the utility beam is active.                                 | `0` / `1`  |
+| `UtilityBeamFiring`     | 1 while the utility beam is firing.                                | `0` / `1`  |
+| `UtilityBeamCooldown`   | 0 to 1, utility beam cooldown progress.                            | `0.0..1.0` |
+| `reactorHealth`         | 0 to 100 Reactor health level                                      | `0..100`   |
+| `reactorPower`          | 0 to 100 Reactor Power Level                                       | `0..100`   |
+| `reactorHeat`           | 0 to 100 Reactor heat level                                        | `0..100`   |
+| `reactorCoolant`        | 0 to 100 Reactor coolant level                                     | `0..100`   |
+| `reactorHacked`         | 0 to 100 Reactor hacked level                                      | `0..100`   |
+| `beamweaponsHealth`     | 0 to 100 Beam Weapons health level                                 | `0..100`   |
+| `beamweaponsPower`      | 0 to 100 Beam Weapons power level                                  | `0..100`   |
+| `beamweaponsHeat`       | 0 to 100 Beam Weapons heat level                                   | `0..100`   |
+| `beamweaponsCoolant`    | 0 to 100 Beam Weapons coolant level                                | `0..100`   |
+| `beamweaponsHacked`     | 0 to 100 Beam Weapons hacked level                                 | `0..100`   |
+| `missilesystemHealth`   | 0 to 100 Missile System health level                               | `0..100`   |
+| `missilesystemPower`    | 0 to 100 Missile System power level                                | `0..100`   |
+| `missilesystemHeat`     | 0 to 100 Missile System heat level                                 | `0..100`   |
+| `missilesystemCoolant`  | 0 to 100 Missile System coolant level                              | `0..100`   |
+| `missilesystemHacked`   | 0 to 100 Missile System hacked level                               | `0..100`   |
+| `maneuveringHealth`     | 0 to 100 Maneuvering health level                                  | `0..100`   |
+| `maneuveringPower`      | 0 to 100 Maneuvering power level                                   | `0..100`   |
+| `maneuveringHeat`       | 0 to 100 Maneuvering heat level                                    | `0..100`   |
+| `maneuveringCoolant`    | 0 to 100 Maneuvering coolant level                                 | `0..100`   |
+| `maneuveringHacked`     | 0 to 100 Maneuvering hacked level                                  | `0..100`   |
+| `impulseHealth`         | 0 to 100 Impulse Engines health level                              | `0..100`   |
+| `impulsePower`          | 0 to 100 Impulse Engines power level                               | `0..100`   |
+| `impulseHeat`           | 0 to 100 Impulse Engines heat level                                | `0..100`   |
+| `impulseCoolant`        | 0 to 100 Impulse Engines coolant level                             | `0..100`   |
+| `impulseHacked`         | 0 to 100 Impulse Engines hacked level                              | `0..100`   |
+| `warpdriveHealth`       | 0 to 100 Warp Drive health level                                   | `0..100`   |
+| `warpPower`             | 0 to 100 Warp Drive power level                                    | `0..100`   |
+| `warpHeat`              | 0 to 100 Warp Drive heat level                                     | `0..100`   |
+| `warpCoolant`           | 0 to 100 Warp Drive coolant level                                  | `0..100`   |
+| `warpHacked`            | 0 to 100 Warp Drive hacked level                                   | `0..100`   |
+| `jumpdriveHealth`       | 0 to 100 Jump Drive health level                                   | `0..100`   |
+| `jumpdrivePower`        | 0 to 100 Jump Drive power level                                    | `0..100`   |
+| `jumpdriveHeat`         | 0 to 100 Jump Drive heat level                                     | `0..100`   |
+| `jumpdriveCoolant`      | 0 to 100 Jump Drive coolant level                                  | `0..100`   |
+| `jumpdriveHacked`       | 0 to 100 Jump Drive hacked level                                   | `0..100`   |
+| `frontshieldHealth`     | 0 to 100 Front Shield health level                                 | `0..100`   |
+| `frontshieldPower`      | 0 to 100 Front Shield power level                                  | `0..100`   |
+| `frontshieldHeat`       | 0 to 100 Front Shield heat level                                   | `0..100`   |
+| `frontshieldCoolant`    | 0 to 100 Front Shield coolant level                                | `0..100`   |
+| `frontshieldHacked`     | 0 to 100 Front Shield hacked level                                 | `0..100`   |
+| `rearshieldHealth`      | 0 to 100 Rear Shield health level                                  | `0..100`   |
+| `rearshieldPower`       | 0 to 100 Rear Shield power level                                   | `0..100`   |
+| `rearshieldHeat`        | 0 to 100 Rear Shield heat level                                    | `0..100`   |
+| `rearshieldCoolant`     | 0 to 100 Rear Shield coolant level                                 | `0..100`   |
+| `rearshieldHacked`      | 0 to 100 Rear Shield hacked level                                  | `0..100`   |

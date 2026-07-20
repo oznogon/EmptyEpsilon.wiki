@@ -1,10 +1,10 @@
-You can configure each crew position to connect to EmptyEpsilon automatically upon launch. Moreover, if any such crew position is disconnected from the game for any reason, it will automatically attempt to re-connect. This is the ideal method of handling network disconnections, game resets, server resets, etc., without typing IP addresses or going from device to device and re-joining the game manually.
+You can configure each crew screen to connect to EmptyEpsilon automatically upon launch. Moreover, if any such crew position is disconnected from the game for any reason, it automatically attempts to re-connect to the same crew screen. This is the ideal method of handling network disconnections, game resets, server resets, etc., without typing IP addresses, using remote desktop access, or going from device to device and re-joining the game manually.
 
 ## Example
 
-Adding the following lines to the [[Preferences File]] (`options.ini`) on a device will make it automatically connect to Single Pilot crew position, with control over main screen, of any un-crewed bomber-type ship upon launch:
+Adding the following lines to the [[Preferences file]] (`options.ini`) on a device will make it automatically connect to [[Single pilot]] crew position, with control over main screen, of any un-crewed bomber-type ship upon launch:
 
-```
+```ini
 autoconnect=9
 autocontrolmainscreen=1
 autoconnectship=solo;type=bomber
@@ -14,31 +14,38 @@ The client attempts to automatically discover the server, assuming that the serv
 
 ## Autoconnection parameters
 
-You can configure autoconnection settings in the Preferences File (or, like all preferences, as command-line flags) using these parameters:
+You can configure autoconnection settings in the Preferences file (or, like all preferences, as command-line flags) using these parameters:
 
 ### autoconnect
 
 Defines the player screen that this client will connect to, as a number based on [ECrewPosition](https://github.com/daid/EmptyEpsilon/blob/master/src/crewPosition.h#L11-28):
 
-1. helmsOfficer (6/5 player crew)
-1. weaponsOfficer (6/5 player crew)
-1. engineering (6/5 player crew)
-1. scienceOfficer (6/5 player crew)
-1. relayOfficer (6/5 player crew)
-1. tacticalOfficer (4/3 player crew, helms+weapons-shields)
-1. engineeringAdvanced  (4/3 player crew, engineering+shields)
-1. operationsOfficer (4/3 player crew, science+comms)
-1. singlePilot (1 player crew)
-1. damageControl (extras)
-1. powerManagement (extras)
-1. databaseView (extras)
-1. altRelay (extras, labeled Strategic Map)
-1. commsOnly (extras, labeled Comms)
-1. shipLog (extras, labeled Ship's Log)
+1. `helmsOfficer` (6/5 player crew)
+1. `weaponsOfficer` (6/5 player crew)
+1. `engineering` (6/5 player crew)
+1. `scienceOfficer` (6/5 player crew)
+1. `relayOfficer` (6/5 player crew)
+1. `tacticalOfficer` (4/3 player crew, helms+weapons-shields)
+1. `engineeringAdvanced` (4/3 player crew, engineering+shields)
+1. `operationsOfficer` (4/3 player crew, science+comms)
+1. `singlePilot` (1 player crew)
+1. `damageControl` (extras)
+1. `powerManagement` (extras)
+1. `databaseView` (extras)
+1. `altRelay` (extras, labeled Strategic Map)
+1. `commsOnly` (extras, labeled Comms)
+1. `shipLog` (extras, labeled Ship's Log)
+1. `beamWeapons` (extras)
+1. `missileWeapons` (extras)
+1. `radarOfficer` (extras, labeled Radar)
+1. `probeCamera` (extras)
+1. `targetAnalysis` (extras)
+1. `briefingOfficer` (extras)
+1. `droneOperations` (extras)
 
 For example, to autoconnect to the Helms screen, use:
 
-```
+```ini
 autoconnect=1
 ```
 
@@ -56,14 +63,14 @@ Defines a filter to select the ship to connect this device to. A ship filter is 
 
 The available criteria are:
 
-* `solo`: Don't join a ship if the specified crew position is already taken
-* `faction={faction name}`: Join a ship only of the specified faction 
-* `callsign={call sign}`: Join a ship only with the given callsign (case insensitive) 
-* `type={ship type}`: Join a ship only of the given type (case insensitive)
+- `solo`: Don't join a ship if the specified crew position is already taken
+- `faction={faction name}`: Join a ship only of the specified faction 
+- `callsign={call sign}`: Join a ship only with the given callsign (case insensitive) 
+- `type={ship type}`: Join a ship only of the given type (case insensitive)
 
 For example:
 
-```
+```ini
 autoconnectship=solo;faction=Human Navy;callsign=Maverick;type=Atlantis
 ```
 
@@ -71,7 +78,7 @@ autoconnects to the first Human Navy Atlantis with the callsign Maverick that th
 
 > **Note:** When chaining criteria on the command line in Linux, wrap the option in quotation marks to avoid issues with the shell parsing semicolons as the end of the command:
 >
-> ```
+> ```sh
 > EmptyEpsilon "autoconnectship=solo;callsign=Epsilon"
 > ```
 
@@ -81,7 +88,7 @@ Optionally sets the IP address of the server to connect to. If omitted, the clie
 
 For example, to autoconnect to a server at 192.168.50.2:
 
-```
+```ini
 autoconnect_address=192.168.50.2
 ```
 
@@ -89,27 +96,23 @@ The address can optionally be appended with a colon (`:`) and a port number. If 
 
 For example, to autoconnect to a server using port 12345 at IP address 192.168.50.2:
 
-```
+```ini
 autoconnect_address=192.168.50.2:12345
 ```
 
 ### autoconnect_password
 
-> As of June 2025, this is available only in pre-release versions of EE.
-
 If a server requires a password to join, define it using this option.
 
 For example, if a server's password is `PASSWORD1234`, set:
 
-```
+```ini
 autoconnect_password=PASSWORD1234
 ```
 
 Passwords are case-insensitive.
 
 ### autoconnect_servername
-
-> As of June 2025, this is available only in pre-release versions of EE.
 
 If `autoconnect_address` is omitted, the client searches for a server on the same network to connect to. Use `autoconnect_servername` to specify a server to connect to by its defined server name. If no server is detected with that name, the client continues to check until it finds a matching server.
 
@@ -119,7 +122,7 @@ If `autoconnect_address` is set, EE ignores this option.
 
 For example, to connect to a server detected on the network that has the server name `Example server`:
 
-```
+```ini
 autoconnect_servername="Example server"
 ```
 
@@ -129,7 +132,7 @@ If multiple servers on the network have the same name, or if a named server uses
 
 EmptyEpsilon.log on Windows, or STDOUT output on Linux and macOS, records and confirms autoconnect parameters as "Auto connect filters":
 
-```
+```log
 INFO: Switching to local server scanning
 INFO: Auto connect filter: solo = 1
 INFO: Auto connect filter: faction = Human Navy
@@ -139,4 +142,4 @@ INFO: Auto connect filter: type = Atlantis
 
 If the server is running a scenario that has a player ship matching the parameters, but autoconnect still isn't connecting, make sure the server is on the same Wi-Fi or wired LAN network, and that its firewall allows connections over TCP on the server's configured port (default 35666).
 
-To change a ship to match the parameters - for instance, to change a ship's callsign - you can use the GM screen's Tweak menu on the server. The autoconnect client frequently retries connections and should connect to a modified ship quickly after changing its properties.
+To change a ship to match the parameters, e.g. to change a ship's callsign, you can use the GM screen's Tweak menu on the server or use Lua scripting with the [[HTTP server]] or [[Lua console]] . The autoconnect client frequently retries connections and should connect to a modified ship quickly after changing its properties.

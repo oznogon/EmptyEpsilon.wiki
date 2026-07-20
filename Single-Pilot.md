@@ -1,10 +1,16 @@
-Single Pilot merges parts of [[Helms]], [[Weapons]], [[Relay]], and [[Main Screen]] into one console.
+The **single pilot** crew screen merges parts of the [[Helms]], [[Weapons]] and [[Relay]] crew screens into one screen.
+
+![The single pilot view with main screen on the right, radar on the left, and weapons, piloting, communications, and defensive controls](https://i.imgur.com/xTz19DD.png)
 
 Capabilities lost:
 
--   From the Weapons console: set beam target, set beam frequency, change shield frequency.
--   From the Relay console: Using probes, using waypoints, seeing communication history, seeing current reputation, hacking enemy ship systems, wide view of stellar phenomena and friendly assets
+- **From Weapons:** change shield frequency.
+- **From Relay:** Using probes, using waypoints, seeing current reputation, hacking enemy ship systems, wide view of stellar phenomena and friendly assets
 
-The Main Screen only appears if you widen the window to about twice the usual width compared to the window height.
+If also selected, the split-screen [[Main screen]] appears only if the window is at least 1250px wide.
 
-![The Single Pilot view with Main Screen on the right, radar on the left, and weapons, piloting, communications, and defensive controls](https://i.imgur.com/xTz19DD.png)
+## Radar rotation
+
+By default, the top of the radar always points to 0 degrees, and the player ship's icon at the center rotates to indicate its current heading.
+
+To make the radar rotate instead of the player ship, toggle the radar rotation setting for Helms in the [[Preferences file]], or in the Interface options in the [[Options menu]].

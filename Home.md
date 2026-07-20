@@ -1,71 +1,116 @@
-## Table of Contents
+## Table of contents
 
-For user-focused setup and gameplay instructions, see the [project website](http://daid.github.io/EmptyEpsilon). Also check the [USN Discord](https://discord.gg/KHBQeEU) for questions and updates.
+### Building and installing the game
 
-### Installing and configuring the game
+- [[Build from sources|Build]]
+  - [[Debug builds|Build with debugging]]
+  - [[Android|Build for Android]]
+  - [[ChromeOS LDE|Build on ChromeOS LDE]]
+  - Linux
+    - [[Alpine|Build on Alpine Linux]]
+      - [[RPi|Build on Alpine Linux for Raspberry Pi]]
+    - [[Debian|Build on Debian Linux]]
+    - [[Fedora|Build on Fedora Linux]]
+    - [[Nix|Build on Nix Linux]]
+    - [[OpenSuSE|Build on OpenSuSE Linux]]
+  - [[macOS|Build on macOS]]
+  - [[Windows|Build for Windows]]
+    - [[With Linux|Build for Windows on Linux]]
+    - [[With WSL|Build for Windows on WSL]]
+    - [[With Visual Studio|Build for Windows with MSVC]]
+    - [[With Visual Studio Build Tools (CLI)|Build for Windows with MSVC Build Tools]]
+- [[Discord Rich Presence integration]]
+- [[Developer tools]]
+- [[ECS]]
 
--   [[Install official releases]]
--   [[Build from sources|Build]]
--   [[Touchscreens]]
--   [[Proxy Server]]
--   [[Internet Play]]
--   [[LAN (local network) Play]]
--   [[Preferences file]]
--   [[Android device list]]
+### Configuring the game
+
+- Game settings
+  - [[Preferences file]]
+  - [[Options menu]]
+  - [[Server settings]]
+- Multiplayer settings
+  - [[Internet play]]
+    - [[Setting up a VPS host]]
+  - [[LAN (local network) play]]
+  - [[Automatic connection of crew screens]]
+  - [[Headless server]]
+  - [[Proxy server]]
+  - [[PXE netboot]]
+- [[Touchscreens]]
 
 ### Playing the game
 
--   Player stations
-    -   Crews of 5-6 players
-        -   [[Helms]]
-        -   [[Weapons]]
-        -   [[Science]]
-        -   [[Engineering]]
-        -   [[Relay]]
-        -   [[Main Screen]]
-    -   Crews of 3-4 players
-        -   [[Tactical]]
-        -   [[Engineering+|Engineering-(plus)]]
-        -   [[Operations]]
-        -   [[Main Screen]]
-    -   Single-player crew and miscellaneous screens
-        -   [[Single Pilot]]
-        -   [[Damage Control]]
-        -   [[Power Management]]
-        -   [[Database]]
-        -   [[Strategic Map]]
-        -   [[Comms]]
-        -   [[Ship's Log]]
-        -   [[Main Screen]]
--   GM and presentation screens
-    -   [[Game Master]]
-    -   [[Ship Window]]
-    -   [[Top Down 3D]]
-    -   [[Cinematic View]]
-    -   [[Spectator View]]
--   [[Weapon Types]]
--   [[Ship classes]]
--   [[Voice chat]]
-
-### Game lore
-
--   [[Known planets]]
--   [[Factions|Short overview of the factions]]
--   [[The ghosts]]
+- Officer roles and screens
+  - [[Captain]]
+  - [[Main screen]]
+  - [[Ship window]]
+  - Crews of 5-6 players
+    - [[Helms]]
+    - [[Weapons]]
+    - [[Engineering]]
+    - [[Science]]
+    - [[Relay]]
+  - Crews of 3-4 players
+    - [[Tactical]]
+    - [[Engineering+|Engineering plus]]
+    - [[Operations]]
+  - Single-player crew
+    - [[Single pilot]]
+- Game Master (GM) screens
+  - [[Game Master]]
+  - [[Cinematic view]]
+  - [[Spectator view]]
+- Extra screens
+  - Separate [[beam|Beam weapons (crew screen)]] and [[missile weapons|Missile weapons (crew screen)]]
+  - [[Damage control]]
+  - [[Power management]]
+  - [[Database view|Database]]
+  - [[Docking bay]]
+  - [[Strategic map]]
+  - [[Comms]]
+  - [[Ship's log]]
+  - [[Radar|Radar (crew screen)]]
+  - [[Probe camera]]
+  - [[Target analysis]]
+  - [[Briefing]]
+  - [[Drone operations]]
+- Minigames
+  - [[Hacking minigame]]
+  - [[Scanning minigame]]
+- [[Weapon types]]
 
 ### Extending the game
 
--   [[DMX Configuration]] (`hardware.ini`; [[example|DMX configuration example (hardware.ini)]])
--   [[HTTP Server and API|HTTP Server]]
--   [[Scenario Scripting]]
--   [[Creating Ship Templates]]
--   [[Adding 3D Models]]
--   [[Adding skyboxes]]
--   [[Translation and Localization]]
--   [[Modding support]]
--   [[Fallback Content Paths]]
--   [[Model and texture paths in PACK files]]
+- [[Audio]]
+- [[Discord bot]]
+- [[Hardware integrations]]
+  - [[DMX configuration]]
+  - [[hardware.ini example]]
+- [[HTTP server]] and API
+- Adding content
+  - [[Scenario scripting]]
+  - [[Creating ship templates]]
+  - [[Adding 3D models]]
+  - [[Adding skyboxes]]
+  - [[Modding support]]
+- [[GUI theming]]
+- [[Translation and localization]]
+- [[Fallback content paths]]
+- [[Model and texture paths in PACK files]]
 
 ### Troubleshooting
 
--   [[Troubleshooting]]
+- [[Metrics server]]
+- [[Raspberry Pi support]]
+- [[Troubleshooting]]
+
+### Fork content
+
+- [[fork 3D ship model generation]]
+- [[fork BC parity]]
+- [[fork Build on macOS]]
+- [[fork Cross compiling with dockcross]]
+- [[fork Idea pile]]
+- [[fork KMSDRM]]
+- [[fork Multi-touch support]]

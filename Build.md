@@ -1,4 +1,4 @@
-EmptyEpsilon is an open-source project, which allows you to build the game yourself from its source code. If [official builds](https://daid.github.io/EmptyEpsilon/#tabs=5) aren't available for your operating system or architecture, you can likely build it yourself and create a distributable package to install it on other similar systems. You can also customize EmptyEpsilon beyond its [[Modding support]] and [[GUI theming]] by modifying its code and building your own version.
+EmptyEpsilon is an open-source project, which allows you to build the game yourself from its source code. You can likely build it yourself and create a distributable package to install it on other similar systems. You can also customize EmptyEpsilon beyond its [[Modding support]] and [[GUI theming]] by modifying its code and building your own version.
 
 ## Table of contents
 
@@ -33,34 +33,52 @@ The steps to install these tools depend on your operating system. See the [Build
 
 EmptyEpsilon, and the [SeriousProton](https://github.com/daid/SeriousProton) engine that it runs on, are separate projects hosted on GitHub. To build them from source, you must acquire the source code.
 
-The easiest way to acquire the source for a specific version of EmptyEpsilon and SeriousProton is to download it from each repository's releases pages:
+The easiest way to acquire the source for a specific version of EmptyEpsilon and SeriousProton is to download it from each repository's releases pages.
+
+Official upstream repos:
 
 - [EmptyEpsilon](https://github.com/daid/EmptyEpsilon/releases)
 - [SeriousProton](https://github.com/daid/SeriousProton/releases)
 
+Unofficial fork repos:
+
+- [EmptyEpsilon](https://github.com/oznogon/EmptyEpsilon/releases)
+- [SeriousProton](https://github.com/oznogon/SeriousProton/releases)
+
 However, a more convenient way to stay up-to-date with bleeding-edge code changes, and the best way to make your own changes to the codebase, is to install and use [Git](https://git-scm.com/install).
 
-Once you've installed Git, you can clone the repository to download the latest version:
+Once you've installed Git, you can clone the repository to download the latest version.
 
-```shell
+Official upstream repos:
+
+```sh
 git clone https://github.com/daid/EmptyEpsilon
 git clone https://github.com/daid/SeriousProton
 ```
 
 By default, this clones the entire repository and uses the `master` branch, which is the latest development code. To build a specific version of EmptyEpsilon for compatibility with official releases, see [Check out a specific version tag](#check-out-a-specific-version-tag).
 
-The two repositories should ideally share the same parent directory.
+Unofficial fork repos:
+
+```sh
+git clone https://github.com/oznogon/EmptyEpsilon
+git clone https://github.com/oznogon/SeriousProton
+```
+
+By default, this clones the entire repository and uses the `oz-fork` branch.
+
+The two repositories must share the repo type should ideally share the same parent directory. Upstream EmptyEpsilon can't build with forked SeriousProton, and vice versa.
 
 ### Check out a specific version tag
 
 To build EmptyEpsilon from source in a manner compatible with official builds, ensure that you're on the official builds' codebase by checking out the corresponding release tag in both the EmptyEpsilon and SeriousProton repositories.
 
 - If you downloaded archives of EmptyEpsilon and SeriousProton source code from their GitHub releases pages, the archives contain only the downloaded version's codebase. You must download the same version of both EmptyEpsilon and SeriousProton.
-- If you used Git, you can view release tags [in the GitHub repository](https://github.com/daid/EmptyEpsilon/tags) or by running `git tag --sort -v:refname`. To check out the tag, use `git checkout` followed by the tag name, such as `git checkout EE-2024.12.08` to checkout that release's tag.
+- If you used Git, you can view release tags in the GitHub repository or by running `git tag --sort -v:refname`. To check out the tag, use `git checkout` followed by the tag name, such as `git checkout EE-2024.12.08` to checkout that release's tag. Alternatively, use `git clone --branch EE-2024.12.08` when cloning.
 
   For example, to create builds which share the same codebase with the 2024.12.08 official builds, check out the corresponding release tag in both the SeriousProton and EmptyEpsilon repositories:
 
-  ```shell
+  ```sh
   cd SeriousProton
   git checkout EE-2024.12.08
   cd ../EmptyEpsilon
@@ -75,32 +93,32 @@ To prepare to build the release, run `cmake` from the parent directory.
 
 If you installed Ninja as recommended, run:
 
-```shell
+```sh
 cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja
 ```
 
 If you're using Make instead, omit `-G Ninja`:
 
-```shell
+```sh
 cmake -S EmptyEpsilon -B EmptyEpsilon/_build
 ```
 
 If this step was successful, you can attempt to build EmptyEpsilon by running:
 
-```shell
+```sh
 cmake --build EmptyEpsilon/_build
 ```
 
 If successful, this builds an EmptyEpsilon binary in the `EmptyEpsilon/_build` directory. Depending on your operating system, you might also be able to build a distributable package by using the `package` target:
 
-```shell
+```sh
 cmake --build EmptyEpsilon/_build --target package
 ```
 
 The above steps as a single script:
 
-```shell
-git clone https://github.com/daid/EmptyEpsiloning
+```sh
+git clone https://github.com/daid/EmptyEpsilon
 git clone https://github.com/daid/SeriousProton
 cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja
 cmake --build EmptyEpsilon/_build --target package
@@ -120,7 +138,7 @@ To run your build, the `EmptyEpsilon` binary must be run from a directory that c
 
 Run `_build/EmptyEpsilon` while in the `EmptyEpsilon` repository root directory. If you're in `~/git/daid` from the build example, run:
 
-```shell
+```sh
 cd EmptyEpsilon
 _build/EmptyEpsilon
 ```
@@ -139,7 +157,7 @@ Copy `EmptyEpsilon.exe` from the `_build` directory to the `EmptyEpsilon` reposi
 
 <summary>macOS:</summary>
 
-EmptyEpsilon's asset and resources path is relative to its location within an app bundle (`.app`). You might need to first package the app, codesign it, and then run the app package itself or launch the binary from within the app package. See [[Build ‐ macOS]].
+EmptyEpsilon's asset and resources path is relative to its location within an app bundle (`.app`). You might need to first package the app, codesign it, and then run the app package itself or launch the binary from within the app package. See [[Build on macOS]].
 
 </details>
 
@@ -163,7 +181,7 @@ For steps to build other Linux distribution package types, see [Define the packa
 
 <summary>Windows:</summary>
 
-The default `package` target generates a ZIP archive (`EmptyEpsilon.zip`) containing the executable and all assets. You can unzip this package into its own folder and run `EmptyEpsilon.exe` from that folder. For more details, see [[Build ‐ Windows]].
+The default `package` target generates a ZIP archive (`EmptyEpsilon.zip`) containing the executable and all assets. You can unzip this package into its own folder and run `EmptyEpsilon.exe` from that folder. For more details, see [[Build on Windows]].
 
 </details>
 
@@ -171,7 +189,7 @@ The default `package` target generates a ZIP archive (`EmptyEpsilon.zip`) contai
 
 <summary>macOS:</summary>
 
-The default `package` target generates an app bundle (`EmptyEpsilon.app`) that must be codesigned. For more details on creating a fully distributable disk image, see [[Build ‐ macOS]].
+The default `package` target generates an app bundle (`EmptyEpsilon.app`) that must be codesigned. For more details on creating a fully distributable disk image, see [[Build on macOS]].
 
 </details>
 
@@ -181,8 +199,12 @@ You can define additional build options by appending them with the `-D` flag aft
 
 For example, to set the build type to `RelWithDebInfo`, append `-DCMAKE_BUILD_TYPE=RelWithDebInfo` to that `cmake` command:
 
-```
-cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo
+```sh
+cmake \
+  -S EmptyEpsilon \
+  -B EmptyEpsilon/_build \
+  -G Ninja \
+  -DCMAKE_BUILD_TYPE=RelWithDebInfo
 ```
 
 ### Define the version number
@@ -210,7 +232,7 @@ set(PROJECT_VERSION_PATCH 8)
 
 When running `cmake`, the path to the file is relative to the project (repository) root. Assuming you saved the file as `version.cmake` and it's located in `~/git/daid/EmptyEpsilon/`, and you're running CMake from `~/git/daid`, the `cmake` command you run from your build directory would include:
 
-```shell
+```sh
 -DCMAKE_PROJECT_EmptyEpsilon_INCLUDE=version.cmake
 ```
 
@@ -229,19 +251,17 @@ set(CPACK_RPM_PACKAGE_VERSION 2024.12.08)
 
 A deprecated, but still working, method of setting the EmptyEpsilon version number is to add the following defines to the end of the relevant CMake command, after a space. For the 2024.12.08 example, the `cmake` command would be:
 
-```shell
+```sh
 cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja -DCPACK_PACKAGE_VERSION_MAJOR=2024 -DCPACK_PACKAGE_VERSION_MINOR=12 -DCPACK_PACKAGE_VERSION_PATCH=08
 ```
 
 `MAJOR` should be the year, `MINOR` the month, and `PATCH` the day of the release date.
 
-For an older discussion of options to set the version number, see [issue #221](https://github.com/daid/EmptyEpsilon/issues/221#issuecomment-217778798).
-
 </details>
 
 ### Define debugging features
 
-EmptyEpsilon has three primary build types: `Release`, `RelWithDebInfo` (release with debug info), and `Debug`. If no build type is specified, EmptyEpsilon defaults to `Release`. For details, see [[Build ‐ Debug]].
+EmptyEpsilon has three primary build types: `Release`, `RelWithDebInfo` (release with debug info), and `Debug`. If no build type is specified, EmptyEpsilon defaults to `Release`. For details, see [[Build with debugging]].
 
 <details>
 
@@ -249,19 +269,19 @@ A `Debug` build has additional visualizations and options for identifying issues
 
 To enable debug features in a build, define a `CMAKE_BUILD_TYPE`:
 
-```shell
+```sh
 -DCMAKE_BUILD_TYPE=Debug
 ```
 
 A `RelWithDebInfo` build behaves like a normal EmptyEpsilon release, but the resulting binary is larger because it contains debugging symbols useful to identifying issues with a debugger, such as GDB.
 
-```shell
+```sh
 -DCMAKE_BUILD_TYPE=RelWithDebInfo
 ```
 
 A `Release` build produces a smaller binary but is more difficult to debug.
 
-```shell
+```sh
 -DCMAKE_BUILD_TYPE=Release
 ```
 
@@ -275,7 +295,7 @@ CMake uses the [CPack packaging system](https://cmake.org/cmake/help/book/master
 
 For example, to build Red Hat/Fedora packages, use the `RPM` generator:
 
-```shell
+```sh
 -DCPACK_GENERATOR=RPM
 ```
 
@@ -293,7 +313,7 @@ To set CMake's SeriousProton repository path, define `SERIOUS_PROTON_DIR`.
 
 For example, if SeriousProton is in the parent of the current directory, add:
 
-```
+```sh
 -DSERIOUS_PROTON_DIR=../SeriousProton
 ```
 
@@ -305,7 +325,7 @@ To set CMake's SDL2 path, define `SDL2_DIR`. This should point to the location o
 
 For example, if SDL2 is installed to the relative path `SDL2-2.32.10/install`, set `SDL2_DIR` to:
 
-```
+```sh
 -DSDL2_DIR=SDL2-2.32.10/install/lib/cmake/SDL2
 ```
 
@@ -313,7 +333,7 @@ For example, if SDL2 is installed to the relative path `SDL2-2.32.10/install`, s
 
 ## Build the scripting reference
 
-A successful build of EmptyEpsilon also builds the scripting reference, which should be the `script_reference.html` file in the build directory.
+A successful build of EmptyEpsilon also builds the [[scripting reference|Developer tools]], which should be the `script_reference.html` file in the build directory.
 
 To build the reference manually, you must have Python 3 installed.
 
@@ -329,11 +349,11 @@ This wiki also has subpages with more detailed instructions for specific operati
 
 Build from source for a Windows target:
 
-- [[Build ‐ Windows]]
-- [[Build ‐ Windows with MSVC]]
-- [[Build ‐ Windows with Build Tools]]
-- [[Build ‐ Windows on WSL]]
-- [[Build ‐ Windows on Linux]] for cross-compiling Windows builds from Debian
+- [[Build for Windows]]
+  - [[Build for Windows with MSVC]]
+  - [[Build for Windows with MSVC Build Tools]]
+  - [[Build for Windows on WSL]]
+  - [[Build for Windows on Linux]] for cross-compiling Windows builds from Debian
 
 If builds fail with "Fatal error: Windows.h: No such file or directory", see [discord/gamesdk-and-dispatch issue #100](https://github.com/discord/gamesdk-and-dispatch/issues/100) for workarounds.
 
@@ -341,19 +361,17 @@ If builds fail with "Fatal error: Windows.h: No such file or directory", see [di
 
 Build from source for a Linux target:
 
-- [[Build ‐ Linux ‐ Debian]] for any Debian-based distribution, including Debian, Ubuntu, and Raspbian for the Raspberry Pi
-- [[Build ‐ Alpine]] for Alpine Linux
-- [[Build ‐ RPi ‐ Alpine]] for Alpine Linux on Raspberry Pi
-- [[Build ‐ Linux ‐ Fedora]]
-- [[Build ‐ Linux ‐ OpenSuSE]]
-- [[Build ‐ Linux ‐ Nix]] for systems with [[Nix|https://nixos.org/nix]] (package manager) installed or for NixOS
+- [[Build on Debian Linux]] for any Debian-based distribution, including Debian, Ubuntu, and Raspbian for the Raspberry Pi
+- [[Build on Alpine Linux]]
+  - [[Build on Alpine Linux for Raspberry Pi]]
+- [[Build on Fedora Linux]]
+- [[Build on OpenSuSE Linux]]
+- [[Build on Nix Linux]] for systems with [[Nix|https://nixos.org/nix]] (package manager) installed or for NixOS
 
 ### Android
 
-[[Build ‐ Android]]
+[[Build for Android]]
 
-### macOS/OS X
+### macOS
 
-macOS builds are possible but not fully supported.
-
-[[Build ‐ macOS]]
+[[Build on macOS]]

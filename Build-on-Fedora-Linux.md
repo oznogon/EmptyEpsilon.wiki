@@ -1,8 +1,6 @@
-**Current as of 2026-01-25 on Fedora 43.**
+**Current as of 2026-06-23 on Fedora 44.**
 
-**Builds on Fedora 44 might fail due to changes in compiler behavior in GCC 16. See [issue #2866](https://github.com/daid/EmptyEpsilon/issues/2866) and [PR #2867](https://github.com/daid/EmptyEpsilon/pull/2867).**
-
-You can build EmptyEpsilon for Linux on Fedora systems. Cross-compilation of Windows builds is not supported on Fedora; see [[Build ‐ Windows on Linux]] for instructions compatible with and tested on Debian and Ubuntu.
+You can build EmptyEpsilon for Linux on Fedora systems. Cross-compilation of Windows builds is not supported on Fedora; see [[Build for Windows on Linux]] for instructions compatible with and tested on Debian and Ubuntu.
 
 For generic build instructions and additional options, see [[Build]].
 
@@ -59,7 +57,7 @@ cmake --build EmptyEpsilon/_build --target package
 <details>
 <summary>A script executing the steps to build a Fedora package of EmptyEpsilon's master branch from scratch on a newly installed Fedora 43 system:</summary>
 
-```shell
+```sh
 sudo dnf install git gcc gcc-c++ cmake python3 ninja-build SDL2-devel SDL2_gfx-devel SDL2_image-devel SDL2_mixer-devel SDL2_ttf-devel SDL2_net-devel rpm-build &&
 mkdir -p emptyepsilon-compile &&
 cd emptyepsilon-compile &&
@@ -80,7 +78,7 @@ See [[Build]] for details on downloading a specific release's source or using a 
 
 Download or clone the repository for a specific version. Given the 2024.12.08 official release as an example:
 
-```shell
+```sh
 git clone -b EE-2024.12.08 https://github.com/daid/EmptyEpsilon.git &&
 git clone -b EE-2024.12.08 https://github.com/daid/SeriousProton.git
 ```
@@ -89,7 +87,7 @@ Create a `version.cmake` file for that version in the EmptyEpsilon repository ro
 
 <!-- Remove the CPACK_RPM_PACKAGE_VERSION line from version.cmake if https://github.com/daid/EmptyEpsilon/issues/2689 is resolved -->
 
-```shell
+```sh
 cat <<EOF > EmptyEpsilon/version.cmake
 set(PROJECT_VERSION 2024.12.08)
 set(PROJECT_VERSION_MAJOR 2024)
@@ -101,7 +99,7 @@ EOF
 
 Provide `version.cmake` as a project include file:
 
-```shell
+```sh
 cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja \
   -DCPACK_GENERATOR=RPM \
   -DCMAKE_PROJECT_EmptyEpsilon_INCLUDE=version.cmake &&
@@ -146,7 +144,7 @@ This is an installer created using CPack (https://cmake.org). No additional inst
 
 For example, save this script as `build-fedora.sh` and run it as `build-fedora.sh 2024.12.08` to build the EE-2024.12.08 release.
 
-```shell
+```sh
 #!/bin/bash
 
 # Capture version from first command-line argument
@@ -199,7 +197,7 @@ See [[Build]] for additional options, such as building releases with debugging s
 
 If the `cmake` command fails with a message about Ninja support for `RPATH`, add the `-DCMAKE_MAKE_PROGRAM=ninja -DCMAKE_BUILD_WITH_INSTALL_RPATH=true` flags:
 
-```shell
+```sh
 cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja \
   -DCMAKE_MAKE_PROGRAM=ninja \
   -DCMAKE_BUILD_WITH_INSTALL_RPATH=true
@@ -213,7 +211,7 @@ If building EmptyEpsilon with `sdl2-compat` causes serious stability issues with
 
 You can build EmptyEpsilon with SDL2 compiled and installed from source. Install the prerequisite packages listed in [Requirements](#requirements), and also the following packages required for SDL features according to [the SDL Linux build README](https://github.com/libsdl-org/SDL/blob/main/docs/README-linux.md):
 
-```shell
+```sh
 sudo dnf install -y \
 alsa-lib-devel fribidi-devel pulseaudio-libs-devel pipewire-devel \
 libX11-devel libXext-devel libXrandr-devel libXcursor-devel libXfixes-devel \
@@ -226,7 +224,7 @@ pipewire-jack-audio-connection-kit-devel libthai-devel liburing-devel
 
 Then clone the `SDL2` branch of the SDL repository, build it from source, and install it:
 
-```shell
+```sh
 git clone --branch SDL2 --depth 1 https://github.com/libsdl-org/SDL.git &&
 cmake -S SDL -B SDL/build -G Ninja \
   -DCMAKE_BUILD_TYPE=Release \

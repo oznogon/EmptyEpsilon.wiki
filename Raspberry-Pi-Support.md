@@ -5,6 +5,7 @@ On a Pi3, EE runs 30FPS on most stations at a resolution of 1024x768.
 Pi4 not tested yet, but someone else did: https://www.youtube.com/watch?v=KjDuZpA5W9g
 
 # OLD INFO, DATED!
+
 This page is going to detail what is and is not working on a Raspberry Pi 3 as of ~ 7/4/17
 
 This is going to get more updates as I have time to figure out what triggers crashes, the main use is to see what you can use a raspberry pi for. (And what you can not.)
@@ -48,11 +49,10 @@ Working:
 
 Not Working:
 + Anything that renders 3D<sup>EN</sup>
-    * Main Screen.
-    * Single Pilot.
-    * Ship Window.
-    * Top Down 3D View.
-    * Cinematic. (Works for a N'th of a second. (One frame?))
+    * [[Main screen]]
+    * [[Single pilot]]
+    * [[Ship Window]]
+    * [[Cinematic view]]
 + Switching Stations?<sup>EN</sup>
     * Only tested going between Science and Relay
         -  May be due to lack of VRam.

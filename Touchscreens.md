@@ -1,5 +1,3 @@
-# Touchscreens
-
 EmptyEpsilon is designed to work with touchscreen devices, which provide the most immersive gameplay experience. However, they are optional — all game functions can be accessed with a mouse, with supplemental keyboard and joystick control options and shortcuts.
 
 > To view keyboard shortcuts in most views during gameplay, press <kbd>F1</kbd>.
@@ -12,7 +10,7 @@ Android devices _only_ support touchscreen input, and Android builds enable touc
 
 Touchscreen configuration options can be configured in the [[Preferences file]] (`options.ini`):
 
-```
+```ini
 touchscreen=
 ```
 

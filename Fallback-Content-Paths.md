@@ -1,4 +1,4 @@
-In addition to [[Modding support]], EmptyEpsilon also supports adding content to certain fallback paths. These are typically employed in [[PXE (netboot) play]] but can also be useful in development or for quickly adding content locally.
+In addition to [[Modding support]], EmptyEpsilon also supports adding content to certain fallback paths. These are typically employed in [[PXE netboot]] play but can also be useful in development or for quickly adding content locally.
 
 EmptyEpsilon loads content in a specific order when launched, and prioritizes the first files it finds in each source.
 

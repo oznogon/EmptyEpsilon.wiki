@@ -1,3 +1,1 @@
-![](https://i.imgur.com/MnnLJf6.png)
-
-Power Management: The Engineering officer can route power to systems by selecting a system and moving its power slider. Giving a system more power increases its output. For instance, an overpowered reactor produces more energy, overpowered shields reduce more damage and regenerate faster, and overpowered impulse engines increase its maximum speed. Overpowering a system (above 100%) also increases its heat generation and, except for the reactor, its energy draw. Underpowering a system (below 100%) likewise reduces heat output and energy draw.
+The **Power Management** crew screen is a focused [[Engineering]] screen with power and coolant controls. To route power to systems, move a system's power slider. Overpowering a system above 100% also increases its heat generation and energy draw. Underpowering a system below 100% likewise removes heat from the system and reduces passive energy draw.
