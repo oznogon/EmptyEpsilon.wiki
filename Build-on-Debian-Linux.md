@@ -17,7 +17,8 @@ For generic build instructions and additional options, see [[Build]].
 Install the required packages for compiling EmptyEpsilon from source:
 
 ```
-sudo apt install git build-essential cmake ninja-build zip unzip libsdl3-dev libfreetype-dev
+sudo apt install git build-essential cmake ninja-build zip unzip \
+  libsdl3-dev libfreetype-dev
 ```
 
 The `libfreetype-dev` package might be `libfreetype6-dev` on older versions of Debian.
