@@ -64,7 +64,7 @@ cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja -DCPACK_GENERATOR=DEB
 <summary>A script executing the steps to build a Debian package of EmptyEpsilon's master branch from scratch on a newly installed Debian 13 system:</summary>
 
 ```sh
-sudo apt install git build-essential cmake ninja-build zip unzip libsdl2-dev libfreetype-dev &&
+sudo apt install git build-essential cmake ninja-build zip unzip libsdl3-dev libfreetype-dev &&
 mkdir -p emptyepsilon-compile &&
 cd emptyepsilon-compile &&
 git clone https://github.com/oznogon/EmptyEpsilon.git &&
