@@ -38,8 +38,8 @@ _Note:_ some users have reported build issues with cmake version 4.x. If that ha
    > **NOTE:** To get the source anonymously (if you don't have a GitHub account), use these two commands instead:
    > 
    > ```sh
-   > git clone https://github.com/daid/SeriousProton.git
-   > git clone https://github.com/daid/EmptyEpsilon.git
+   > git clone https://github.com/oznogon/SeriousProton.git
+   > git clone https://github.com/oznogon/EmptyEpsilon.git
    > ```
 
    If you're building a specific release of EmptyEpsilon, remember to checkout the correct tag in _both_ repositories as mentioned in the generic [[Build]] instructions!

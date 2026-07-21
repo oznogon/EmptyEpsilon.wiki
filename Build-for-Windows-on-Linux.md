@@ -21,8 +21,8 @@ sudo apt-get install git build-essential cmake python3-minimal mingw-w64 \
 Next, execute the following to get the required source code from GitHub:
 
 ```sh
-git clone https://github.com/daid/EmptyEpsilon.git
-git clone https://github.com/daid/SeriousProton.git
+git clone https://github.com/oznogon/EmptyEpsilon.git
+git clone https://github.com/oznogon/SeriousProton.git
 ```
 
 ## Build latest version

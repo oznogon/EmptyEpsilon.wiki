@@ -28,8 +28,8 @@ The `libfreetype-dev` package might be `libfreetype6-dev` on older versions of D
 Create a working directory, then from within it run:
 
 ```
-git clone https://github.com/daid/EmptyEpsilon.git
-git clone https://github.com/daid/SeriousProton.git
+git clone https://github.com/oznogon/EmptyEpsilon.git
+git clone https://github.com/oznogon/SeriousProton.git
 cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja
 cmake --build EmptyEpsilon/_build
 ```
@@ -67,8 +67,8 @@ cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja -DCPACK_GENERATOR=DEB
 sudo apt install git build-essential cmake ninja-build zip unzip libsdl2-dev libfreetype-dev &&
 mkdir -p emptyepsilon-compile &&
 cd emptyepsilon-compile &&
-git clone https://github.com/daid/EmptyEpsilon.git &&
-git clone https://github.com/daid/SeriousProton.git &&
+git clone https://github.com/oznogon/EmptyEpsilon.git &&
+git clone https://github.com/oznogon/SeriousProton.git &&
 cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja &&
 cmake --build EmptyEpsilon/_build --target package
 ```
@@ -87,8 +87,8 @@ Download or clone the repository for a specific version. Given the 2024.12.08 of
 sudo apt install git build-essential cmake ninja-build zip unzip libsdl2-dev libfreetype6-dev &&
 mkdir -p emptyepsilon-compile &&
 cd emptyepsilon-compile &&
-git clone --branch EE-2024.12.08 --depth 1 https://github.com/daid/EmptyEpsilon.git &&
-git clone --branch EE-2024.12.08 --depth 1 https://github.com/daid/SeriousProton.git
+git clone --branch EE-2024.12.08 --depth 1 https://github.com/oznogon/EmptyEpsilon.git &&
+git clone --branch EE-2024.12.08 --depth 1 https://github.com/oznogon/SeriousProton.git
 ```
 
 Create a `version.cmake` file for that version in the EmptyEpsilon repository root directory. Note the `CPACK_DEBIAN_PACKAGE_VERSION` line; without it, the package version will be today's date instead of the expected EmptyEpsilon version.
@@ -165,8 +165,8 @@ fi
 sudo apt install git build-essential cmake ninja-build zip unzip libsdl2-dev libfreetype-dev &&
 mkdir -p emptyepsilon-compile &&
 cd emptyepsilon-compile &&
-git clone --branch EE-${VERSION} --depth 1 https://github.com/daid/EmptyEpsilon.git &&
-git clone --branch EE-${VERSION} --depth 1 https://github.com/daid/SeriousProton.git &&
+git clone --branch EE-${VERSION} --depth 1 https://github.com/oznogon/EmptyEpsilon.git &&
+git clone --branch EE-${VERSION} --depth 1 https://github.com/oznogon/SeriousProton.git &&
 {
   cat <<EOF > EmptyEpsilon/version.cmake
 set(PROJECT_VERSION ${VERSION})

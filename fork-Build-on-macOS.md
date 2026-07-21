@@ -30,8 +30,8 @@ The result of these steps builds a standard macOS `.app`, but might require exte
    ```sh
    mkdir -p emptyepsilon && cd emptyepsilon
 
-   git clone https://github.com/daid/SeriousProton.git
-   git clone https://github.com/daid/EmptyEpsilon.git
+   git clone https://github.com/oznogon/SeriousProton.git
+   git clone https://github.com/oznogon/EmptyEpsilon.git
    ```
 
    If you're building a specific release of EmptyEpsilon, remember to checkout the correct tag in _both_ repositories as mentioned in the generic [Build](https://github.com/daid/EmptyEpsilon/wiki/Build) instructions!

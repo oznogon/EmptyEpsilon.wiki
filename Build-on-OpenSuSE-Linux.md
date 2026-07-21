@@ -8,8 +8,8 @@ The following builds a server on opensuse which the client version 2017-05-06 ca
 sudo zypper install git cmake make gcc gcc-g++ sfml2-devel
 
 cd ~/wherever
-git clone https://github.com/daid/EmptyEpsilon.git
-git clone https://github.com/daid/SeriousProton.git
+git clone https://github.com/oznogon/EmptyEpsilon.git
+git clone https://github.com/oznogon/SeriousProton.git
 
 cd EmptyEpsilon
 mkdir builddir

@@ -28,8 +28,8 @@ On Fedora 42 and later, `SDL2-devel` is a metapackage that installs SDL3 with SD
 Create a working directory, then from within it run:
 
 ```
-git clone https://github.com/daid/SeriousProton.git
-git clone https://github.com/daid/EmptyEpsilon.git
+git clone https://github.com/oznogon/SeriousProton.git
+git clone https://github.com/oznogon/EmptyEpsilon.git
 cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja -DCPACK_GENERATOR=RPM
 cmake --build EmptyEpsilon/_build
 ```
@@ -61,8 +61,8 @@ cmake --build EmptyEpsilon/_build --target package
 sudo dnf install git gcc gcc-c++ cmake python3 ninja-build SDL2-devel SDL2_gfx-devel SDL2_image-devel SDL2_mixer-devel SDL2_ttf-devel SDL2_net-devel rpm-build &&
 mkdir -p emptyepsilon-compile &&
 cd emptyepsilon-compile &&
-git clone https://github.com/daid/EmptyEpsilon.git &&
-git clone https://github.com/daid/SeriousProton.git &&
+git clone https://github.com/oznogon/EmptyEpsilon.git &&
+git clone https://github.com/oznogon/SeriousProton.git &&
 cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja \
   -DCPACK_GENERATOR=RPM &&
 cmake --build EmptyEpsilon/_build --target package
@@ -79,8 +79,8 @@ See [[Build]] for details on downloading a specific release's source or using a 
 Download or clone the repository for a specific version. Given the 2024.12.08 official release as an example:
 
 ```sh
-git clone -b EE-2024.12.08 https://github.com/daid/EmptyEpsilon.git &&
-git clone -b EE-2024.12.08 https://github.com/daid/SeriousProton.git
+git clone -b EE-2024.12.08 https://github.com/oznogon/EmptyEpsilon.git &&
+git clone -b EE-2024.12.08 https://github.com/oznogon/SeriousProton.git
 ```
 
 Create a `version.cmake` file for that version in the EmptyEpsilon repository root directory. Note the `CPACK_RPM_PACKAGE_VERSION` line; without it, the package version will be today's date instead of the expected EmptyEpsilon version.
@@ -165,8 +165,8 @@ fi
 sudo dnf install git gcc gcc-c++ cmake python3 ninja-build SDL2-devel SDL2_gfx-devel SDL2_image-devel SDL2_mixer-devel SDL2_ttf-devel SDL2_net-devel rpm-build &&
 mkdir -p emptyepsilon-compile &&
 cd emptyepsilon-compile &&
-git clone --branch EE-${VERSION} --depth 1 https://github.com/daid/EmptyEpsilon.git &&
-git clone --branch EE-${VERSION} --depth 1 https://github.com/daid/SeriousProton.git &&
+git clone --branch EE-${VERSION} --depth 1 https://github.com/oznogon/EmptyEpsilon.git &&
+git clone --branch EE-${VERSION} --depth 1 https://github.com/oznogon/SeriousProton.git &&
 {
   cat <<EOF > EmptyEpsilon/version.cmake
 set(PROJECT_VERSION ${VERSION})

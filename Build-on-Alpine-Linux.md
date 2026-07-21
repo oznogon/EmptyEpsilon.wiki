@@ -25,8 +25,8 @@ apk add git cmake ninja build-base sdl2-dev freetype-dev opus-dev
 Create a working directory, then from within it run:
 
 ```sh
-git clone https://github.com/daid/SeriousProton.git
-git clone https://github.com/daid/EmptyEpsilon.git
+git clone https://github.com/oznogon/SeriousProton.git
+git clone https://github.com/oznogon/EmptyEpsilon.git
 cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja
 cmake --build EmptyEpsilon/_build
 ```
@@ -53,8 +53,8 @@ sed -i 's_^#\(http://dl-cdn\.alpinelinux\.org/alpine/v3\.23/community\)_\1_' /et
 apk add git cmake ninja build-base sdl2-dev freetype-dev opus-dev &&
 mkdir -p emptyepsilon-compile &&
 cd emptyepsilon-compile &&
-git clone https://github.com/daid/EmptyEpsilon.git &&
-git clone https://github.com/daid/SeriousProton.git &&
+git clone https://github.com/oznogon/EmptyEpsilon.git &&
+git clone https://github.com/oznogon/SeriousProton.git &&
 cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja \
   -DCMAKE_POLICY_VERSION_MINIMUM=3.5 &&
 cmake --build EmptyEpsilon/_build
@@ -71,8 +71,8 @@ See [[Build]] for details on downloading a specific release's source or using a 
 Download or clone the repository for a specific version. Given the 2024.12.08 official release as an example:
 
 ```sh
-git clone -b EE-2024.12.08 https://github.com/daid/EmptyEpsilon.git &&
-git clone -b EE-2024.12.08 https://github.com/daid/SeriousProton.git
+git clone -b EE-2024.12.08 https://github.com/oznogon/EmptyEpsilon.git &&
+git clone -b EE-2024.12.08 https://github.com/oznogon/SeriousProton.git
 ```
 
 Create a `version.cmake` file for that version in the EmptyEpsilon repository root directory.
@@ -124,8 +124,8 @@ sed -i 's_^#\(http://dl-cdn\.alpinelinux\.org/alpine/v3\.23/community\)_\1_' /et
 apk add git cmake ninja build-base sdl2-dev freetype-dev opus-dev &&
 mkdir -p emptyepsilon-compile &&
 cd emptyepsilon-compile &&
-git clone --branch EE-${VERSION} --depth 1 https://github.com/daid/EmptyEpsilon.git &&
-git clone --branch EE-${VERSION} --depth 1 https://github.com/daid/SeriousProton.git &&
+git clone --branch EE-${VERSION} --depth 1 https://github.com/oznogon/EmptyEpsilon.git &&
+git clone --branch EE-${VERSION} --depth 1 https://github.com/oznogon/SeriousProton.git &&
 {
   cat <<EOF > EmptyEpsilon/version.cmake
 set(PROJECT_VERSION ${VERSION})
