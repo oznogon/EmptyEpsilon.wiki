@@ -1,4 +1,4 @@
-**Current as of 2026-01-08 on Debian 13 Trixie.** Also tested and confirmed on Debian 12 Bookworm and Raspberry Pi OS 4 Dec 2025.
+**Current as of 2026-07-20 on Debian 13 Trixie.**
 
 Debian is the official build system for EmptyEpsilon releases and a recommended operating system for building EmptyEpsilon from source. These steps might also work on Debian derivatives, such as Ubuntu and Raspberry Pi OS.
 
@@ -17,7 +17,7 @@ For generic build instructions and additional options, see [[Build]].
 Install the required packages for compiling EmptyEpsilon from source:
 
 ```
-sudo apt install git build-essential cmake ninja-build zip unzip libsdl2-dev libfreetype-dev
+sudo apt install git build-essential cmake ninja-build zip unzip libsdl3-dev libfreetype-dev
 ```
 
 The `libfreetype-dev` package might be `libfreetype6-dev` on older versions of Debian.
