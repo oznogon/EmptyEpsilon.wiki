@@ -47,72 +47,63 @@ Then create a text file by that name in EmptyEpsilon's `scripts` folder.
 In your ship template file, create a ship template with this line of code:
 
 ```lua
-template = ShipTemplate():setName("NX-01 Initiative"):setClass("Corvette", "Destroyer"):setModel("battleship_destroyer_1_upgraded")
+template = ShipTemplate()
+    :setName("NX-01 Initiative")
+    :setClass("Corvette", "Explorer")
+    :setModel("battleship_destroyer_1_upgraded")
 ```
 
 Let's break this line down piece by piece.
 
--   `template` is a variable name that we'll use to set other ship traits.
--   `ShipTemplate()` defines this variable as a ship template. It's required.
--   `setName("NX-01 Initiative")` sets the ship template's name. This is what appears as the ship's type everywhere in the game. Note that this is different from a specific ship's callsign, which is either automatically generated when the ship is created, set by a scenario script, or set by the Game Master. It also differs from its class or subclass.
--   `setClass("Corvette", "Destroyer")` sets the ship template's class (Corvette) and subclass (Destroyer). A ship template can use classes to determine how certain types of ships interact with each other. For instance, to allow Starfighter-class ships to dock with ships of a certain template, you'd add `setDockClasses("Starfighter")` to the carrier's template. While you can set any class and subclass that you want here, the common classes and subclasses are:
-    -   "Starfighter"
-        -   "Interceptor"
-        -   "Gunship"
-        -   "Bomber"
-    -   "Frigate"
-        -   "Cruiser"
-        -   "Cruiser: Anti-fighter"
-        -   "Cruiser: Light Artillery"
-        -   "Cruiser: Strike ship"
-        -   "Cruiser: Sniper"
-        -   "Light transport"
-    -   "Corvette"
-        -   "Destroyer"
-        -   "Support"
-        -   "Freighter"
-    -   "Dreadnaught"
-        -   "Odin"
--   `setModel("battleship_destroyer_1_upgraded")` sets the 3D model used to depict the ship. Models are defined in the `model_data.lua` script file in the `scripts` folder; see [[Adding 3D models]].
+- `template` is a variable name that we'll use to set other ship traits.
+- `ShipTemplate()` defines this variable as a ship template. It's required.
+- `setName("NX-01 Initiative")` sets the ship template's name. This is what appears as the ship's type everywhere in the game. Note that this is different from a specific ship's callsign, which is either automatically generated when the ship is created, set by a scenario script, or set by the Game Master. It also differs from its class or subclass.
+- `setClass("Corvette", "Explorer")` sets the ship template's class (Corvette) and subclass (Explorer). A ship template can use classes to determine how certain types of ships interact with each other. For instance, to allow Starfighter-class ships to dock inside of ships of a certain template, you'd add `setInternalDockClasses("Starfighter")` to the carrier's template.
+- `setModel("battleship_destroyer_1_upgraded")` sets the 3D model used to depict the ship. Models are defined in the `model_data.lua` script file in the `scripts` folder; see [[Adding 3D models]].
 
 While this line of code creates a new ship template, this ship is incomplete. Let's use the `template` variable to complete this template:
 
 ```lua
-template:setRadarTrace("dread.png")
-template:setHull(100)
-template:setShields(200, 200, 200, 200)
-template:setSpeed(30, 3.5, 5)
+template = ShipTemplate()
+    :setName("NX-01 Initiative")
+    :setClass("Corvette", "Explorer")
+    :setModel("battleship_destroyer_1_upgraded")
+
+    :setRadarTrace("dread.png")
+    :setHull(100)
+    :setShields(200, 200, 200, 200)
+    :setSpeed(30, 3.5, 5)
 ```
 
 Each of these lines extends the template with a new feature.
 
--   `template:setRadarTrace("radar/dread.png")` sets the image that represents this ship on radar screens. The path is within the `resources/radar/` directory.
--   `template:setHull(100)` sets the ship's hull value.
--   `template:setShields(200, 100, 200, 100)` sets the ship's shields. A ship's shields are arranged like equal-sized slices of a pie chart, with the first value representing the front shields and proceeding in clockwise order. For instance, in this example the ship has front, right, rear, and left shields, with stronger front and rear shields (200) than left and right shields (100). If a ship template has a single shield value, shields of ships with that template are reduced equally when attacked from any angle.
--   `template:setSpeed(30, 3.5, 5)` sets the ship's impulse speed and maneuverability. The `setSpeed` function also accepts optional reverse speed and acceleration parameters.
-    -   The first value (30) is the ship's maximum impulse speed. 30 * 60 / 1000 = 1.8 units per minute as shown on Helm and in the Science database
-    -   The second value (3.5) is the ship's rotation rate in degrees per second.
-    -   The third value (5) is the ship's acceleration rate - how rapidly the ship changes between speeds.
+- `setRadarTrace("radar/dread.png")` sets the image that represents this ship on radar screens. The path is within the `resources/radar/` directory.
+- `setHull(100)` sets the ship's hull value.
+- `setShields(200, 100, 200, 100)` sets the ship's shields. A ship's shields are arranged like equal-sized slices of a pie chart, with the first value representing the front shields and proceeding in clockwise order. For instance, in this example the ship has front, right, rear, and left shields, with stronger front and rear shields (200) than left and right shields (100). If a ship template has a single shield value, shields of ships with that template are reduced equally when attacked from any angle.
+- `setSpeed(30, 3.5, 5)` sets the ship's impulse speed and maneuverability. The `setSpeed` function also accepts optional reverse speed and acceleration parameters.
+  - The first value (30) is the ship's maximum impulse speed. 30 * 60 / 1000 = 1.8 units per minute as shown on Helm and in the Science database
+  - The second value (3.5) is the ship's rotation rate in degrees per second.
+  - The third value (5) is the ship's acceleration rate - how rapidly the ship changes between speeds.
 
 This gives us a minimally functional ship. If you'd like, you can save this ship template script file, load the game, enter a scenario, and enter the Game Master screen. You should be able to add an "NX-01 Initiative" Corvette to the scenario, give it orders, and watch it fly around.
 
 However, this ship is unarmed. Let's give it some firepower:
 
 ```lua
---                  Arc, Dir,  Range, CycleTime, Dmg
-template:setBeam(0, 100, -20, 1500.0,       6.0,   8)
-template:setBeam(1, 100,  20, 1500.0,       6.0,   8)
-template:setBeam(2, 100, 180, 1500.0,       6.0,   8)
+--          ID, Arc, Dir,  Range, CycleTime, Dmg
+    :setBeam(0, 100, -20, 1500.0,       6.0,   8)
+    :setBeam(1, 100,  20, 1500.0,       6.0,   8)
+    :setBeam(2, 100, 180, 1500.0,       6.0,   8)
 ```
 
 `template:setBeam(0, 100, -20, 1500.0, 6.0, 8)` adds a beam weapon. Each value defines a trait of the weapon. In order, these traits are:
 
--   Its ID number (0).
--   Its arc in degrees (100).
--   Its direction in degrees relative to the front of the ship (-20). Note that the arc extends with the direction in its center. In this example, the beam weapon is pointed 20 degrees to the left of the ship's forward facing, and its arc extends 50 degrees to each side of that direction.
--   Its range in milliUnits (1500.0). This range of 1500 is equal to 1.5U.
--   Its cycle time in seconds (6.0). Once fired, the beam takes this long to cool down before it can fire again.
--   Its base damage (8). Each hit does this amount of base damage, which might be modified by things like a target's shields, or the degree to which the ship's beam frequency aligns with the target's shield frequency.
+- Its ID number (0).
+- Its arc in degrees (100).
+- Its direction in degrees relative to the front of the ship (-20). Note that the arc extends with the direction in its center. In this example, the beam weapon is pointed 20 degrees to the left of the ship's forward facing, and its arc extends 50 degrees to each side of that direction.
+- Its range in milliUnits (1500.0). This range of 1500 is equal to 1.5U.
+- Its cycle time in seconds (6.0). Once fired, the beam takes this long to cool down before it can fire again.
+- Its base damage (8). Each hit does this amount of base damage, which might be modified by things like a target's shields, or the degree to which the ship's beam frequency aligns with the target's shield frequency.
 
 Each of these lines adds a new beam weapon. Note that each line has a unique ID number. A ship's beams should be defined in order, starting with 0 for the first beam, 1 for the second beam, and so on.
 
@@ -121,44 +112,48 @@ If you want to test this ship's beams, remember that you can save the template, 
 Next, let's add some weapon tubes:
 
 ```lua
-template:setTubes(4, 10.0)
-template:setWeaponStorage("HVLI", 20)
-template:setWeaponStorage("Homing", 4)
-template:setTubeDirection(0, -90)
-template:setTubeDirection(1, -90)
-template:setTubeDirection(2,  90)
-template:setTubeDirection(3,  90)
+    :setTubes(4, 10.0)
+    :setWeaponStorage("HVLI", 20)
+    :setWeaponStorage("Homing", 4)
+    :setTubeDirection(0, -90)
+    :setTubeDirection(1, -90)
+    :setTubeDirection(2,  90)
+    :setTubeDirection(3,  90)
 ```
 
 `template:setTubes(4, 10.0)` adds four weapon tubes (4), and sets the time it takes to load a tube to 10 seconds (10.0).
 
 The next lines define those tubes, as well as the ship's weapon storage capacity:
 
-- `template:setWeaponStorage("HVLI", 20)` and `template:setWeaponStorage("Homing", 4)` set the ship's HVLI and homing missile capacity, respectively, to 20 HVLI and 4 homing missiles.
-- `template:setTubeDirection(0, -90)` sets the first weapon tube's direction in degrees relative to the front of the ship. In this instance, the first and second weapon tubes are aimed off the left side of the ship (-90), and the third and fourth tubes are aimed off the right side (90).
+- `:setWeaponStorage("HVLI", 20)` and `:setWeaponStorage("Homing", 4)` set the ship's HVLI and homing missile capacity, respectively, to 20 HVLI and 4 homing missiles.
+- `:setTubeDirection(0, -90)` sets the first weapon tube's direction in degrees relative to the front of the ship. In this instance, the first and second weapon tubes are aimed off the left side of the ship (-90), and the third and fourth tubes are aimed off the right side (90).
 
 Finally, let's accessorize and describe our ship:
 
 ```lua
-template:setJumpDrive(true)
-template:setDescription([[The NX-01 Initiative is an experimental corvette model.
+    :setJumpDrive(true)
+    :setDescription(
+        _(
+            [[The NX-01 Initiative is an experimental corvette model.
 
-Only its designers know what it's truly capable of achieving.]])
+Only its designers know what it's truly capable of achieving.]]
+        )
+    )
 ```
 
 `template:setJumpDrive(true)` adds a jump drive to the ship with a default range of 50U. If you want to change its range, use the `setJumpDriveRange()` script function. For instance, this sets the jump drive range to 100U (100000), and instructs the ship to not engage its jump drive to travel distances of less than 5U (5000):
 
 ```lua
-template:setJumpDriveRange(5000, 100000)
+    :setJumpDriveRange(5000, 100000)
 ```
 
 `template:setDescription(...)` sets the text that appears in the [[Database]] view for this ship model. Note that it uses two square brackets (`[[`), which allows the text to contain line breaks.
 
-### Creating Player Ships
+### Creating player ships
 
 All the same things apply when creating player ships as when creating non-player ships. There are additional things that player ships require. 
 
-#### Required Template Entries for Player Ships
+#### Required template entries for player ships
 
 One is the `setType("playership")` entry on the template.
 
@@ -166,21 +161,29 @@ Player ships also need rooms depicting the ship's interior, which are used on th
 
 ![An illustration depicting the relationship between the addRoom, addRoomSystem, and addDoor ship template functions.](https://i.imgur.com/3MQDnCg.png)
 
-#### Optional Template Entries for Player Ships
+#### Optional template entries for player ships
 
 Player ships default to three repair crew. If you want a different number, you need to use `setRepairCrewCount(number)` on the template.  
 Most player ships are stronger than their non-player ship counterpart, it it exists. So you'll probably want to set the hull and the shields stronger if you're based off of a non-player ship template. Also, player ships can only support one or two shield arcs. Change the number of shields arcs if your base template has a different number. Player ships almost always have combat maneuver. If so, set the values using `setCombatManeuver(boost, strafe)`
 
-## Creating a Variant Ship Template
+## Creating a variant ship template
 
 This section describes how to create a ship template on the fly in a scenario script without having to update any of the ship template files. This allows you to put "new" ships in the game without requiring all the clients to have identical copies of the ship template files.
 
-### Non-Player ships
+### Non-player ships
 
 Find a template to base your new ship on. I usually go by the 3D model since that's something you cannot change when you are creating a variant. You'll want to consider the size of what you're creating, too. Let's look at one of the commonest models, the Adder MK5.  
 ![Screen Shot 2022-02-23 at 4 41 30 PM](https://user-images.githubusercontent.com/35241832/155421840-36fb2768-2733-4f2b-9794-484fc068abcc.png)  
 You can find it in the shipTemplates_StarFighters.lua file in the scripts folder. The first line of the definition has the model name:
-`template = ShipTemplate():setName("Adder MK5"):setLocaleName(_("Adder MK5")):setClass(_("Starfighter"), _("Gunship")):setModel("AdlerLongRangeScoutYellow")`
+
+```lua
+template = ShipTemplate()
+    :setName("Adder MK5")
+    :setLocaleName(_("Adder MK5"))
+    :setClass(_("class", "Starfighter"), _("subclass", "Gunship"))
+    :setModel("AdlerLongRangeScoutYellow")
+```
+
 ... AdlerLongRangeScoutYellow
 
 > _Note:_ The file name is accurate for release 2021.06.23. For subsequent releases the file was moved to the shipTemplates folder under the scripts folder and the name was changed to starFighters.lua
@@ -188,11 +191,12 @@ You can find it in the shipTemplates_StarFighters.lua file in the scripts folder
 To get the best from your variant design, it's a good idea to look at the model entry, too. You'll find it in the model_data.lua file. If you search for "AdlerLongRangeScoutYellow" you won't find it. That's because there are several model groups that vary only by color. Search for "AdlerLongRangeScout" instead. The lines we are particularly interested in are these:
 
 ```lua
--- Visual positions of the beams/missiletubes (blender: -X, Y, Z)
-model:addBeamPosition(1.8, 0, 0.03)
-model:addBeamPosition(1.8, 0.13, 0.03)
-model:addBeamPosition(1.8,-0.13, 0.03)
-model:addTubePosition(1.8, 0, 0.03)
+-- Visual positions of the beams/missiletubes
+--          (blender: -X,     Y,    Z)
+    :addBeamPosition(1.8,  0,    0.03)
+    :addBeamPosition(1.8,  0.13, 0.03)
+    :addBeamPosition(1.8, -0.13, 0.03)
+    :addTubePosition(1.8,  0,    0.03)
 ```
 
 These tell us that the model assumes that beams and tubes will appear in a particular place when defined in a particular order. The non-3D screens (eg Helm, Weapons) rely heavily on the Y value. Zero represents the front, center of the ship. Notice that for the beams, the X and Z values are all the same. The first Y value is zero, the second Y value is positive and the third Y value is negative. If all of these values were zero or they were not defined, the beams would come out of the middle of the ship model. These Y values tell us that the first beam defined (index zero) will come out in the center, the second beam defined (index 1) will come out on the positive side of the ship (starboard, angle 5 to 45 would look good) and the third beam defined (index 2) will come out on the negative side of the ship (port, angle 315 to 355 or -5 to -45 would look good). So, when we define the direction of the beams, we should keep these beam positions in mind. The tube exit is in the same position as the first beam exit.
@@ -202,9 +206,10 @@ These tell us that the model assumes that beams and tubes will appear in a parti
 Let's modify the Adder MK5 to have a longer, narrower center beam.
 
 ```lua
-local ship = CpuShip():setTemplate("Adder MK5")
+local ship = CpuShip()
+    :setTemplate("Adder MK5")
 --             Index,  Arc, Dir, Range, Cycle, Damage
-ship:setBeamWeapon(0,   20,   0,  1000,   5.0, 2.0)	--narrower (vs 35) and longer (vs 800)
+    :setBeamWeapon(0,   20,   0,  1000,   5.0, 2.0)	--narrower (vs 35) and longer (vs 800)
 ```
 
 Before:

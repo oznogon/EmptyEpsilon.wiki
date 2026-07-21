@@ -159,3 +159,7 @@ You can add comments to your theme by starting a line with a pound/hash sign (`#
 If additional theme definition files exist in the `resources/gui` directory or one of its child directories, a theme selector appears in the Interface Options tab of the Options menu.
 
 You can also set a GUI theme by defining the `guitheme` option in the [[Preferences file]] (`options.ini`).
+
+## Example themes
+
+See the `corners` themes in https://github.com/oznogon/EmptyEpsilon-themes. Themes in the `oz-fork` branch of that repo are designed specifically for this fork.
