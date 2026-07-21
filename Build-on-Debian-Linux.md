@@ -237,7 +237,3 @@ Next, make a soft link to the new `cmake` binary:
 cd /usr/bin
 sudo ln -s /usr/local/bin/cmake cmake
 ```
-
-## For old versions of EmptyEpsilon
-
-⚠️ Before October 2021, EmptyEpsilon and SeriousProton relied on SFML. Check [the previous instructions](https://github.com/daid/EmptyEpsilon/wiki/Build%5CLinux%5CFedora/9bf9d25da630157e5369de20bf96a52d30fea250) if you're building for an older version.

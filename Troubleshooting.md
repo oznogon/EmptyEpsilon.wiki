@@ -41,4 +41,4 @@ dyld: lazy symbol binding failed: Symbol not found: chkstk_darwin
   Expected in: /usr/lib/libSystem.B.dylib
 ```
 
-The build you're running was likely made on a newer version of macOS and is incompatible with yours. You can try to either [[build Empty Epsilon yourself|Build\OS X]](https://github.com/daid/EmptyEpsilon/wiki/Build-%E2%80%90-macOS) or upgrade macOS to a newer version.
+The build you're running was likely made on a newer version of macOS and is incompatible with yours. You can try to either [[build Empty Epsilon yourself|Build\OS X]] or upgrade macOS to a newer version.

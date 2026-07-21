@@ -244,7 +244,3 @@ On master/ECS builds when using the Wayland display protocol, if you set `multim
 ```
 SDL_VIDEODRIVER=wayland _build/EmptyEpsilon server_scenario=scenario_00_basic.lua multimonitor=2
 ```
-
-## Old versions of EmptyEpsilon
-
-⚠️ Before October 2021, EmptyEpsilon and SeriousProton relied on SFML. Check [the previous instructions](https://github.com/daid/EmptyEpsilon/wiki/Build%5CLinux%5CFedora/9bf9d25da630157e5369de20bf96a52d30fea250) if you're building for an older version.

@@ -86,15 +86,15 @@ With the host setup, we can build!
 Refer to the [Build] guide for up-to-date information but it should look like this:
 
 ```sh
-git clone https://github.com/daid/EmptyEpsilon
-git clone https://github.com/daid/SeriousProton
+git clone https://github.com/oznogon/EmptyEpsilon
+git clone https://github.com/oznogon/SeriousProton
 mkdir build_pi
 cd build_pi
 cmake -G Ninja -DCMAKE_TOOLCHAIN_FILE=path/to/rpib.cmake -DCPACK_GENERATOR=TGZ -DWITH_OPUS=system -DCMAKE_BUILD_TYPE=Release ../EmptyEpsilon
 ninja package
 ```
 
-## Current build caveats (2021-10-29)
+## Build caveats (2021-10-29)
 As of this writing there are a couple minor tweaks to be able to build with this setup:
   * in `EmptyEpsilon/src/hardware/serialDriver.cpp`, remove the `__THROW` on the functions somewhere around the top (it's a gcc extension)
 

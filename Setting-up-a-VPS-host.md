@@ -133,17 +133,11 @@ If you provided an SSH public key during server creation, you can login from any
    ```
 
    replacing `EmptyEpsilon` with whatever name you gave the server during creation, or a random hostname.
-1. Download the EmptyEpsilon installation package. Run:
-
-   ```sh
-   wget https://github.com/daid/EmptyEpsilon/releases/download/EE-2022.10.28/Linux_EmptyEpsilon_EE-2022.10.28.deb
-   ```
-
-   replacing `2022.10.28` in both places with the EmptyEpsilon version number you want to download.
+1. Download the EmptyEpsilon installation package. **TODO: Update for fork**
 1. Install EmptyEpsilon and its dependencies. Run:
 
    ```sh
-   dpkg -i Linux_EmptyEpsilon_EE-2022.10.28.deb
+   dpkg -i Linux_EmptyEpsilon_EE-2024.12.04.deb
    apt -f install
    ```
 
@@ -215,7 +209,7 @@ _This section last updated 13 Feburary 2026._
 1. Ignore the **Volumes** and **Firewalls** sections.
 1. Do not enable **Backups**, which will add to the cost but not provide any benefits.
 1. Ignore the **Placement Groups** and **Labels** sections.
-1. For Cloud Config, change the following cloud-init configuration to use your `name`, `ssh_authorized_keys`, and `AllowUsers` values, then paste it into the text field:
+1. For Cloud Config, change the following cloud-init configuration to use your `name`, `ssh_authorized_keys`, and `AllowUsers` values, then paste it into the text field: **TODO: Update for fork**
 
    ```yaml
    users:

@@ -175,4 +175,4 @@ If the server has a domain name associated with its IP address, players can opti
 
 In addition to the official master server, you can run your own. This is an advanced task that requires you to set up and run a web server and database.
 
-See the [SeriousProton documentation](https://github.com/daid/SeriousProton/tree/master/masterserver) for detailed instructions on setting up the server, and the [[Preferences file]] document for the required `registry_list_url` and `registry_registration_url` settings that players must set to use that master server.
+See the [SeriousProton documentation](https://github.com/oznogon/SeriousProton/tree/master/masterserver) for detailed instructions on setting up the server, and the [[Preferences file]] document for the required `registry_list_url` and `registry_registration_url` settings that players must set to use that master server.

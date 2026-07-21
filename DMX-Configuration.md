@@ -2,16 +2,16 @@ The basis of hardware configuration is `hardware.ini` file. It is used to config
 
 This article shows the basics of configuration but doesn't cover DMX device setup.
 
-## Table of Contents
+## Table of contents
 
-- [`hardware.ini`](https://github.com/daid/EmptyEpsilon/wiki/DMX-Configuration#hardwareini)
-- [Sections](https://github.com/daid/EmptyEpsilon/wiki/DMX-Configuration#sections)
-  - [`[hardware]`](https://github.com/daid/EmptyEpsilon/wiki/DMX-Configuration#hardware)
-  - [`[channels]`](https://github.com/daid/EmptyEpsilon/wiki/DMX-Configuration#channels)
-  - [`[state]`](https://github.com/daid/EmptyEpsilon/wiki/DMX-Configuration#state)
-  - [`[event]`](https://github.com/daid/EmptyEpsilon/wiki/DMX-Configuration#event)
-  - [`condition`/`trigger` values (DMX cues)](https://github.com/daid/EmptyEpsilon/wiki/DMX-Configuration#conditiontrigger-values)
-- [`hardware.ini example`](https://github.com/daid/EmptyEpsilon/wiki/Dmx-configuration-example-(hardware.ini))
+- [`hardware.ini`](https://github.com/oznogon/EmptyEpsilon/wiki/DMX-Configuration#hardwareini)
+- [Sections](https://github.com/oznogon/EmptyEpsilon/wiki/DMX-Configuration#sections)
+  - [`[hardware]`](https://github.com/oznogon/EmptyEpsilon/wiki/DMX-Configuration#hardware)
+  - [`[channels]`](https://github.com/oznogon/EmptyEpsilon/wiki/DMX-Configuration#channels)
+  - [`[state]`](https://github.com/oznogon/EmptyEpsilon/wiki/DMX-Configuration#state)
+  - [`[event]`](https://github.com/oznogon/EmptyEpsilon/wiki/DMX-Configuration#event)
+  - [`condition`/`trigger` values (DMX cues)](https://github.com/oznogon/EmptyEpsilon/wiki/DMX-Configuration#conditiontrigger-values)
+- [`hardware.ini example`](https://github.com/oznogon/EmptyEpsilon/wiki/Dmx-configuration-example-(hardware.ini))
 
 
 ## `hardware.ini`

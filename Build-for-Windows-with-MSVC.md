@@ -1,3 +1,5 @@
+> **TODO: Requires updates for SDL3**
+
 > This guide assumes some knowledge of Visual Studio and Git under Windows.
 > 
 > MSVC is not an offically supported build method, and these instructions were community driven. See [[Build for Windows with MSVC Build Tools]] for a command-line build option.
@@ -13,7 +15,7 @@ You can build EmptyEpsilon using Microsoft's [Visual Studio](https://visualstudi
 - [SDL2 VC development libraries](https://libsdl.org/release/SDL2-devel-2.32.10-VC.zip).
 - A flavor of git tool.
 
-Clone both [`daid/EmptyEpsilon`](https://github.com/daid/EmptyEpsilon) and [`daid/SeriousProton`](https://github.com/daid/SeriousProton).
+Clone both [`oznogon/EmptyEpsilon`](https://github.com/oznogon/EmptyEpsilon) and [`oznogon/SeriousProton`](https://github.com/oznogon/SeriousProton).
 
 Extract the SDL2 archive somewhere.
 

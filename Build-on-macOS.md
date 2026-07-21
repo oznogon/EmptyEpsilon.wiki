@@ -120,11 +120,11 @@ Since May 2021, EE supports packaging a DMG directly through CMake that contains
       export SDL2_VERSION=2.30.9
       hdiutil attach SDL2-${SDL2_VERSION}.dmg
       ```
-7. Clone a copy of the [EmptyEpsilon](https://github.com/daid/EmptyEpsilon) and [SeriousProton](https://github.com/daid/SeriousProton) source code in `~/Documents/emptyepsilon-compile`
+7. Clone a copy of the [EmptyEpsilon](https://github.com/oznogon/EmptyEpsilon) and [SeriousProton](https://github.com/oznogon/SeriousProton) source code in `~/Documents/emptyepsilon-compile`
     - ```sh
       cd ~/Documents/emptyepsilon-compile
-      git clone https://github.com/daid/SeriousProton
-      git clone https://github.com/daid/EmptyEpsilon
+      git clone https://github.com/oznogon/SeriousProton
+      git clone https://github.com/oznogon/EmptyEpsilon
       ```
 8. Decide which version of EmptyEpsilon you'd like to compile. Check out the appropriate git tag:
     - ```sh
@@ -206,70 +206,3 @@ CMAKE_PREFIX_PATH=/usr/local/lib/freetype.framework cmake --build _build --targe
 ```
 
 This might build the DMG, but the resulting app might still fail with a missing freetype library error, in which case ?? please help
-
-# Legacy
-
-The content below is old, kept for posterity. Dive in at your own risk!
-
-- Before October 2021, the project used SFML. Be sure to check the [previous instructions](https://github.com/daid/EmptyEpsilon/wiki/Build%5CmacOS/a5a206d52678a152a02b3132e6530af841ff6d46) if building for an older version.
-- In macOS/OS X 10.14 (Mojave) and earlier, Windows binaries also perform well on macOS as both clients and server, including station transparency effects, when run with [Wine 4+](https://www.winehq.org/) (`brew cask install wine-stable` if Homebrew is installed).
-
-  As of macOS 10.15 (Catalina), 32-bit applications are no longer supported. `wine` does not run on Catalina and `wine64` will not run Windows builds of EmptyEpsilon.
-
-## Bundling dependencies (optional)
-
-By using the above process, end users who try to run your app bundle builds must also install `sfml` in order to play. To avoid this, you can bundle the required dependencies using [`dylibbundler`](https://github.com/auriamg/macdylibbundler), which copies the libraries into the app bundle and updates the EmptyEpsilon executable within the bundle to link them.
-
-You'll need to build `dylibbundler` from source to get the `--search-path` feature, which as of Feb. 2020 is not yet in a released version.
-
-If you've followed the steps to build EmptyEpsilon, you already have everything you need to build `dylibbundler`:
-
-```sh
-git clone https://github.com/auriamg/macdylibbundler.git
-cd macdylibbundler
-make && make install
-```
-
-Once `dylibbundler` is built and installed, go to the EmptyEpsilon build directory containing your newly built `EmptyEpsilon.app` bundle and run:
-
-```sh
-dylibbundler \
-  --overwrite-dir \
-  --bundle-deps \
-  --search-path "/usr/local/lib" \
-  --fix-file "EmptyEpsilon.app/Contents/MacOS/EmptyEpsilon" \
-  --dest-dir "EmptyEpsilon.app/Contents/libs"
-```
-
-This will output many warnings that you can disregard. The changes this makes to `EmptyEpsilon.app` will increase the bundle's size slightly but should allow you to run the app bundle on Macs that do not have SFML libraries installed.
-
-## Packaging into a DMG disk image (optional)
-
-To compress the `EmptyEpsilon.app` bundle and other useful files (such as `script_reference.html`), you can build a disk image (DMG).
-
-Copy `EmptyEpsilon.app` and any other files you want on the image into a staging directory. For example, from the directory where you built EmptyEpsilon, you can run:
-
-```sh
-mkdir _staging
-cp -r EmptyEpsilon.app script_reference.html _staging
-```
-
-Then use `hdiutil` to create a temporary image using that directory as the source:
-
-```sh
-hdiutil \
-  create "/tmp/tmp.dmg" \
-  -ov \
-  -volname "EmptyEpsilon" \
-  -fs HFS+ \
-  -srcfolder "_staging"
-```
-
-Finally, convert the image to a read-only distributible image:
-
-```sh
-hdiutil \
-  convert "/tmp/tmp.dmg" \
-  -format UDZO \
-  -o "EmptyEpsilon.dmg"
-```

@@ -16,7 +16,7 @@ Unless you dive into the C++ code, you'll never encounter a system. But, in ECS,
 
 This update means a LOT of scenario scripting. It gives unprecedented capabilities, as almost all components are exposed to scripting. Want to give a ship a small "radar blackout zone" similar to a nebula? Just do `ship.components.radar_block = {range=2500, behind=false}`
 
-There is no documentation for this yet, but if you want to see what components and properties are available, they can be found in code at: https://github.com/daid/EmptyEpsilon/blob/master/src/script/components.cpp
+There is no documentation for this yet, but if you want to see what components and properties are available, they can be found in code at https://github.com/oznogon/EmptyEpsilon/blob/master/src/script/components.cpp
 
 ## Ship templates
 

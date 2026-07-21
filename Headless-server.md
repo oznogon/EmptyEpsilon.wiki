@@ -9,7 +9,7 @@ As with any EmptyEpsilon server, you must open port **35666** (TCP) on your fire
 1. [[Build]] EmptyEpsilon for your operating system.
 1. Generate a default preferences file by launching EmptyEpsilon, then quitting.
 1. Open the preferences file in a text editor. See [[Preferences file]] for the location on your operating system.
-1. Add `headless=scenario_00_basic.lua` to configure EmptyEpsilon to run the Basic scenario, or replace `scenario_00_basic.lua` with the filename of any scenario in [EmptyEpsilon's `scripts` directory](https://github.com/daid/EmptyEpsilon/tree/master/scripts).
+1. Add `headless=scenario_00_basic.lua` to configure EmptyEpsilon to run the Basic scenario, or replace `scenario_00_basic.lua` with the filename of any scenario in [EmptyEpsilon's `scripts` directory](https://github.com/oznogon/EmptyEpsilon/tree/master/scripts).
 1. Launch EmptyEpsilon.
 
 EmptyEpsilon clients who can reach your system over the network should now be able to connect to your server.

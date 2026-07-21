@@ -21,7 +21,7 @@ You should now have a Terminal app that loads a Debian 10 (Buster) environment.
 
 ## Build latest version
 
-Follow the instructions in [Build\Linux\Debian](https://github.com/daid/EmptyEpsilon/wiki/Build-%E2%80%90-Linux-%E2%80%90-Debian).
+Follow the instructions in [[Build on Debian Linux]].
 
 ## Troubleshooting
 

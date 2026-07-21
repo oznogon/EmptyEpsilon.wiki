@@ -8,7 +8,7 @@
 
 ## Define a GUI theme
 
-The default theme is defined in the `resources/gui/default.theme.txt` file. For an example, see the [`default.theme.txt`](https://github.com/daid/EmptyEpsilon/blob/cc2ce7eba4f4caf5cf9d564870718cc3c8cfa237/resources/gui/default.theme.txt) file in this repository.
+The default theme is defined in the `resources/gui/default.theme.txt` file. For an example, see the [`default.theme.txt`](https://github.com/oznogon/EmptyEpsilon/blob/oz-fork/resources/gui/default.theme.txt) file in this repository.
 
 A theme definition file contains settings for elements of the user interface, such as buttons, panels, text boxes, etc.
 
@@ -138,7 +138,7 @@ You can add comments to your theme by starting a line with a pound/hash sign (`#
 ## Troubleshooting
 
 - You don't have to quit EmptyEpsilon to test modifications made to a theme definition file. The selected theme is reloaded upon exiting the Options menu.
-- Not all elements are themeable. To request that an element be made configurable using themes, [file an issue](https://github.com/daid/EmptyEpsilon/issues).
+- Not all elements are themeable.
 - Some elements resemble other elements but don't share theme styles. For example, `listbox` options resemble buttons on EmptyEpsilon's default theme, but they're themed entirely separately from `button` elements, including their background images.
 - If a themeable element lacks a style definition, it might not be rendered correctly. This behavior can be inconsistent and is a known issue. <!-- https://github.com/daid/EmptyEpsilon/pull/2668 to implement enough theme-level inheritance to fall back on default styles -->
   - Missing element themes are logged in `EmptyEpsilon.log` as warnings. For example, a missing `panel` element style is logged as:

@@ -18,7 +18,7 @@ You can configure autoconnection settings in the Preferences file (or, like all 
 
 ### autoconnect
 
-Defines the player screen that this client will connect to, as a number based on [ECrewPosition](https://github.com/daid/EmptyEpsilon/blob/master/src/crewPosition.h#L11-28):
+Defines the player screen that this client will connect to, as a number based on the `ECrewPosition` enum:
 
 1. `helmsOfficer` (6/5 player crew)
 1. `weaponsOfficer` (6/5 player crew)

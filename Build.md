@@ -23,7 +23,7 @@ You must have:
 - A C++ compiler and development toolchain for your operating system.
 - [CMake](https://en.wikipedia.org/wiki/CMake), an automation tool for building software.
 - Either [Make](https://en.wikipedia.org/wiki/Make_(software)) or [Ninja](https://en.wikipedia.org/wiki/Ninja_(build_system)), both software build systems. Ninja is recommended and used in most of this wiki's documentation.
-- [SDL2 development libraries](https://wiki.libsdl.org/SDL2/Installation).
+- [SDL3 development libraries](https://wiki.libsdl.org/SDL3/Installation).
 
 The steps to install these tools depend on your operating system. See the [Build subpages for your operating system](#operating-system-build-subpages) for details.
 
@@ -31,7 +31,7 @@ The steps to install these tools depend on your operating system. See the [Build
 
 ## Download the code repositories
 
-EmptyEpsilon, and the [SeriousProton](https://github.com/daid/SeriousProton) engine that it runs on, are separate projects hosted on GitHub. To build them from source, you must acquire the source code.
+EmptyEpsilon, and the [SeriousProton](https://github.com/oznogon/SeriousProton) engine that it runs on, are separate projects hosted on GitHub. To build them from source, you must acquire the source code.
 
 The easiest way to acquire the source for a specific version of EmptyEpsilon and SeriousProton is to download it from each repository's releases pages.
 
@@ -118,8 +118,8 @@ cmake --build EmptyEpsilon/_build --target package
 The above steps as a single script:
 
 ```sh
-git clone https://github.com/daid/EmptyEpsilon
-git clone https://github.com/daid/SeriousProton
+git clone https://github.com/oznogon/EmptyEpsilon
+git clone https://github.com/oznogon/SeriousProton
 cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja
 cmake --build EmptyEpsilon/_build --target package
 ```
@@ -169,7 +169,7 @@ If you used the `--target package` flag for `cmake`, this should also have creat
 
 <summary>Linux:</summary>
 
-The `package` target generates a Debian package (`EmptyEpsilon.deb`) by default that depends on `libsdl2` and `libfreetype6`. To install this package, run `sudo dpkg --install EmptyEpsilon.deb`.
+The `package` target generates a Debian package (`EmptyEpsilon.deb`) by default that depends on `libsdl3` and `libfreetype6`. To install this package, run `sudo dpkg --install EmptyEpsilon.deb`.
 
 You can also install the Linux build from the build step by using the `install` target: `cmake --build EmptyEpsilon/_build --target install`. This might require the use of `sudo` or administrative privileges.
 
@@ -317,17 +317,13 @@ For example, if SeriousProton is in the parent of the current directory, add:
 -DSERIOUS_PROTON_DIR=../SeriousProton
 ```
 
-#### Define the SDL2 path
+#### Define the SDL3 path
 
-EmptyEpsilon should typically be built using your system's SDL2 development libraries. If you built SDL2 from source, you might need to define a path to it.
+> **TODO: Update this for SDL3**
 
-To set CMake's SDL2 path, define `SDL2_DIR`. This should point to the location of `SDL2Config.cmake` or `sdl2-config.cmake`, which is typically in the `lib/cmake/SDL2` or `lib64/cmake/SDL2` subdirectory of the library's installation path.
+EmptyEpsilon should typically be built using your system's SDL3 development libraries. If you built SDL3 from source, you might need to define a path to it.
 
-For example, if SDL2 is installed to the relative path `SDL2-2.32.10/install`, set `SDL2_DIR` to:
-
-```sh
--DSDL2_DIR=SDL2-2.32.10/install/lib/cmake/SDL2
-```
+To set CMake's SDL3 path, define `SDL3_DIR`. This should point to the location of `SDL3Config.cmake` or `sdl3-config.cmake`.
 
 </details>
 
