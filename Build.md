@@ -23,7 +23,7 @@ You must have:
 - A C++ compiler and development toolchain for your operating system.
 - [CMake](https://en.wikipedia.org/wiki/CMake), an automation tool for building software.
 - Either [Make](https://en.wikipedia.org/wiki/Make_(software)) or [Ninja](https://en.wikipedia.org/wiki/Ninja_(build_system)), both software build systems. Ninja is recommended and used in most of this wiki's documentation.
-- [SDL3 development libraries](https://wiki.libsdl.org/SDL3/Installation).
+- [SDL3 development libraries](https://wiki.libsdl.org/SDL3/Installation), or omit this and rely on the vendored SDL3 that SeriousProton automatically downloads via CMake FetchContent.
 
 The steps to install these tools depend on your operating system. See the [Build subpages for your operating system](#operating-system-build-subpages) for details.
 
@@ -319,11 +319,11 @@ For example, if SeriousProton is in the parent of the current directory, add:
 
 #### Define the SDL3 path
 
-> **TODO: Update this for SDL3**
+SeriousProton vendors SDL3 via CMake FetchContent, which automatically downloads and builds it from source while building EmptyEpsilon. You typically shouldn't need to install SDL3 separately.
 
-EmptyEpsilon should typically be built using your system's SDL3 development libraries. If you built SDL3 from source, you might need to define a path to it.
+You might need to install SDL3 dependencies to ensure that it has access to all necessary SDL features. See [the SDL wiki](https://wiki.libsdl.org/SDL3/README-linux).
 
-To set CMake's SDL3 path, define `SDL3_DIR`. This should point to the location of `SDL3Config.cmake` or `sdl3-config.cmake`.
+To override the vendored SDL3 with a system-installed or custom build, define `SDL3_DIR` pointing to the location of `SDL3Config.cmake` or `sdl3-config.cmake`.
 
 </details>
 

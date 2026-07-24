@@ -1,4 +1,4 @@
-**Current as of 2026-07-20 on Debian 13 Trixie.**
+**Current as of 2026-07-24 on Debian 13 Trixie.**
 
 Debian is the official build system for EmptyEpsilon releases and a recommended operating system for building EmptyEpsilon from source. These steps might also work on Debian derivatives, such as Ubuntu and Raspberry Pi OS.
 
@@ -16,45 +16,64 @@ For generic build instructions and additional options, see [[Build]].
 
 Install the required packages for compiling EmptyEpsilon from source:
 
-```
+```sh
 sudo apt install git build-essential cmake ninja-build zip unzip \
-  libsdl3-dev libfreetype-dev
+    libfreetype-dev
 ```
 
 The `libfreetype-dev` package might be `libfreetype6-dev` on older versions of Debian.
+
+### Vendored SDL3
+
+SeriousProton vendors SDL3 via CMake FetchContent, which automatically downloads and builds it from source while building EmptyEpsilon. You typically shouldn't need to install SDL3 separately.
+
+You might need to install SDL3 dependencies to ensure that it has access to all necessary SDL features. See [the SDL wiki](https://wiki.libsdl.org/SDL3/README-linux).
+
+For example, to enable all SDL3 features on Ubuntu, install:
+
+```sh
+sudo apt-get install make pkg-config gnome-desktop-testing libasound2-dev \
+    libpulse-dev libaudio-dev libfribidi-dev libjack-dev libsndio-dev libx11-dev \
+    libxext-dev libxrandr-dev libxcursor-dev libxfixes-dev libxi-dev libxss-dev \
+    libxtst-dev libxkbcommon-dev libdrm-dev libgbm-dev libgl1-mesa-dev \
+    libgles2-mesa-dev libegl1-mesa-dev libdbus-1-dev libibus-1.0-dev libudev-dev \
+    libthai-dev libusb-1.0-0-dev libpipewire-0.3-dev libwayland-dev libdecor-0-dev \
+    liburing-dev
+```
+To override the vendored SDL3 and instead use a system-installed (`libsdl3-devel`) or custom build, define `SDL3_DIR` with the location of `SDL3Config.cmake` or `sdl3-config.cmake`.
 
 ## Build EmptyEpsilon from the master branch
 
 Create a working directory, then from within it run:
 
-```
-git clone https://github.com/oznogon/EmptyEpsilon.git
-git clone https://github.com/oznogon/SeriousProton.git
-cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja
+```sh
+git clone https://github.com/oznogon/EmptyEpsilon.git &&
+git clone https://github.com/oznogon/SeriousProton.git &&
+cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja &&
 cmake --build EmptyEpsilon/_build
 ```
 
 To launch the build without installing, run:
 
-```
+```sh
 (cd EmptyEpsilon && _build/EmptyEpsilon)
 ```
 
 To install this build globally on your local system, run:
 
-```
+```sh
 sudo cmake --build EmptyEpsilon/_build --target install
 ```
 
 To build a distributable `.deb` package, run:
 
-```
+```sh
 cmake --build EmptyEpsilon/_build --target package
 ```
 
 The `package` target builds a Debian package by default. To manually specify this, add the `-DCPACK_GENERATOR=DEB` flag to the build environment step:
 
-```
+```sh
 cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja -DCPACK_GENERATOR=DEB
 ```
 
@@ -64,7 +83,14 @@ cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja -DCPACK_GENERATOR=DEB
 <summary>A script executing the steps to build a Debian package of EmptyEpsilon's master branch from scratch on a newly installed Debian 13 system:</summary>
 
 ```sh
-sudo apt install git build-essential cmake ninja-build zip unzip libsdl3-dev libfreetype-dev &&
+sudo apt install git build-essential cmake ninja-build zip unzip libfreetype-dev \
+    make pkg-config gnome-desktop-testing libasound2-dev \
+    libpulse-dev libaudio-dev libfribidi-dev libjack-dev libsndio-dev libx11-dev \
+    libxext-dev libxrandr-dev libxcursor-dev libxfixes-dev libxi-dev libxss-dev \
+    libxtst-dev libxkbcommon-dev libdrm-dev libgbm-dev libgl1-mesa-dev \
+    libgles2-mesa-dev libegl1-mesa-dev libdbus-1-dev libibus-1.0-dev libudev-dev \
+    libthai-dev libusb-1.0-0-dev libpipewire-0.3-dev libwayland-dev libdecor-0-dev \
+    liburing-dev &&
 mkdir -p emptyepsilon-compile &&
 cd emptyepsilon-compile &&
 git clone https://github.com/oznogon/EmptyEpsilon.git &&
@@ -109,7 +135,7 @@ Provide `version.cmake` as a project include file:
 
 ```sh
 cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja \
-  -DCMAKE_PROJECT_EmptyEpsilon_INCLUDE=version.cmake &&
+    -DCMAKE_PROJECT_EmptyEpsilon_INCLUDE=version.cmake &&
 cmake --build EmptyEpsilon/_build --target package
 ```
 
@@ -144,7 +170,7 @@ dpkg --info EmptyEpsilon/_build/EmptyEpsilon.deb
 
 For example, save this script as `build-debian.sh` and run it as `build-debian.sh 2024.12.08` to build the EE-2024.12.08 release.
 
-```sh
+```bash
 #!/bin/bash
 
 # Capture version from first command-line argument
@@ -168,7 +194,7 @@ cd emptyepsilon-compile &&
 git clone --branch EE-${VERSION} --depth 1 https://github.com/oznogon/EmptyEpsilon.git &&
 git clone --branch EE-${VERSION} --depth 1 https://github.com/oznogon/SeriousProton.git &&
 {
-  cat <<EOF > EmptyEpsilon/version.cmake
+    cat <<EOF > EmptyEpsilon/version.cmake
 set(PROJECT_VERSION ${VERSION})
 set(PROJECT_VERSION_MAJOR $(echo ${VERSION} | cut -d. -f1))
 set(PROJECT_VERSION_MINOR $(echo ${VERSION} | cut -d. -f2 | sed 's/^0*//'))
@@ -177,7 +203,7 @@ set(CPACK_DEBIAN_PACKAGE_VERSION ${VERSION})
 EOF
 } &&
 cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja \
-  -DCMAKE_PROJECT_EmptyEpsilon_INCLUDE=version.cmake &&
+    -DCMAKE_PROJECT_EmptyEpsilon_INCLUDE=version.cmake &&
 cmake --build EmptyEpsilon/_build --target package &&
 dpkg --info EmptyEpsilon/_build/EmptyEpsilon.deb
 ```
@@ -189,51 +215,3 @@ The result should be an `EmptyEpsilon.deb` package located at `emptyepsilon-comp
 ## Build with additional options
 
 See [[Build]] for additional options, such as building releases with debugging symbols.
-
-## On older distributions
-
-⚠️ These instructions are not comprehensively tested, rely on out-of-support versions of Ubuntu, and should be used at your own risk.
-
-If you're running on an older operating system such as Ubuntu 18, you may need to upgrade your compiler:
-
-```
-sudo apt-get install gcc-8
-sudo apt-get install g++-8
-```
-
-When you run `cmake`, use prefixes to direct CMake to the updated compiler:
-
-```
-CC=gcc-8 CXX=g++-8 cmake .. -G Ninja -DSERIOUS_PROTON_DIR=$PWD/../../SeriousProton/
-```
-
-You might also need to update CMake to version 3.11. To check its version, run:
-
-```
-cmake --version
-```
-
-To update CMake, remove the previous version:
-
-```
-sudo apt remove --purge cmake
-```
-
-Next, compile and install CMake 3.11 or later from source. These instructions are for 3.20.2; the version can be replaced with 3.11.0 if newer versions won't build.
-
-```
-sudo apt install build-essential libssl-dev
-wget https://github.com/Kitware/CMake/releases/download/v3.20.2/cmake-3.20.2.tar.gz
-tar -zxvf cmake-3.20.2.tar.gz
-cd cmake-3.20.2
-./bootstrap
-make 
-sudo make install 
-```
-
-Next, make a soft link to the new `cmake` binary:
-
-```
-cd /usr/bin
-sudo ln -s /usr/local/bin/cmake cmake
-```
