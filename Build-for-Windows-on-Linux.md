@@ -15,7 +15,7 @@ Execute the following command in a terminal window to install the required tools
 ```sh
 sudo apt-get update
 sudo apt-get install git build-essential cmake python3-minimal mingw-w64 \
-  ninja-build p7zip-full zip unzip
+  ninja-build p7zip-full zip unzip libssl-dev
 ```
 
 Next, execute the following to get the required source code from GitHub:
@@ -42,8 +42,11 @@ cmake .. \
   -G Ninja \
   -DCMAKE_MAKE_PROGRAM=ninja \
   -DCMAKE_TOOLCHAIN_FILE=../cmake/mingw.toolchain \
-  -DSERIOUS_PROTON_DIR=../../SeriousProton
+  -DSERIOUS_PROTON_DIR=../../SeriousProton \
+  -DWITH_SSL=ON
 ninja package
 ```
 
 This builds a `EmptyEpsilon.zip` archive in `EmptyEpsilon/_build_win32` that contains the whole game, including everything required, just like the official releases.
+
+> **NOTE:** When cross-compiling with `-DWITH_SSL=ON`, you might also need to install a MinGW-w64 OpenSSL package. Debian and Ubuntu provide cross-compiled OpenSSL libraries under `libssl-dev:amd64` or similar, but the MinGW toolchain requires the Windows version. Consider installing prebuilt MinGW OpenSSL libraries or building OpenSSL from source for your target architecture.

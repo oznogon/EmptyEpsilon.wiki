@@ -18,10 +18,12 @@ Install the required packages for compiling EmptyEpsilon from source:
 
 ```sh
 sudo apt install git build-essential cmake ninja-build zip unzip \
-    libfreetype-dev
+    libfreetype-dev libssl-dev
 ```
 
 The `libfreetype-dev` package might be `libfreetype6-dev` on older versions of Debian.
+
+`libssl-dev` provides the OpenSSL development libraries required for TLS/SSL networking support, which is required if using Philips Hue V2 lights with EmptyEpsilon's hardware integrations.
 
 ### Vendored SDL3
 
@@ -40,6 +42,7 @@ sudo apt-get install make pkg-config gnome-desktop-testing libasound2-dev \
     libthai-dev libusb-1.0-0-dev libpipewire-0.3-dev libwayland-dev libdecor-0-dev \
     liburing-dev
 ```
+
 To override the vendored SDL3 and instead use a system-installed (`libsdl3-devel`) or custom build, define `SDL3_DIR` with the location of `SDL3Config.cmake` or `sdl3-config.cmake`.
 
 ## Build EmptyEpsilon from the master branch
@@ -49,7 +52,7 @@ Create a working directory, then from within it run:
 ```sh
 git clone https://github.com/oznogon/EmptyEpsilon.git &&
 git clone https://github.com/oznogon/SeriousProton.git &&
-cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja &&
+cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja -DWITH_SSL=ON &&
 cmake --build EmptyEpsilon/_build
 ```
 
@@ -74,7 +77,7 @@ cmake --build EmptyEpsilon/_build --target package
 The `package` target builds a Debian package by default. To manually specify this, add the `-DCPACK_GENERATOR=DEB` flag to the build environment step:
 
 ```sh
-cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja -DCPACK_GENERATOR=DEB
+cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja -DCPACK_GENERATOR=DEB -DWITH_SSL=ON
 ```
 
 ### Build script
@@ -83,7 +86,7 @@ cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja -DCPACK_GENERATOR=DEB
 <summary>A script executing the steps to build a Debian package of EmptyEpsilon's master branch from scratch on a newly installed Debian 13 system:</summary>
 
 ```sh
-sudo apt install git build-essential cmake ninja-build zip unzip libfreetype-dev \
+sudo apt install git build-essential cmake ninja-build zip unzip libfreetype-dev libssl-dev \
     make pkg-config gnome-desktop-testing libasound2-dev \
     libpulse-dev libaudio-dev libfribidi-dev libjack-dev libsndio-dev libx11-dev \
     libxext-dev libxrandr-dev libxcursor-dev libxfixes-dev libxi-dev libxss-dev \
@@ -95,7 +98,7 @@ mkdir -p emptyepsilon-compile &&
 cd emptyepsilon-compile &&
 git clone https://github.com/oznogon/EmptyEpsilon.git &&
 git clone https://github.com/oznogon/SeriousProton.git &&
-cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja &&
+cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja -DWITH_SSL=ON &&
 cmake --build EmptyEpsilon/_build --target package
 ```
 
@@ -110,7 +113,7 @@ See [[Build]] for details on downloading a specific release's source or using a 
 Download or clone the repository for a specific version. Given the 2024.12.08 official release as an example:
 
 ```sh
-sudo apt install git build-essential cmake ninja-build zip unzip libsdl2-dev libfreetype6-dev &&
+sudo apt install git build-essential cmake ninja-build zip unzip libsdl2-dev libfreetype6-dev libssl-dev &&
 mkdir -p emptyepsilon-compile &&
 cd emptyepsilon-compile &&
 git clone --branch EE-2024.12.08 --depth 1 https://github.com/oznogon/EmptyEpsilon.git &&
@@ -135,7 +138,8 @@ Provide `version.cmake` as a project include file:
 
 ```sh
 cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja \
-    -DCMAKE_PROJECT_EmptyEpsilon_INCLUDE=version.cmake &&
+    -DCMAKE_PROJECT_EmptyEpsilon_INCLUDE=version.cmake \
+    -DWITH_SSL=ON &&
 cmake --build EmptyEpsilon/_build --target package
 ```
 
@@ -188,7 +192,7 @@ if [[ ! "$VERSION" =~ ^[0-9]{4}\.[0-9]{2}\.[0-9]{2}$ ]]; then
     exit 1
 fi
 
-sudo apt install git build-essential cmake ninja-build zip unzip libsdl2-dev libfreetype-dev &&
+sudo apt install git build-essential cmake ninja-build zip unzip libsdl2-dev libfreetype-dev libssl-dev &&
 mkdir -p emptyepsilon-compile &&
 cd emptyepsilon-compile &&
 git clone --branch EE-${VERSION} --depth 1 https://github.com/oznogon/EmptyEpsilon.git &&
@@ -203,7 +207,8 @@ set(CPACK_DEBIAN_PACKAGE_VERSION ${VERSION})
 EOF
 } &&
 cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja \
-    -DCMAKE_PROJECT_EmptyEpsilon_INCLUDE=version.cmake &&
+    -DCMAKE_PROJECT_EmptyEpsilon_INCLUDE=version.cmake \
+    -DWITH_SSL=ON &&
 cmake --build EmptyEpsilon/_build --target package &&
 dpkg --info EmptyEpsilon/_build/EmptyEpsilon.deb
 ```

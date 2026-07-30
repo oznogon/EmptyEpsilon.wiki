@@ -21,7 +21,7 @@ with import <nixpkgs> {};
 
 runCommand "dummy" { 
     nativeBuildInputs = [ cmake ];
-    buildInputs = [ sfml xorg.libX11 glew gcc git ]; 
+    buildInputs = [ sfml xorg.libX11 glew gcc git openssl ]; 
     # `git` can be remove if you already have it on your system
     # and you run the git commands before you enter a pure shell.
 } ""

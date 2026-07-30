@@ -1,6 +1,9 @@
+> TODO: Not updated for this fork.
+>
 > ℹ️ Consider this a pre-release guide.
 
-# Setting up the host.
+# Setting up the host
+
 Get yourself an [Alpine](https://alpinelinux.org/downloads/) install (hard disk, VM, docker... up to you!).
 
 This is for your **host** system - do not get the RPi version (...yet).
@@ -10,6 +13,7 @@ This is for your **host** system - do not get the RPi version (...yet).
 > ℹ️ The guide assumes an RPi2 Model B setup (armv7). Replace with aarch64 for a more recent model.
 
 Create a sysroot that will contain all the arm packages:
+
 ```sh
 # Run as root.
 mkdir /sysroot
@@ -20,10 +24,11 @@ cp /etc/apk/repositories /sysroot/etc/apk/
 # Get trust keys (so we don't have to 'allow untrusted' each time)
 apk --root /sysroot --allow-untrusted add alpine-keys
 # Get development packages
-apk --root /sysroot add build-base sdl2-dev freetype-dev opus-dev
+apk --root /sysroot add build-base freetype-dev opus-dev openssl-dev
 ```
 
 ## Host compiler
+
 On the host, we are going to use Clang and llvm.
 First off download the necessary packages
 
@@ -90,7 +95,7 @@ git clone https://github.com/oznogon/EmptyEpsilon
 git clone https://github.com/oznogon/SeriousProton
 mkdir build_pi
 cd build_pi
-cmake -G Ninja -DCMAKE_TOOLCHAIN_FILE=path/to/rpib.cmake -DCPACK_GENERATOR=TGZ -DWITH_OPUS=system -DCMAKE_BUILD_TYPE=Release ../EmptyEpsilon
+cmake -G Ninja -DCMAKE_TOOLCHAIN_FILE=path/to/rpib.cmake -DCPACK_GENERATOR=TGZ -DWITH_OPUS=system -DCMAKE_BUILD_TYPE=Release -DWITH_SSL=ON ../EmptyEpsilon
 ninja package
 ```
 
@@ -126,6 +131,7 @@ gpu_mem=256
 Eject from your host computer and boot up the Pi with it.
 
 ## Initial setup
+
 Run the initial setup through `setup-alpine`.
 I recommend using busybox for ntp and dropbear for ssh.
 
@@ -149,34 +155,39 @@ setup-disk -m sys /mnt
 This should fill up the partition with your system.
 Now `reboot`, and you should be on a system taking very little ram running from the SD card (~50MB).
 
-## Setting up the system.
+## Setting up the system
+
 Install the necessary packages to run the game:
 
 ```sh
 # The following to run the game
 setup-xorg-base
-apk add mesa-dri-vc4 mesa-egl sdl2 alsa-utils alsaconf alsa-lib opus
+apk add mesa-dri-vc4 mesa-egl sdl3 alsa-utils alsaconf alsa-lib opus
 
 # This to copy the build over SSH
 apk add dropbear-scp
 ```
 
 Setup a user for your screen (unless you enjoy running stuff as root):
+
 ```sh
 adduser eescreen
 addgroup eescreen audio
 ```
 
 ## Updating from SSH
-Remember the cross-compiler host?
-From it, you can scp the necessary files:
+
+Remember the cross-compiler host? From it, you can scp the necessary files:
+
 ```sh
 # Assuming you're in the `build_pi` folder.
 cat EmptyEpsilon.tar.gz | ssh eescreen@<pi_address> tar xzf -
 ```
 
 ## Running the game
+
 Create a `~/.xinitrc`:
+
 ```sh
 #!/bin/sh
 cd $HOME
@@ -186,23 +197,27 @@ exec ./EmptyEpsilon
 Now call `startx` and voila!
 
 ## Auto start
+
 If you want to auto start, edit `/etc/inittab`:
+
 ```
 tty1::respawn:/bin/login -f eescreen
 ```
 
 Add a `~eescreen/.profile`:
+
 ```sh
 #!/bin/sh
 exec startx
 ```
 
-The pi will log right into the game on boot.
+The Pi will log into the game on boot.
 
 # References
-* [CMake Toolchains doc](https://cmake.org/cmake/help/latest/manual/cmake-toolchains.7.html#cross-compiling-for-linux)
-* [Alpine Raspberry Pi](https://wiki.alpinelinux.org/wiki/Raspberry_Pi) for the initial setup.
-* [LLVM Cross-Compiling guide](https://llvm.org/docs/HowToCrossCompileLLVM.html)
-* [Cross-Compiling C++ with CMake](https://mologie.github.io/blog/programming/2017/12/25/cross-compiling-cpp-with-cmake-llvm.html)
-* [Tutorial: 64-bit Alpine Linux Desktop on the Raspberry Pi 4](https://www.maxocull.com/2019/12/25/Alpine-Desktop-on-the-Raspberry-Pi-4/)
-* [Alpine Linux Kiosk](https://dev.to/nesterow/setup-minimal-kiosk-environment-with-alpine-linux-27b)
+
+- [CMake Toolchains doc](https://cmake.org/cmake/help/latest/manual/cmake-toolchains.7.html#cross-compiling-for-linux)
+- [Alpine Raspberry Pi](https://wiki.alpinelinux.org/wiki/Raspberry_Pi) for the initial setup.
+- [LLVM Cross-Compiling guide](https://llvm.org/docs/HowToCrossCompileLLVM.html)
+- [Cross-Compiling C++ with CMake](https://mologie.github.io/blog/programming/2017/12/25/cross-compiling-cpp-with-cmake-llvm.html)
+- [Tutorial: 64-bit Alpine Linux Desktop on the Raspberry Pi 4](https://www.maxocull.com/2019/12/25/Alpine-Desktop-on-the-Raspberry-Pi-4/)
+- [Alpine Linux Kiosk](https://dev.to/nesterow/setup-minimal-kiosk-environment-with-alpine-linux-27b)
