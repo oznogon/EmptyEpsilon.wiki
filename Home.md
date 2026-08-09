@@ -20,6 +20,7 @@
     - [[With Visual Studio|Build for Windows with MSVC]]
     - [[With Visual Studio Build Tools (CLI)|Build for Windows with MSVC Build Tools]]
 - [[Discord Rich Presence integration]]
+- [[Build with Steam support]]
 - [[Developer tools]]
 - [[ECS]]
 
@@ -32,6 +33,7 @@
 - Multiplayer settings
   - [[Internet play]]
     - [[Setting up a VPS host]]
+  - [[Steam play]]
   - [[LAN (local network) play]]
   - [[Automatic connection of crew screens]]
   - [[Headless server]]

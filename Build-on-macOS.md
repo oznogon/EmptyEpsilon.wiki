@@ -181,6 +181,8 @@ Since May 2021, EE supports packaging a DMG directly through CMake that contains
 
 # Troubleshooting
 
+If you're building a Steam variant (with `-DSTEAMSDK`), see [[Build with Steam support]] for macOS-specific issues, including the "Invalid platform" launch error, the `steam_appid.txt` requirement, and Steam API initialization and shutdown ordering.
+
 If the build fails with an error about the freetype framework being missing:
 
 ```
