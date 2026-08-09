@@ -327,6 +327,26 @@ To override the vendored SDL3 with a system-installed or custom build, define `S
 
 </details>
 
+### Define SSL/TLS support
+
+EmptyEpsilon can be built with OpenSSL support to enable SSL/TLS networking features that some hardware integrations, such as Philips Hue V2 devices, require.
+
+To enable SSL support, define `WITH_SSL`:
+
+<details>
+
+```sh
+cmake ... -DWITH_SSL=ON
+```
+
+When enabled, CMake searches for OpenSSL development libraries on your system. Both `libssl` and `libcrypto` are required.
+
+On Windows, when `WITH_SSL=ON`, the OpenSSL DLLs are automatically copied to the build output directory at build time and included in the distributable package.
+
+> **NOTE:** `WITH_SSL` is OFF by default. See your operating system's Build subpage for the specific SSL dependency packages required.
+
+</details>
+
 ## Build the scripting reference
 
 A successful build of EmptyEpsilon also builds the [[scripting reference|Developer tools]], which should be the `script_reference.html` file in the build directory.

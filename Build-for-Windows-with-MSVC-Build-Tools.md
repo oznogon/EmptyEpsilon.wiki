@@ -24,7 +24,9 @@ As an alternative to [[Build for Windows with MSVC]], you can also build EmptyEp
 
    This installs several Developer Command Prompt for Visual Studio shortcuts to open a command-line development environment for various architectures and cross-compilation scenarios. If you installed Windows Terminal, this also adds a "Developer PowerShell for VS" profile that automatically includes the necessary development environment.
 1. Clone the [EmptyEpsilon](https://github.com/oznogon/EmptyEpsilon) and [SeriousProton](https://github.com/oznogon/SeriousProton) repositories, preferably as siblings under the same parent directory.
-1. Download and unzip the [SDL2 VC development libraries](https://libsdl.org/release/SDL2-devel-2.32.10-VC.zip).
+1. Optional: Download and install OpenSSL development libraries for Windows. You can either:
+   - Install [Win64 OpenSSL](https://slproweb.com/products/Win32OpenSSL.html) (`winget install ShiningLight.OpenSSL.Dev`) or
+   - Install OpenSSL via [vcpkg](https://vcpkg.io/): `vcpkg install openssl:x64-windows`
 
 ## Set up the build environment
 
@@ -38,12 +40,10 @@ As an alternative to [[Build for Windows with MSVC]], you can also build EmptyEp
 1. Run `cmake` to configure the build:
 
    ```pwsh
-   cmake .. -G Ninja -DSDL2_DIR="C:/Users/you/source/repos/SDL2-2.32.10/cmake"
+   cmake .. -G Ninja
    ```
 
-   where:
-
-   - `C:/Users/you/source/repos/SDL2-2.32.10/` is the path to where you extracted the SDL2 VC development libraries
+   To enable SSL/TLS support, also add `-DWITH_SSL=ON`. For this to work, CMake must be able to locate your OpenSSL installation. If you installed OpenSSL to a non-default location, also define `-DOPENSSL_ROOT_DIR="C:/path/to/OpenSSL"`.
 
    Optionally include other build settings as described in [[Build]], such as:
 
@@ -55,25 +55,12 @@ As an alternative to [[Build for Windows with MSVC]], you can also build EmptyEp
 
 ## Run the build
 
-To run the build against the repository's scripts and resources, you can copy it and the required `SDL2.dll` to the EmptyEpsilon repository's root directory and run it from there.
+To run the build against the repository's scripts and resources:
 
-### Prerequisite
+1. Go to the EmptyEpsilon repository root directory.
+1. Run `_build/EmptyEpsilon.exe`.
 
-Copy the `SDL2.dll` library for your architecture (`x86`, `x64`, etc.) from the SDL2 development libraries to the EmptyEpsilon repository root.
-
-For example, the x64 `SDL2.dll` library is located in `SDL2-2.32.10\lib\x64` of the SDL2 2.32.10 VC development libraries ZIP archive. Copy this to the EmptyEpsilon repository root alongside `EmptyEpsilon.exe`.
-
-### Each build
-
-1. Copy the EmptyEpsilon executable to the repository root.
-
-   For example, from the `_build` directory, run:
-
-   ```pwsh
-   copy EmptyEpsilon.exe ..
-   cd ..
-   ```
-1. Run `EmptyEpsilon.exe` from the EmptyEpsilon repository root.
+## Package the build
 
 To package EmptyEpsilon into a ZIP file with the required libraries, scripts, and resources, run `ninja package` from the `_build` directory.
 

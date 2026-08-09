@@ -1,3 +1,5 @@
+> TODO: Not yet tested with this fork.
+
 **Current as of 2026-01-08 on Alpine latest (3.23.2).**
 
 Tested on an x64 device. For detailed instructions for building with Alpine on a Raspberry Pi, see [[Build on Alpine Linux for Raspberry Pi]].
@@ -17,7 +19,7 @@ Enable the `community` repository by editing `/etc/apk/repositories` and uncomme
 Install the required packages for compiling EmptyEpsilon from source:
 
 ```
-apk add git cmake ninja build-base sdl2-dev freetype-dev opus-dev
+apk add git cmake ninja build-base freetype-dev opus-dev openssl-dev
 ```
 
 ## Build EmptyEpsilon from the master branch
@@ -27,7 +29,7 @@ Create a working directory, then from within it run:
 ```sh
 git clone https://github.com/oznogon/SeriousProton.git
 git clone https://github.com/oznogon/EmptyEpsilon.git
-cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja
+cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja -DWITH_SSL=ON
 cmake --build EmptyEpsilon/_build
 ```
 
@@ -50,13 +52,14 @@ sudo cmake --build EmptyEpsilon/_build --target install
 
 ```sh
 sed -i 's_^#\(http://dl-cdn\.alpinelinux\.org/alpine/v3\.23/community\)_\1_' /etc/apk/repositories &&
-apk add git cmake ninja build-base sdl2-dev freetype-dev opus-dev &&
+apk add git cmake ninja build-base freetype-dev opus-dev openssl-dev &&
 mkdir -p emptyepsilon-compile &&
 cd emptyepsilon-compile &&
 git clone https://github.com/oznogon/EmptyEpsilon.git &&
 git clone https://github.com/oznogon/SeriousProton.git &&
 cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja \
-  -DCMAKE_POLICY_VERSION_MINIMUM=3.5 &&
+  -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+  -DWITH_SSL=ON &&
 cmake --build EmptyEpsilon/_build
 ```
 
@@ -91,7 +94,8 @@ Provide `version.cmake` as a project include file:
 ```sh
 cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja \
   -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
-  -DCMAKE_PROJECT_EmptyEpsilon_INCLUDE=version.cmake &&
+  -DCMAKE_PROJECT_EmptyEpsilon_INCLUDE=version.cmake \
+  -DWITH_SSL=ON &&
 cmake --build EmptyEpsilon/_build
 ```
 
@@ -121,7 +125,7 @@ if [[ ! "$VERSION" =~ ^[0-9]{4}\.[0-9]{2}\.[0-9]{2}$ ]]; then
 fi
 
 sed -i 's_^#\(http://dl-cdn\.alpinelinux\.org/alpine/v3\.23/community\)_\1_' /etc/apk/repositories &&
-apk add git cmake ninja build-base sdl2-dev freetype-dev opus-dev &&
+apk add git cmake ninja build-base freetype-dev opus-dev openssl-dev &&
 mkdir -p emptyepsilon-compile &&
 cd emptyepsilon-compile &&
 git clone --branch EE-${VERSION} --depth 1 https://github.com/oznogon/EmptyEpsilon.git &&
@@ -136,7 +140,8 @@ EOF
 } &&
 cmake -S EmptyEpsilon -B EmptyEpsilon/_build -G Ninja \
   -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
-  -DCMAKE_PROJECT_EmptyEpsilon_INCLUDE=version.cmake &&
+  -DCMAKE_PROJECT_EmptyEpsilon_INCLUDE=version.cmake \
+  -DWITH_SSL=ON &&
 cmake --build EmptyEpsilon/_build
 ```
 

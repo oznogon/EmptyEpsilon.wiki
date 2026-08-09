@@ -4,6 +4,8 @@ Be sure to check [[Build]] for generic instructions.
 > * If it supports running Android apps, it might be easier to just [install and run the Android build](https://daid.github.io/EmptyEpsilon/#tabs=5).
 > * If it supports the Crostini Linux compatibility layer, it might be easier to just [setup Flatpak](https://flatpak.org/setup/Chrome%20OS) and install EmptyEpsilon from [FlatHub](https://flathub.org/apps/io.github.daid.EmptyEpsilon).
 
+> TODO: Not yet tested with this fork.
+
 **Current as of 2023-01-07 on ChromeOS latest**
 
 ## Requirements
