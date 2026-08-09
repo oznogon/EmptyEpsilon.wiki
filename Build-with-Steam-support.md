@@ -91,7 +91,7 @@ Rebuild inside Valve's Steam Runtime SDK (`sniper`) container instead, which shi
 
   ```sh
   distrobox create -i registry.gitlab.steamos.cloud/steamrt/sniper/sdk sniper
-distrobox enter sniper
+  distrobox enter sniper
   ```
 
   Alternatively, use **Podman** (rootless) with the Valve `sniper` SDK image pulled:
