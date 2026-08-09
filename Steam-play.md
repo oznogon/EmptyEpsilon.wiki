@@ -1,3 +1,5 @@
+**UNSUPPORTABLE AND EXPERIMENTAL. Upstream controls the Steam store listing, which prevents a fully supportable implementation.**
+
 Steam Networking allows players connect to each other's EmptyEpsilon games over the internet without configuring routers, port forwarding, or firewalls. Instead of connecting directly to a server's IP address, EmptyEpsilon uses Steam's peer-to-peer (P2P) relay service, which routes traffic between players who are friends on Steam.
 
 The server host doesn't need to open any ports, and players don't need to type an IP address.

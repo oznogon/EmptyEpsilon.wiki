@@ -1,3 +1,5 @@
+**UNSUPPORTABLE AND EXPERIMENTAL. Upstream controls the Steam store listing, which prevents a fully supportable implementation.**
+
 Building EmptyEpsilon with Steam support enables [[Steam play]] via Steam peer-to-peer (P2P) networking, so players can connect to each other's servers without port forwarding; automatic detection of Steam friends running EmptyEpsilon; Steam Rich Presence showing the player's current status; and using the player's Steam persona name as their default username.
 
 Without Steam support, EmptyEpsilon builds and runs normally but omits these features. Steam support is optional and must be explicitly enabled during compilation.
