@@ -13,6 +13,7 @@
     - [[Fedora|Build on Fedora Linux]]
     - [[Nix|Build on Nix Linux]]
     - [[OpenSuSE|Build on OpenSuSE Linux]]
+    - [[SteamOS|Build for SteamOS]]
   - [[macOS|Build on macOS]]
   - [[Windows|Build for Windows]]
     - [[With Linux|Build for Windows on Linux]]

@@ -1,6 +1,8 @@
-**UNSUPPORTABLE AND EXPERIMENTAL. Upstream controls the Steam store listing, which prevents a fully supportable implementation.**
+**UNSUPPORTABLE AND EXPERIMENTAL. Upstream controls the Steam store listing, which prevents a fully supportable implementation on any operating system and causes additional issues on macOS.**
 
-Building EmptyEpsilon with Steam support enables [[Steam play]] via Steam peer-to-peer (P2P) networking, so players can connect to each other's servers without port forwarding; automatic detection of Steam friends running EmptyEpsilon; Steam Rich Presence showing the player's current status; and using the player's Steam persona name as their default username.
+> This page covers building EmptyEpsilon with Steam-specific features. To build EmptyEpsilon to target SteamOS systems, such as the Steam Deck or Steam Machine, regardless of any Steam features being enabled, see [[Build for SteamOS]].
+
+Building EmptyEpsilon with support for Steam features enables [[Steam play]] via Steam peer-to-peer (P2P) networking, so players can connect to each other's servers without port forwarding; automatic detection of Steam friends running EmptyEpsilon; Steam Rich Presence showing the player's current status; and using the player's Steam persona name as their default username.
 
 Without Steam support, EmptyEpsilon builds and runs normally but omits these features. Steam support is optional and must be explicitly enabled during compilation.
 
@@ -27,7 +29,11 @@ cmake \
   -DSTEAMSDK=$HOME/Downloads/steamworks_sdk/sdk
 ```
 
+Add other CMake flags, such as `-DCMAKE_BUILD_TYPE=RelWithDebInfo`, as desired.
+
 A successful configuration prints `Using Steam SDK at <path>`. If `STEAMSDK` is omitted or empty, CMake prints `Not using Steam SDK` and builds without Steam support.
+
+## Build
 
 Build as usual:
 
@@ -76,138 +82,6 @@ With `steam_appid.txt` in place, the game won't attempt to restart through Steam
 ### Running from the build directory
 
 On Windows and Linux, the Steam build installs its resources next to the binary, so you can run it from the build output directory. On macOS, run the app bundle from within the build output (`EmptyEpsilon.app`), which contains the resources and the Steam dylib.
-
-## Building for native SteamOS (Steam Deck)
-
-To run natively on SteamOS, the binary must link against a glibc version at or below the one SteamOS ships (2.41 on current stable). Building on a host with a newer glibc, such as from a Fedora `distrobox` / `toolbox` container, produces a binary that SteamOS cannot load:
-
-```
-./EmptyEpsilon: /usr/lib/libm.so.6: version `GLIBC_2.43' not found
-```
-
-Rebuild inside Valve's Steam Runtime SDK (`sniper`) container instead, which ships glibc 2.31 that SteamOS is fully backward-compatible with.
-
-### Prerequisites
-
-- A development container. SteamOS ships with `distrobox`, which can use the `sniper` image:
-
-  ```sh
-  distrobox create -i registry.gitlab.steamos.cloud/steamrt/sniper/sdk sniper
-  distrobox enter sniper
-  ```
-
-  Alternatively, use **Podman** (rootless) with the Valve `sniper` SDK image pulled:
-
-  ```sh
-  podman pull registry.gitlab.steamos.cloud/steamrt/sniper/sdk:latest
-  ```
-
-  The `sniper` image contains gcc 10.3, cmake 3.25, ninja, and dev packages for freetype/openssl. SDL3 is fetched from git by CMake at configure time.
-- The **Steamworks SDK** (see [Requirements](#requirements)).
-- A **fresh build directory**. Do **not** reuse one created on a newer-glibc host, because its objects and SDL3 were built against that newer glibc.
-
-### Configure
-
-Mount the source tree into the container and configure. Run as `root` inside the container. (Rootless podman maps container root to the host user, the only mapping that can write to host-owned directories.)
-
-```sh
-podman run --rm \
-  -v /home/deck/git/emptyepsilon-compile:/home/deck/git/emptyepsilon-compile \
-  -w /home/deck/git/emptyepsilon-compile \
-  registry.gitlab.steamos.cloud/steamrt/sniper/sdk:latest \
-  cmake -S /home/deck/git/emptyepsilon-compile/EmptyEpsilon \
-        -B /home/deck/git/emptyepsilon-compile/build_sniper \
-        -G Ninja \
-        -DCMAKE_BUILD_TYPE=Release \
-        -DSERIOUS_PROTON_DIR=/home/deck/git/emptyepsilon-compile/SeriousProton \
-        -DSTEAMSDK=/home/deck/git/emptyepsilon-compile/sdk
-```
-
-Do **not** pass `--user 1000:1000`. Run as container root, which rootless podman maps to the host user.
-
-If using distrobox, copy the command starting with `cmake -S`... .
-
-### Build
-
-```sh
-podman run --rm \
-  -v /home/deck/git/emptyepsilon-compile:/home/deck/git/emptyepsilon-compile \
-  -w /home/deck/git/emptyepsilon-compile \
-  registry.gitlab.steamos.cloud/steamrt/sniper/sdk:latest \
-  cmake --build /home/deck/git/emptyepsilon-compile/build_sniper
-```
-
-If using distrobox, copy the command starting with `cmake --build`... .
-
-### Install
-
-The install prefix must be a path that is **also a container mount**, or the files land in the container's own filesystem and disappear. Mount the destination and use `/out` as the prefix:
-
-```sh
-mkdir -p /home/deck/ee_steam_native
-podman run --rm \
-  -v /home/deck/git/emptyepsilon-compile:/home/deck/git/emptyepsilon-compile \
-  -v /home/deck/ee_steam_native:/out \
-  registry.gitlab.steamos.cloud/steamrt/sniper/sdk:latest \
-  cmake --install /home/deck/git/emptyepsilon-compile/build_sniper --prefix /out
-```
-
-If using distrobox, you shouldn't need to worry about mounts or paths. Just run the `cmake --install` command:
-
-```sh
-cmake --install /home/deck/git/emptyepsilon-compile/build_sniper
-```
-
-### Post-install steps
-
-Unlike a regular build, the container install doesn't place `libsteam_api.so` next to the binary, so copy it manually along with the AppID file. Both are required, otherwise the Steam API exits at startup:
-
-```sh
-cp /home/deck/git/emptyepsilon-compile/sdk/redistributable_bin/linux64/libsteam_api.so \
-   /home/deck/ee_steam_native/libsteam_api.so
-echo "1907040" > /home/deck/ee_steam_native/steam_appid.txt
-```
-
-The binary has no RPATH, so EmptyEpsilon finds `libsteam_api.so` only when it's on `LD_LIBRARY_PATH`. A `run.sh` launcher in the install dir handles this:
-
-```bash
-#!/bin/bash
-DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-exec env LD_LIBRARY_PATH="$DIR:$LD_LIBRARY_PATH" "$DIR/EmptyEpsilon" "$@"
-```
-
-```sh
-chmod +x /home/deck/ee_steam_native/run.sh
-```
-
-### Verify the glibc requirement
-
-The new binary's glibc requirement must be at or below SteamOS's glibc (2.41):
-
-```sh
-readelf --version-info /home/deck/ee_steam_native/EmptyEpsilon |
-  grep -oE "GLIBC_2\.[0-9]+" | sort -Vu | tail -1
-# -> GLIBC_2.30
-```
-
-### Run
-
-From a desktop session with a display:
-
-```sh
-/home/deck/ee_steam_native/run.sh
-```
-
-On first launch, the Steam client runtime update runs once, then the game initializes the Steam API and opens the window.
-
-### Troubleshooting
-
-- **`GLIBC_2.43 not found`**: The binary was built outside the `sniper` container. Rebuild per above.
-- **`libsteam_api.so: cannot open shared object`**: The library isn't on the search path. Use `run.sh`, or set `LD_LIBRARY_PATH` to the install directory.
-- **EmptyEpsilon exits right after `Initializing Steam API` (exit 1)**: `steam_appid.txt` is missing from the install directory.
-- **Install appears empty**: The install prefix wasn't a mounted path, so files went into the container's filesystem. Mount the target dir and use `--prefix /out`.
-- **`Permission denied` writing build dir**: Podman was passed `--user 1000:1000`. Run as the container root, which rootless podman maps to the host user.
-- The SDL3 used is a fresh checkout built inside `sniper`. Don't reuse `_deps` from a newer glibc build dir.
 
 ## macOS-specific issues
 
