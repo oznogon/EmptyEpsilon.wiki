@@ -104,7 +104,9 @@ set(ENV{MACOSX_DEPLOYMENT_TARGET} "11.0")
 
 ## DMG packaging
 
-> TODO: Verify and test with SDL3.
+> TODO: SDL image bundling might no longer be necessary now that it's vendored.
+
+> TODO: If necessary, replace `hdiutil` with `diskutil image` for macOS 27. https://lapcatsoftware.com/articles/2026/8/7.html
 
 Since May 2021, EE supports packaging a DMG directly through CMake that contains all necessary dependencies for distribution to players.
 
